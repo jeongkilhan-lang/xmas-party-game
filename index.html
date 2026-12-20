@@ -199,7 +199,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 </main>
 
 <style>
-#score{position:sticky;bottom:0;background:var(--snow);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:8px max(12px,2vw) 12px;z-index:2}
+#score{position:fixed;left:0;right:0;bottom:0;transform:translateY(100%);transition:transform .3s;box-shadow:0 -4px 16px #0004;background:var(--snow);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:8px max(12px,2vw) 12px;z-index:2}body.sopen #score{transform:none}#stab{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:84px;height:34px;border:0;border-radius:14px 14px 0 0;background:var(--snow);color:#b3122e;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 -3px 8px #0003;line-height:1;padding:0}#stab:hover{background:#ffe9a8}
 .team{display:flex;align-items:center;border-radius:12px;background:#f7ddd2;padding:2px}
 .team input{width:2.9em;border:0;background:none;font:17px Jua,sans-serif;color:var(--ink);padding:4px 2px 4px 8px;min-height:40px}
 .team b{font:26px/1 Jua,sans-serif;min-width:1.1em;text-align:center;font-weight:400}
@@ -513,7 +513,7 @@ const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home
   st.innerHTML=`<div id="edit"><label for="ta">한 줄에 하나씩 적어요. 형식은 <b>${esc(g.fmt)}</b></label><textarea id="ta" spellcheck="false"></textarea><p id="msg">${net.can?'저장하면 친구들 화면에도 똑같이 바뀌어요.':'바꾼 내용은 지금 쓰는 브라우저에만 저장돼요. 함께 고치려면 주인에게 편집자로 초대받아 주세요.'}${g.id==='price'?' 처음에 들어 있는 가격은 예시예요.':''}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장','main')}</div></div>`;$('#ta').value=S.edit;$('#ta').oninput=e=>S.edit=e.target.value;return}
  st.innerHTML=views[g.id](item());hyd(st);if(a)st.querySelector(`[data-a="${a}"]`)?.focus()};
 
-const score=()=>{$('#score').innerHTML=S.teams.map((t,i)=>`<div class="team"><input id="tn${i}" data-i="${i}" maxlength="10" aria-label="팀 이름" value="${esc(t.n)}"><button class="m" data-s="-1" data-i="${i}" aria-label="${esc(t.n)} 1점 빼기">−</button><b>${t.s}</b><button data-s="1" data-i="${i}" aria-label="${esc(t.n)} 1점 더하기">+</button></div>`).join('')+'<button id="podb">최종 점수 확인!</button><div class="cfg">'+(S.teams.length<12?'<button data-t="add">팀 추가</button>':'')+(S.teams.length>1?'<button data-t="del">팀 빼기</button>':'')+'<button data-t="zero">점수 초기화</button></div>';save('teams',S.teams)};
+const score=()=>{$('#score').innerHTML=S.teams.map((t,i)=>`<div class="team"><input id="tn${i}" data-i="${i}" maxlength="10" aria-label="팀 이름" value="${esc(t.n)}"><button class="m" data-s="-1" data-i="${i}" aria-label="${esc(t.n)} 1점 빼기">−</button><b>${t.s}</b><button data-s="1" data-i="${i}" aria-label="${esc(t.n)} 1점 더하기">+</button></div>`).join('')+'<button id="stab" aria-label="점수 보기/숨기기">'+(document.body.classList.contains('sopen')?'▼':'▲')+'</button><button id="podb">최종 점수 확인!</button><div class="cfg">'+(S.teams.length<12?'<button data-t="add">팀 추가</button>':'')+(S.teams.length>1?'<button data-t="del">팀 빼기</button>':'')+'<button data-t="zero">점수 초기화</button></div>';save('teams',S.teams)};
 
 const step=d=>{stop();const n=S.order.length;S.i+=d;if(S.i>=n){if(!cur().inorder)S.order=shuffle(n);S.i=0}S.i=Math.max(0,S.i);fresh();S.price=null;pround()};
 const pround=()=>{if(cur()?.id!=='price')return;const L=lines(cur()),q=L[S.order[S.i]];if(q&&(S.i===0||L[S.order[S.i-1]]?.[3]!==q[3]))S.phase='round'};
@@ -696,5 +696,6 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
+<script>document.addEventListener('click',e=>{const t=e.target.closest('#stab');if(!t)return;const o=document.body.classList.toggle('sopen');t.textContent=o?'▼':'▲'});</script>
 </body>
 </html>
