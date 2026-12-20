@@ -76,7 +76,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <svg id="garland" style="position:absolute;left:0;top:0;width:100%;height:64px" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
 <header><button id="back" class="arrow" aria-label="처음 화면으로 돌아가기" hidden><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl"><h1 id="ht"></h1><p id="hp"></p></div><div class="row"><button class="snd">음악 끄기</button><details id="yt"><summary>유튜브 뮤직</summary><div><a target="_blank" rel="noopener" href="https://music.youtube.com/playlist?list=PLkwUD7tcDeAX2G5L5VqXovSUfH5TPyLH2">파티 캐럴 37곡 틀기</a><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=rkDeB670JRc">텐션 올리는 팝 캐럴 모음 틀기</a><a id="ytm" target="_blank" rel="noopener" href="#" hidden>내가 넣은 음악 틀기</a><label for="ytu">다른 유튜브 주소 넣기</label><input id="ytu" type="url" placeholder="https://music.youtube.com/..."><p id="yts" role="status"></p><button id="ytoff" hidden>기본 캐럴로 돌아가기</button><p id="ythow">새 창에서 재생돼요. 이 홈페이지의 배경음악은 겹치지 않게 꺼져요.</p></div></details><label class="vol">음악 크기<input type="range" id="vol" min="0" max="100" step="5"></label><button id="full">전체 화면</button></div></header>
 <div id="lobby"><h1 id="logo" aria-label="정길's 크리스마스 파티 게임time!"></h1>
-<div class="party"><div class="gang" id="gl"></div><div class="gates"><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button></div><div class="gang" id="gr"></div></div></div>
+<div class="party"><div class="gang" id="gl"></div><div class="gates"><p class="credit"><i class="st">★</i> Game Idea by <b>한정길</b><i class="ht">♥</i><b>강하정</b><i class="ht">♥</i><b>김병건</b> <i class="st">★</i></p><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button></div><div class="gang" id="gr"></div></div></div>
 <div id="town" hidden></div>
 </section>
 
@@ -171,6 +171,9 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .lt{position:absolute;left:56px;right:56px;top:9px;height:12px;background:radial-gradient(circle,#ffd45c 4px,#ffd45c55 5px,transparent 6px) 0 50%/26px 12px repeat-x;animation:mq 1s steps(2) infinite}.lt.b{top:auto;bottom:9px;animation-delay:-.5s}
 @keyframes mq{50%{filter:brightness(.45)}}
 @media(max-width:700px){.cine{padding:22px 26px}.cine::before,.cine::after{width:26px}.lt{left:32px;right:32px}}
+.credit{flex-basis:100%;contain:inline-size;margin:0 0 4px;text-align:center;font:clamp(17px,1.8vw,26px)/1.3 Jua,sans-serif;color:#fff;text-shadow:0 3px 0 #4a0d1a,0 0 12px #0006}.gates .credit b{display:inline;font:inherit;white-space:nowrap;color:#ffd45c;margin:0 .15em}
+.credit i{font-style:normal;display:inline-block;animation:tw 1.4s ease-in-out infinite alternate}.credit .ht{color:#ff7db0;margin:0 .25em;animation-delay:-.7s}.credit .st{color:#ffd45c}
+@keyframes tw{to{transform:scale(1.35) rotate(12deg)}}
 #snow{position:absolute;left:0;bottom:0;width:100%;height:46px;pointer-events:none}
 #edit{width:100%;max-width:860px;text-align:left;display:grid;gap:12px}
 #edit textarea{width:100%;height:44vh;border:0;border-radius:16px;padding:16px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
