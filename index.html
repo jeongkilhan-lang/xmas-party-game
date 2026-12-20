@@ -126,6 +126,10 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .tl{display:flex;align-items:center;gap:12px;width:min(820px,100%);font:20px Jua,sans-serif}.tl input{flex:1;min-height:44px;accent-color:var(--sun)}
 .ytgo{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 28px;font:clamp(19px,2vw,26px) Jua,sans-serif;text-decoration:none}
 #ytp{position:fixed;left:0;bottom:0;width:320px;height:180px;opacity:0;pointer-events:none;z-index:-1}
+.adm{max-width:1100px}.adm section{background:#0003;border-radius:18px;padding:14px;display:grid;gap:8px}.adm .dn{font:20px Jua,sans-serif;display:flex;gap:10px;align-items:center;color:var(--sun)}
+.adm input{border:0;border-radius:10px;padding:9px;min-height:44px;font-size:16px;background:var(--snow);color:var(--ink)}.adm .dn input{flex:1;font:20px Jua,sans-serif}
+.slot{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1.6fr) 5em auto;gap:8px;align-items:center}.slot b{font:18px Jua,sans-serif;font-weight:400}.slot button{min-height:44px;font-size:16px;padding:6px 12px}
+@media(max-width:760px){.slot{grid-template-columns:4.5em minmax(0,1fr) 5em}.slot input[type=url]{grid-column:1/-1;order:5}.slot button{grid-column:1/-1;order:6}}
 #snow{position:absolute;left:0;bottom:0;width:100%;height:46px;pointer-events:none}
 #edit{width:100%;max-width:860px;text-align:left;display:grid;gap:12px}
 #edit textarea{width:100%;height:44vh;border:0;border-radius:16px;padding:16px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
@@ -310,6 +314,14 @@ const ytErr=c=>{const m=c===101||c===150||c===153?'이 영상은 주인이 다�
 const ytQ=(q,at)=>{if(!yt.ok)return;if(yt.mode==='bgm')yt.bgT=yt.p.getCurrentTime?.()||0;quiet();if(yt.mode!=='q'||yt.cur!==q.url){yt.mode='q';yt.cur=q.url;ytLoad(q.url,at)}else{yt.p.seekTo(at,true);yt.p.playVideo()}yt.p.setVolume(100)};
 setInterval(()=>{if(!yt.ok||yt.mode!=='q'||S.view!=='music')return;const r=$('#tl');if(!r)return;const t=yt.p.getCurrentTime?.()||0,d=yt.p.getDuration?.()||0;if(d)r.max=d;if(document.activeElement!==r)r.value=t;$('#tt').textContent=fmtT(t);$('#td').textContent=d?fmtT(d):'-:--';
  const on=yt.p.getPlayerState?.()===1,bs=document.querySelectorAll('#mbl i');bs.forEach((b,k)=>b.classList.toggle('on',on&&k<=(Date.now()/180|0)%bs.length))},250);
+// 관리자: 연대 4개 × 상·중·하 3곡을 칸으로 넣는다. 저장은 다른 게임과 같은 줄 글 형식.
+const LV=['상','중','하'];
+const mgrid=t=>{const r=rows(t||''),dec=[...new Set(r.map(x=>x[0]).filter(Boolean))];while(dec.length<4)dec.push(['1980년대','1990년대','2000~2010년대','2020년대'].find(x=>!dec.includes(x))||'새 연대');
+ return dec.map(d=>({d,s:LV.map(l=>{const x=r.find(x=>x[0]===d&&(/상|3/.test(x[1]||'')?'상':/하|1/.test(x[1]||'')?'하':'중')===l)||[];return {t:x[2]&&x[2]!=='정답 노래 제목'?x[2]:'',u:x[3]||'',a:x[4]&&x[4]!=='0:00'?x[4]:''}})}))};
+const mform=()=>[...document.querySelectorAll('.adm section')].map((e,d)=>{const n=$('#md'+d).value.trim()||'연대 '+(d+1);return LV.map((l,k)=>[n,l,$(`#mt${d}${k}`).value.trim()||'정답 노래 제목',$(`#mu${d}${k}`).value.trim(),$(`#ma${d}${k}`).value.trim()||'0:00'].join(' | ')).join('\n')}).join('\n');
+const admin=()=>{const gr=mgrid(S.edit);return `<div id="edit" class="adm"><p class="note">연대마다 상 3점, 중 2점, 하 1점 노래를 하나씩 넣어요. 유튜브나 유튜브 뮤직에서 노래 주소를 복사해 붙여 넣고, 시작 시간은 1:05처럼 적어요.</p>
+ ${gr.map((x,d)=>`<section><label class="dn">연대 이름 <input id="md${d}" value="${esc(x.d)}"></label>${x.s.map((c,k)=>`<div class="slot"><b>${LV[k]} ${3-k}점</b><input id="mt${d}${k}" placeholder="정답 (노래 제목)" value="${esc(c.t)}" aria-label="${esc(x.d)} ${LV[k]} 정답"><input id="mu${d}${k}" type="url" placeholder="https://music.youtube.com/watch?v=..." value="${esc(c.u)}" aria-label="${esc(x.d)} ${LV[k]} 유튜브 주소"><input id="ma${d}${k}" class="at" placeholder="0:00" value="${esc(c.a)}" aria-label="${esc(x.d)} ${LV[k]} 시작 시간">${yt.ok?`<button data-a="mtry${d}${k}">들어보기</button>`:''}</div>`).join('')}</section>`).join('')}
+ <p id="msg">${net.can?'저장하면 친구들 화면에도 똑같이 바뀌어요.':'저장한 노래는 지금 쓰는 브라우저에만 남아요. 게임을 틀 컴퓨터에서 넣어 주세요.'}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장하고 게임하기','main')}</div></div>`};
 const mcells=()=>rows(text(G[2])).map((r,k)=>{const lv=/상|3/.test(r[1]||'')?'상':/하|1/.test(r[1]||'')?'하':'중';return {k,dec:r[0]||'',lv,pt:{상:3,중:2,하:1}[lv],title:r[2]||'',url:(r[3]||'').trim(),at:secs(r[4])}});
 
 // 배경음악: 옛 캐럴을 오르골 소리로 이어서 연주. 효과음: fx('이름')
@@ -402,11 +414,11 @@ const manager=g=>{const a=g.media==='audio',m=mine(g);return `<div id="edit"><p 
  <label class="chk"><input type="checkbox" id="base" ${S.base[g.media]||!m.length?'checked':''} ${m.length?'':'disabled'}> ${a?'기본 캐럴 10곡도 같이 틀기':'연습용 그림도 같이 쓰기'}</label><div class="row">${btn('close','다 됐어요','main')}</div></div>`};
 
 const house=(g,i)=>`<button data-g="${g.id}"><svg viewBox="0 0 200 190" aria-hidden="true"><ellipse cx="100" cy="184" rx="96" ry="9" fill="#e9b8a8"/><path d="M136 22h22v46h-22z" fill="#7d2a2a"/><path d="M132 16h30v12q-4 8-8 0-5 9-10 1-6 7-12-1z" fill="#fff"/><path d="M30 80h140v104H30z" fill="${g.wall}"/><path d="M134 80h36v104h-36z" fill="#3a0a14" opacity=".13"/><path d="M100 14L10 88h180z" fill="${g.c}"/><path d="M100 8L8 84q2 12 12 6 6 10 16 0 8 12 19-1 9 12 20 0 10 10 24-1 10 12 22 0 10 11 22 0 10 12 20 0 10 8 17 1 10 4 12-5z" fill="#fffaf6" transform="translate(0 -4) scale(1 .78)"/><rect x="62" y="84" width="76" height="66" rx="${i%2?38:8}" fill="#fff"/><rect x="67" y="89" width="66" height="56" rx="${i%2?30:5}" fill="#ffd45c"/>${g.icon}<path d="M36 184v-24q10-10 20 0v24zM144 184v-24q10-10 20 0v24z" fill="#17513c"/><path d="M34 162q12-16 24 0zM142 162q12-16 24 0z" fill="#fffaf6"/><path d="M20 186q80-14 160 0z" fill="#fffaf6"/></svg><span>${g.name}</span></button>`;
-const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home').hidden=!!g;$('#play').hidden=!g;$('#score').hidden=!S.view||S.view==='solo'||SOLO.has(S.view);
+const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home').hidden=!!g;$('#play').hidden=!g;$('#score').hidden=!S.view||S.view==='music'&&S.edit!==null||S.view==='solo'||SOLO.has(S.view);
  if(!g){$('#lobby').hidden=!!side;$('#town').hidden=!side;$('#home').classList.toggle('lob',!side);$('#ht').textContent=side?.name||'';$('#hp').textContent=side?'어떤 게임을 할까요?':'';if(!side){$('#back').hidden=true;return}$('#back').hidden=!side;const l=side?G.filter(x=>x.side===side.id):SIDES;$('#town').className=l.length===2?'two':'';$('#town').innerHTML=l.map(house).join('');return}
- $('#play').className='g-'+g.id;$('#play').style.setProperty('--c',g.c);$('#gname').textContent=g.name;$('#eb').hidden=S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':'문제 바꾸기';
+ $('#play').className='g-'+g.id;$('#play').style.setProperty('--c',g.c);$('#gname').textContent=g.name;$('#eb').hidden=S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':g.id==='music'?'관리자 · 음악 등록':'문제 바꾸기';
  const a=document.activeElement?.dataset?.a,st=$('#stage');
- if(S.edit!==null){if(g.media){st.innerHTML=manager(g);return}
+ if(S.edit!==null){if(g.media){st.innerHTML=manager(g);return}if(g.id==='music'){$('#gname').textContent='관리자 · 음악 등록';st.innerHTML=admin();return}
   st.innerHTML=`<div id="edit"><label for="ta">한 줄에 하나씩 적어요. 형식은 <b>${esc(g.fmt)}</b></label><textarea id="ta" spellcheck="false"></textarea><p id="msg">${net.can?'저장하면 친구들 화면에도 똑같이 바뀌어요.':'바꾼 내용은 지금 쓰는 브라우저에만 저장돼요. 함께 고치려면 주인에게 편집자로 초대받아 주세요.'}${g.id==='price'?' 처음에 들어 있는 가격은 예시예요.':''}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장','main')}</div></div>`;$('#ta').value=S.edit;$('#ta').oninput=e=>S.edit=e.target.value;return}
  st.innerHTML=views[g.id](item());if(a)st.querySelector(`[data-a="${a}"]`)?.focus()};
 
@@ -443,6 +455,7 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(a==='tile'){const c=shuffle(12).find(x=>!S.open.includes(x));if(c!==undefined)S.open.push(c)}
  else if(m=a.match(/^p(\d+)$/))return play(+m[1]);
  else if(a==='stop')return stop();
+ else if(m=a.match(/^mtry(\d)(\d)$/)){const u=$(`#mu${m[1]}${m[2]}`).value.trim();if(!ytId(u))return void($('#msg').textContent='노래 주소를 먼저 넣어 주세요.');yt.cur='';return ytQ({url:u},secs($(`#ma${m[1]}${m[2]}`).value))}
  else if(m=a.match(/^mc(\d+)$/)){S.pick=+m[1];S.phase='ready'}
  else if(a==='mboard'){stop();S.pick=-1;S.phase='ready'}
  else if(a==='mreset'){S.used=[];S.pick=-1}
@@ -462,13 +475,13 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(a==='edit'){stop();fresh();S.edit=g.media?'':text(g)}
  else if(a==='close'){g.media?begin():S.edit=null}
  else if(a==='reset')S.edit=g.data;
- else if(a==='save'){const r=rows(S.edit),bad=g.id==='price'&&r.find(x=>!x[1]||goods(x[1]).some(y=>!y));
+ else if(a==='save'){if(g.id==='music'){stop();S.edit=mform()}const r=rows(S.edit),bad=g.id==='price'&&r.find(x=>!x[1]||goods(x[1]).some(y=>!y));
   if(!r.length)return void($('#msg').textContent='한 줄 이상 적어 주세요.');
   const badm=g.id==='music'&&r.find(x=>x.length<3||x[3]&&!ytId(x[3]));if(badm)return void($('#msg').textContent=`‘${badm.slice(0,3).join(' | ')}’ 줄을 확인해 주세요. 연대 | 상 | 정답 | 유튜브 링크 | 시작 시간 순서로 쓰고, 링크는 노래 하나의 주소여야 해요. 유튜브 뮤직에서는 노래 옆 ⋮ → 공유 → 복사로 받으면 돼요.`);
   if(bad)return void($('#msg').textContent=`‘${bad[0]}’ 줄을 확인해 주세요. 물건마다 끝에 가격을 쓰고 / 로 나눠요. 예: 케이크 32,000 / 콜라 3,600`);
   const v=S.edit;if(net.can){const before=net.q[g.id];net.q[g.id]=v;save('q.'+g.id,null);net.db.doc('q/'+g.id).set({text:v}).catch(()=>{net.q[g.id]=before;save('q.'+g.id,v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.'+g.id,v===g.data&&!net.q[g.id]?null:v);begin()}
  draw()};
-const go=v=>{v=[...G,...SIDES].some(g=>g.id===v)?v:'';if(v===S.view&&S.order.length)return draw();S.view=v;cur()?begin():(stop(),S.edit=null);draw();scrollTo(0,0)};
+const go=v=>{if(v==='music-admin'){S.view='music';begin();S.edit=text(G[2]);return draw()}v=[...G,...SIDES].some(g=>g.id===v)?v:'';if(v===S.view&&S.order.length)return draw();S.view=v;cur()?begin():(stop(),S.edit=null);draw();scrollTo(0,0)};
 const nav=v=>{location.hash=v;go(v)};
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(e.detail)b.blur();const D=b.dataset;
@@ -495,7 +508,7 @@ $('#yt').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  else{snd.on=false;save('snd',snd);sound()}$('#yt').open=false});
 $('#ytoff').addEventListener('click',()=>{snd.yt=null;save('snd',snd);if(yt.mode==='bgm'){yt.p?.pauseVideo?.();yt.mode=''}sound();ytLobby();$('#yts').textContent=''});
 ytBoot();
-document.addEventListener('input',e=>{if(e.target.id==='vol'){snd.vol=+e.target.value;save('snd',snd);return sound()}if(e.target.id==='tl'){const q=mcells()[S.pick];if(!yt.ok||!q)return;if(yt.mode!=='q'||yt.cur!==q.url)ytQ(q,+e.target.value);else yt.p.seekTo(+e.target.value,true);return}const t=e.target,D=t.dataset,f=files.find(f=>f.id===(D.f||D.at)),nf=net.media.find(f=>f.id===D.f);
+document.addEventListener('input',e=>{if(e.target.id==='vol'){snd.vol=+e.target.value;save('snd',snd);return sound()}if(e.target.closest?.('.adm')){S.edit=mform();return}if(e.target.id==='tl'){const q=mcells()[S.pick];if(!yt.ok||!q)return;if(yt.mode!=='q'||yt.cur!==q.url)ytQ(q,+e.target.value);else yt.p.seekTo(+e.target.value,true);return}const t=e.target,D=t.dataset,f=files.find(f=>f.id===(D.f||D.at)),nf=net.media.find(f=>f.id===D.f);
  if(nf){clearTimeout(nf.t);nf.t=setTimeout(()=>net.db.doc('media/'+nf.id).update({title:t.value}).catch(()=>toast('이름을 저장하지 못했어요.')),700);return}
  if(D.i){S.teams[D.i].n=t.value;save('teams',S.teams)}
  else if(D.gs){const n=+t.value.replace(/\D/g,'');S.guess[D.gs]=n||0;t.value=n?n.toLocaleString('ko-KR'):''}
