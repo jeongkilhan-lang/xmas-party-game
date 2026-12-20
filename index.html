@@ -132,6 +132,8 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .fb{background:var(--snow);color:var(--ink);border-radius:14px;min-height:44px;display:grid;place-items:center;padding:0 12px;font-size:16px;cursor:pointer;position:relative;overflow:hidden}.fb input{position:absolute;inset:0;opacity:0;cursor:pointer}.fb:focus-within{outline:4px solid var(--sun)}
 .slot{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1.6fr) 5em auto auto;gap:8px;align-items:center}.slot b{font:18px Jua,sans-serif;font-weight:400}.slot button{min-height:44px;font-size:16px;padding:6px 12px}
 @media(max-width:760px){.slot{grid-template-columns:4.5em minmax(0,1fr) 5em}.slot input[type=url]{grid-column:1/-1;order:5}.slot>button,.slot .fb{order:6}.slot>button{grid-column:1/3}}
+.emed .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.emed label{display:grid;gap:6px;font:22px Jua,sans-serif}.emed textarea{height:44vh;width:100%;border:0;border-radius:16px;padding:14px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
+@media(max-width:700px){.emed .two{grid-template-columns:1fr}.emed textarea{height:30vh}}
 #snow{position:absolute;left:0;bottom:0;width:100%;height:46px;pointer-events:none}
 #edit{width:100%;max-width:860px;text-align:left;display:grid;gap:12px}
 #edit textarea{width:100%;height:44vh;border:0;border-radius:16px;padding:16px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
@@ -249,7 +251,8 @@ const G=[
 🚪🦁🧙‍♀️❄️ | 나니아 연대기
 🚆🧟‍♂️🏃👧 | 부산행
 🍑📦🏠🌧️ | 기생충
-🤠🚀🧸👦 | 토이 스토리`},
+🤠🚀🧸👦 | 토이 스토리
+=== 실전 ===`},
 {id:'chair',side:'solo',name:'의자 랜덤깡',c:'#17513c',wall:'#f3dccb',fmt:'결과 | 장수',how:'의자 밑에 번호표를 미리 붙여 두세요. 뽑힌 번호에 앉은 사람이 주인공!',
  icon:'<path d="M84 98v48M84 122h30v24" fill="none" stroke="#17513c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
  data:`선물 당첨! | 3
@@ -380,14 +383,18 @@ const fx=k=>{if(!ready)return;audio();const t=ac.currentTime,T=(h,at=0,d=.3,v=.2
   end:()=>{[0,.22,.44].forEach(d=>T(440,d,.2,.35));T(330,.66,1,.35)},
   miss:()=>{T(233,0,.3,.3);T(185,.25,.7,.3)}})[k]()};
 
-let S={view:'',i:0,order:[],phase:'ready',open:[],ok:0,pass:0,sec:60,ms:267,seats:load('seats',20),left:[],got:[],res:'',guess:{},pick:-1,used:[],base:load('base',{audio:true,image:true}),edit:null,
+let S={view:'',i:0,order:[],phase:'ready',open:[],ok:0,pass:0,sec:60,ms:267,seats:load('seats',20),left:[],got:[],res:'',guess:{},pick:-1,eset:0,used:[],base:load('base',{audio:true,image:true}),edit:null,
  teams:load('teams',[1,2,3,4,5,6,7,8].map(i=>({n:i+'팀',s:0})))};
 let endAt=0,player=null;
 const cur=()=>G.find(g=>g.id===S.view);
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const text=g=>{const l=load('q.'+g.id,null),s=net.q[g.id];return (net.can?s??l:l??s)??g.data};
 const rows=s=>s.split('\n').filter(l=>l.trim()).map(l=>l.split('|').map(x=>x.trim()));
-const lines=g=>g.media?[...mine(g),...(S.base[g.media]||!mine(g).length?(g.media==='audio'?SONGS:DEMO):[])]:rows(text(g));
+// 이모지: 시범 문제와 실전 문제를 '=== 실전 ===' 줄로 나눠 한 글에 저장한다.
+const EMK='=== 실전 ===';
+const esets=t=>{const[a,b='']=String(t||'').split(EMK);return [rows(a),rows(b)]};
+const ejoin=(a,b)=>a.trim()+'\n'+EMK+'\n'+b.trim();
+const lines=g=>g.id==='emoji'?esets(text(g))[S.eset]:g.media?[...mine(g),...(S.base[g.media]||!mine(g).length?(g.media==='audio'?SONGS:DEMO):[])]:rows(text(g));
 const words=q=>(q[1]??q[0]).split(',').map(x=>x.trim()).filter(Boolean);
 const goods=s=>(s||'').split('/').map(x=>x.trim().match(/^(.+?)\s+([\d,]+)\s*원?$/)).map(m=>m&&[m[1],+m[2].replace(/,/g,'')]);
 const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -423,7 +430,7 @@ music:()=>{const L=mcells(),q=L[S.pick];
  ${show?`<p class="note">맞힌 팀을 눌러 ${q.pt}점을 주세요.</p><div class="row">${S.teams.map((x,i)=>btn('mw'+i,esc(x.n))).join('')}${btn('mnone','아무도 못 맞힘')}</div>`:`<div class="row">${btn('mshow','정답 보기',canPlay(q.url)?'':'main')}</div>`}<div class="row">${btn('mboard','판으로 돌아가기','off')}</div>`},
 poster:q=>{const all=S.phase==='show';return `<div class="poster"><img src="${q.blob||q.asset?src(q):q[1]}" alt="${all?esc(title(q)):'가려진 포스터'}"><div>${[...Array(12).keys()].map(i=>`<button data-a="t${i}" class="${all||S.open.includes(i)?'gone':''}" ${all||S.open.includes(i)?'tabindex="-1"':''} aria-label="${i+1}번 칸 열기">${i+1}</button>`).join('')}</div></div>${all?`<p class="ans">${esc(title(q))}</p>`:''}${q.blob||q.asset?'':'<p>연습용 그림이에요. 위의 ‘포스터 넣기’로 바꿀 수 있어요.</p>'}`+(all?'':`<div class="row">${btn('tile','아무 칸이나 열기')}</div>`)+pager(all?nextText():'정답 보기')},
 shout:timed,body:timed,
-emoji:q=>`<p class="big">${esc(q[0])}</p>${S.phase==='show'?`<p class="ans">${esc(q[1]||'')}</p>`:''}`+pager(S.phase==='show'?nextText():'정답 보기'),
+emoji:q=>`<div class="row">${pick('eset',0,'시범게임')}${pick('eset',1,'실전게임')}</div>`+(!q?note(S.eset?'아직 실전 문제가 없어요. 오른쪽 위 ‘문제 바꾸기’에서 넣어 주세요.':'아직 시범 문제가 없어요. 오른쪽 위 ‘문제 바꾸기’에서 넣어 주세요.'):`<p class="big">${esc(q[0])}</p>${S.phase==='show'?`<p class="ans">${esc(q[1]||'')}</p>`:''}`+pager(S.phase==='show'?nextText():'정답 보기')),
 chair:()=>{const done=S.got.length>=S.seats;
  return S.phase==='spin'?`<p class="mid big">두구두구두구</p><p class="seat" id="spin" aria-live="off">?</p>`
  :S.phase==='show'?`<p class="mid big">의자 밑을 확인하세요!</p><p class="seat">${S.got.at(-1)}</p>${S.res?`<p class="ans">${esc(S.res)}</p><div class="row">${btn('spin',done?'모두 뽑았어요':'다음 번호 뽑기','main')}</div>`:`<div class="row">${btn('result','결과 깡!','main')}</div>`}<p>지금까지 뽑힌 번호 ${S.got.join(', ')}</p><div class="row">${btn('clear','처음부터')}</div>`
@@ -440,6 +447,8 @@ const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home
  $('#play').className='g-'+g.id;$('#play').style.setProperty('--c',g.c);$('#gname').textContent=g.name;$('#eb').hidden=S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':g.id==='music'?'관리자 · 음악 등록':'문제 바꾸기';
  const a=document.activeElement?.dataset?.a,st=$('#stage');
  if(S.edit!==null){if(g.media){st.innerHTML=manager(g);return}if(g.id==='music'){$('#gname').textContent='관리자 · 음악 등록';st.innerHTML=admin();return}
+  if(g.id==='emoji'){const[a,b='']=S.edit.split(EMK);st.innerHTML=`<div id="edit" class="emed"><p class="note">한 줄에 하나씩 <b>이모지 | 정답</b> 으로 적어요.</p><div class="two"><label>시범게임<textarea id="ta0" spellcheck="false"></textarea></label><label>실전게임<textarea id="ta1" spellcheck="false"></textarea></label></div><p id="msg">${net.can?'저장하면 친구들 화면에도 똑같이 바뀌어요.':'바꾼 내용은 지금 쓰는 브라우저에만 저장돼요.'}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장','main')}</div></div>`;
+   $('#ta0').value=a.trim();$('#ta1').value=b.trim();$('#ta0').oninput=$('#ta1').oninput=()=>S.edit=ejoin($('#ta0').value,$('#ta1').value);return}
   st.innerHTML=`<div id="edit"><label for="ta">한 줄에 하나씩 적어요. 형식은 <b>${esc(g.fmt)}</b></label><textarea id="ta" spellcheck="false"></textarea><p id="msg">${net.can?'저장하면 친구들 화면에도 똑같이 바뀌어요.':'바꾼 내용은 지금 쓰는 브라우저에만 저장돼요. 함께 고치려면 주인에게 편집자로 초대받아 주세요.'}${g.id==='price'?' 처음에 들어 있는 가격은 예시예요.':''}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장','main')}</div></div>`;$('#ta').value=S.edit;$('#ta').oninput=e=>S.edit=e.target.value;return}
  st.innerHTML=views[g.id](item());if(a)st.querySelector(`[data-a="${a}"]`)?.focus()};
 
@@ -486,6 +495,7 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
   if(a==='mstart'||!ours(q))return pPlay(q,q.at);
   if(a==='mplay')return pToggle();pSeek(pT()+(a==='mf5'?5:-5));return}
  else if(m=a.match(/^mx(\d)(\d)$/)){$(`#mu${m[1]}${m[2]}`).value='';S.edit=mform()}
+ else if(m=a.match(/^eset(\d)$/)){if(S.eset!==+m[1]){S.eset=+m[1];begin()}}
  else if(m=a.match(/^(sec|ms)(\d+)$/))S[m[1]]=+m[2];
  else if(m=a.match(/^seat(-?1)$/)){S.seats=Math.min(300,Math.max(1,S.seats+ +m[1]));save('seats',S.seats)}
  else if(a==='spin')return spin();
@@ -497,8 +507,9 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(a==='edit'){stop();fresh();S.edit=g.media?'':text(g)}
  else if(a==='close'){g.media?begin():S.edit=null}
  else if(a==='reset')S.edit=g.data;
- else if(a==='save'){if(g.id==='music'){stop();S.edit=mform()}const r=rows(S.edit),bad=g.id==='price'&&r.find(x=>!x[1]||goods(x[1]).some(y=>!y));
+ else if(a==='save'){if(g.id==='music'){stop();S.edit=mform()}const r=g.id==='emoji'?[1]:rows(S.edit),bad=g.id==='price'&&r.find(x=>!x[1]||goods(x[1]).some(y=>!y));
   if(!r.length)return void($('#msg').textContent='한 줄 이상 적어 주세요.');
+  if(g.id==='emoji'&&!esets(S.edit).some(x=>x.length))return void($('#msg').textContent='시범이나 실전에 한 줄 이상 적어 주세요.');
   const badm=g.id==='music'&&r.find(x=>x.length<3||x[3]&&!ytId(x[3])&&!isF(x[3]));if(badm)return void($('#msg').textContent=`‘${badm.slice(0,3).join(' | ')}’ 줄을 확인해 주세요. 연대 | 상 | 정답 | 유튜브 링크 | 시작 시간 순서로 쓰고, 링크는 노래 하나의 주소여야 해요. 유튜브 뮤직에서는 노래 옆 ⋮ → 공유 → 복사로 받으면 돼요.`);
   if(bad)return void($('#msg').textContent=`‘${bad[0]}’ 줄을 확인해 주세요. 물건마다 끝에 가격을 쓰고 / 로 나눠요. 예: 케이크 32,000 / 콜라 3,600`);
   const v=S.edit;if(net.can){const before=net.q[g.id];net.q[g.id]=v;save('q.'+g.id,null);net.db.doc('q/'+g.id).set({text:v}).catch(()=>{net.q[g.id]=before;save('q.'+g.id,v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.'+g.id,v===g.data&&!net.q[g.id]?null:v);begin()}
