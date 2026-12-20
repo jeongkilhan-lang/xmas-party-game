@@ -59,7 +59,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .guy.hop svg{animation:hop .6s cubic-bezier(.3,1.6,.6,1)}@keyframes hop{40%{transform:translateY(-46px) rotate(10deg) scale(1.1)}}
 .bl circle{animation:bl .5s steps(2) infinite alternate}.bl circle:nth-child(2n){animation-delay:-.5s}@keyframes bl{from{filter:none;opacity:1}to{opacity:.55}}
 .say{position:absolute;left:50%;bottom:97%;translate:-50% 0;background:#fff;color:#4a0d1a;border:4px solid #4a0d1a;border-radius:18px;padding:5px 13px;font:19px/1.25 Jua,sans-serif;white-space:nowrap;z-index:4;animation:say .35s cubic-bezier(.3,1.8,.6,1)}@keyframes say{from{transform:scale(0)}}
-.gates{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding-bottom:26px}.gates button:nth-child(3){background:#ff9ec4;rotate:-2deg}.gates button{width:clamp(140px,19vw,270px);padding:18px 8px 20px;border:7px solid #4a0d1a;border-radius:34px;background:#ffd45c;color:#4a0d1a;font-size:clamp(17px,1.9vw,25px);box-shadow:0 12px 0 #4a0d1a;rotate:-3deg;transition:transform .15s}.gates button+button{background:#6ff0dc;rotate:3deg}.gates button:hover{transform:scale(1.07)}.gates button:active{transform:translateY(9px)}.gates b{display:block;white-space:nowrap;font:clamp(32px,4.4vw,64px)/1.1 "Black Han Sans",Jua,sans-serif}
+.gates{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding-bottom:26px}.gates button{width:clamp(140px,19vw,270px);padding:18px 8px 20px;border:7px solid #4a0d1a;border-radius:34px;background:#ffd45c;color:#4a0d1a;font-size:clamp(17px,1.9vw,25px);box-shadow:0 12px 0 #4a0d1a;rotate:-3deg;transition:transform .15s}.gates button+button{background:#6ff0dc;rotate:3deg}.gates button:hover{transform:scale(1.07)}.gates button:active{transform:translateY(9px)}.gates b{display:block;white-space:nowrap;font:clamp(32px,4.4vw,64px)/1.1 "Black Han Sans",Jua,sans-serif}
 .enter #logo{animation:slam .7s cubic-bezier(.2,1.7,.5,1)}@keyframes slam{from{transform:scale(3) rotate(14deg);opacity:0}}.enter .gang svg{animation:jump .8s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--d)*.08s)}.enter .guy:nth-child(n) svg{--d:inherit}@keyframes jump{from{transform:translateY(340px) scale(.4)}}.enter .guy.hop svg{animation:hop .6s cubic-bezier(.3,1.6,.6,1)}
 @media(max-width:760px){.party{grid-template-columns:1fr 1fr;gap:34px 0}.gates{grid-column:1/-1;grid-row:1;justify-content:center;padding:12px 0 18px}.gang{margin:0 -4px}.guy{width:46%;margin:0 -6%}.say{font-size:15px}#gl .guy:first-child .say{left:0;translate:0 0}#gr .guy:last-child .say{left:auto;right:0;translate:0 0}#yt{position:static!important}#yt div{left:0;right:0;width:auto;top:100%}#home #logo{font-size:13.4vw;margin-top:14px}}
 </style>
@@ -76,7 +76,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <svg id="garland" style="position:absolute;left:0;top:0;width:100%;height:64px" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
 <header><button id="back" class="arrow" aria-label="처음 화면으로 돌아가기" hidden><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl"><h1 id="ht"></h1><p id="hp"></p></div><div class="row"><button class="snd">음악 끄기</button><details id="yt"><summary>유튜브 뮤직</summary><div><a target="_blank" rel="noopener" href="https://music.youtube.com/playlist?list=PLkwUD7tcDeAX2G5L5VqXovSUfH5TPyLH2">파티 캐럴 37곡 틀기</a><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=rkDeB670JRc">텐션 올리는 팝 캐럴 모음 틀기</a><a id="ytm" target="_blank" rel="noopener" href="#" hidden>내가 넣은 음악 틀기</a><label for="ytu">다른 유튜브 주소 넣기</label><input id="ytu" type="url" placeholder="https://music.youtube.com/..."><p id="yts" role="status"></p><button id="ytoff" hidden>기본 캐럴로 돌아가기</button><p id="ythow">새 창에서 재생돼요. 이 홈페이지의 배경음악은 겹치지 않게 꺼져요.</p></div></details><label class="vol">음악 크기<input type="range" id="vol" min="0" max="100" step="5"></label><button id="full">전체 화면</button></div></header>
 <div id="lobby"><h1 id="logo" aria-label="정길's 크리스마스 파티 게임time!"></h1>
-<div class="party"><div class="gang" id="gl"></div><div class="gates"><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button><button data-g="friend"><b>친구들</b>우리가 만든 게임!</button></div><div class="gang" id="gr"></div></div></div>
+<div class="party"><div class="gang" id="gl"></div><div class="gates"><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button></div><div class="gang" id="gr"></div></div></div>
 <div id="town" hidden></div>
 </section>
 
@@ -126,8 +126,6 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .tl{display:flex;align-items:center;gap:12px;width:min(820px,100%);font:20px Jua,sans-serif}.tl input{flex:1;min-height:44px;accent-color:var(--sun)}
 .ytgo{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 28px;font:clamp(19px,2vw,26px) Jua,sans-serif;text-decoration:none}
 #ytp{position:fixed;left:0;bottom:0;width:320px;height:180px;opacity:0;pointer-events:none;z-index:-1}
-#fgv{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#2f7a4a}#fgv[hidden]{display:none}#fgv nav{display:flex;align-items:center;gap:14px;padding:10px 16px;color:#fff}#fgv h2{margin:0;font:clamp(22px,3vw,34px) Jua,sans-serif}#fgv iframe{flex:1;border:0;background:#fff;width:100%}
-.fnote{grid-column:1/-1;background:var(--snow);color:var(--ink);border-radius:18px;padding:18px;font:clamp(18px,2.2vw,26px)/1.4 Jua,sans-serif;text-align:center}
 #snow{position:absolute;left:0;bottom:0;width:100%;height:46px;pointer-events:none}
 #edit{width:100%;max-width:860px;text-align:left;display:grid;gap:12px}
 #edit textarea{width:100%;height:44vh;border:0;border-radius:16px;padding:16px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
@@ -138,7 +136,6 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <svg id="snow" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q200 0 420 22T820 18T1200 12V46H0Z" fill="#fffaf6"/></svg>
 </section>
 </main>
-<div id="fgv" hidden><nav><button id="fgb" class="arrow" aria-label="친구들 게임 목록으로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="fgn"></h2></nav><iframe id="fgi" title="친구 게임" allow="autoplay; fullscreen"></iframe></div>
 
 <style>
 #score{position:sticky;bottom:0;background:var(--snow);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:8px max(12px,2vw) 12px;z-index:2}
@@ -159,17 +156,7 @@ const save=(k,v)=>{try{v===null?localStorage.removeItem('xmas.'+k):localStorage.
 // 큰 메뉴와 게임 목록. data 한 줄이 문제 하나, 칸은 | 로 나눈다.
 const SIDES=[
 {id:'team',name:'팀전',c:'#8d1d3f',wall:'#ffd9c9',icon:'<g fill="#b91d2e"><circle cx="82" cy="110" r="8"/><circle cx="118" cy="110" r="8"/><path d="M68 143q0-22 14-22t14 22zM104 143q0-22 14-22t14 22z"/></g><circle cx="100" cy="104" r="9" fill="#5c0d1c"/><path d="M83 145q0-28 17-28t17 28z" fill="#5c0d1c"/>'},
-{id:'solo',name:'개인전',c:'#1f5f86',wall:'#cfe6f2',icon:'<circle cx="100" cy="106" r="11" fill="#1f5f86"/><path d="M79 145q0-26 21-26t21 26z" fill="#1f5f86"/>'},
-{id:'friend',name:'친구들 게임',c:'#2f7a4a',wall:'#d9f0dc',icon:'<path d="M100 96l8 16 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z" fill="#2f7a4a"/>'}];
-// 친구들 게임: GitHub 사이트의 games 폴더에 올린 .html 파일이 저절로 집으로 나타난다.
-let FR=null;
-const frIcon='<path d="M86 104h28v34H86z" fill="#2f7a4a"/><path d="M80 98h40v10H80z" fill="#3fa35f"/><path d="M100 98q-14-18-20-6t20 6q14-18 20-6t-20 6" fill="none" stroke="#ffd45c" stroke-width="4"/>';
-const frLoad=async()=>{const h=location.hostname.match(/^([\w-]+)\.github\.io$/),r=location.pathname.split('/')[1];if(!h){FR=[];return}
- try{const x=await fetch(`https://api.github.com/repos/${h[1]}/${r||h[1]+'.github.io'}/contents/games`);const l=x.ok?await x.json():[];FR=(Array.isArray(l)?l:[]).filter(f=>/\.html?$/i.test(f.name)).map((f,i)=>({id:'fg'+i,file:'games/'+encodeURIComponent(f.name),name:f.name.replace(/\.html?$/i,'').normalize('NFC'),c:['#2f7a4a','#b4452a','#6a3a86','#1f5f86'][i%4],wall:['#d9f0dc','#ffe3b5','#ead8f1','#cfe6f2'][i%4],icon:frIcon}))}catch{FR=[]}
- if(S.view==='friend')draw()};
-let fgOpen=false;
-const openFG=i=>{const g=FR?.[i];if(!g)return;fgOpen=true;sound();$('#fgn').textContent=g.name;$('#fgi').src=g.file;$('#fgv').hidden=false;$('#fgb').focus()};
-const closeFG=()=>{fgOpen=false;$('#fgv').hidden=true;$('#fgi').src='about:blank';sound()};
+{id:'solo',name:'개인전',c:'#1f5f86',wall:'#cfe6f2',icon:'<circle cx="100" cy="106" r="11" fill="#1f5f86"/><path d="M79 145q0-26 21-26t21 26z" fill="#1f5f86"/>'}];
 const G=[
 {id:'blink',side:'team',name:'눈 깜짝할 사이!',c:'#17513c',wall:'#cfe6f2',fmt:'문제 이름 | 단어, 단어, 단어',inorder:1,
  icon:'<path d="M70 118q30-32 60 0-30 30-60 0z" fill="#fff"/><circle cx="100" cy="118" r="12" fill="#17513c"/>',
@@ -308,7 +295,7 @@ const later=(f,ms)=>timers.push(setTimeout(f,ms));
 // 유튜브 재생: 유튜브 공식 플레이어를 보이지 않게 띄워 소리만 쓴다. Claude 링크처럼 막힌 곳에서는 yt.no=true.
 const ytOK=u=>/^https:\/\/((www|m|music)\.)?(youtube\.com|youtu\.be)\/\S+$/.test(u||'');const ytOK0=ytOK;
 const ytId=u=>ytOK(u)?(String(u).match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/)?.[1]||null):null;
-const ytList=u=>ytOK(u)?(String(u).match(/[?&]list=([\w-]+)/)?.[1]||null):null;
+const ytList=u=>{const l=ytOK(u)?(String(u).match(/[?&]list=([\w-]+)/)?.[1]||null):null;return l&&/^RD/.test(l)&&ytId(u)?null:l};
 const secs=v=>{v=String(v??'').trim();if(!v)return 0;const p=v.split(':').map(Number);return p.some(isNaN)?0:p.reduce((a,x)=>a*60+x,0)};
 const fmtT=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 const yt={p:null,ok:false,no:false,mode:'',bgT:0,wait:null};
@@ -317,7 +304,7 @@ const ytBoot=()=>{if(/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostn
  window.onYouTubeIframeAPIReady=()=>{try{yt.p=new YT.Player('ytp',{width:320,height:180,playerVars:{playsinline:1,controls:0,disablekb:1,rel:0,fs:0},
   events:{onReady:()=>{yt.ok=true;ytLobby();sound();if(S.view==='music')draw()},onStateChange:e=>ytState(e.data),onError:e=>ytErr(e.data)}})}catch{fail()}};
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=fail;document.head.append(s);setTimeout(fail,15000)};
-const ytLoad=(u,at=0)=>{const id=ytId(u),l=ytList(u);yt.p.setVolume?.(snd.vol);if(l&&(!id||yt.mode==='bgm'))yt.p.loadPlaylist({list:l,listType:'playlist',index:0,startSeconds:at});else yt.p.loadVideoById({videoId:id,startSeconds:at})};
+const ytLoad=(u,at=0)=>{const id=ytId(u),l=ytList(u);if(!id&&!l){toast('이 주소로는 틀 수 없어요. 노래나 재생목록 주소를 넣어 주세요.');return}yt.p.setVolume?.(snd.vol);if(l&&(!id||yt.mode==='bgm'))yt.p.loadPlaylist({list:l,listType:'playlist',index:0,startSeconds:at});else yt.p.loadVideoById({videoId:id,startSeconds:at})};
 const ytState=d=>{if(yt.mode==='bgm'&&d===0){const l=ytList(snd.yt);if(l)yt.p.playVideoAt?.(0);else{yt.p.seekTo(0,true);yt.p.playVideo()}}const b=$('[data-a=mplay]');if(b&&yt.mode==='q')b.textContent=d===1||d===3?'멈춤':'재생'};
 const ytErr=c=>{const m=c===101||c===150||c===153?'이 영상은 주인이 다른 사이트에서 틀지 못하게 막아 뒀어요. 같은 노래의 다른 영상 링크로 바꿔 주세요.':'유튜브 영상을 열지 못했어요. 링크를 확인해 주세요.';if(yt.mode==='q'&&$('#pm'))$('#pm').textContent=m;else toast(m)};
 const ytQ=(q,at)=>{if(!yt.ok)return;if(yt.mode==='bgm')yt.bgT=yt.p.getCurrentTime?.()||0;quiet();if(yt.mode!=='q'||yt.cur!==q.url){yt.mode='q';yt.cur=q.url;ytLoad(q.url,at)}else{yt.p.seekTo(at,true);yt.p.playVideo()}yt.p.setVolume(100)};
@@ -337,7 +324,7 @@ const song=()=>{if(!bgm)return;const[no,m,up]=MIX[mi++%MIX.length],[,b0,s]=SONGS
  for(let k=0;k<2;k++){let u=t;for(const[p,b]of notes){const f=freq(p);tone(f*2,u,Math.max(.4,b*q*1.3),.1,bgm);if(k){tone(f*4,u,.25,.035,bgm);if(b>=1)tone(f*2,u+q/2,.2,.04,bgm)}if(b>=1)tone(f/2,u,.28,.08,bgm);u+=b*q}
   for(let i=0;i<len;i++){const at=t+i*q,pos=((i-up)%m+m)%m;m===4?pos%2?noise(at,.12,.16,1600,'bandpass',bgm):thump(at):pos?noise(at,.09,.1,1600,'bandpass',bgm):thump(at);noise(at,.07,.07,7000,'highpass',bgm);noise(at+q/2,.05,.045,7500,'highpass',bgm)}t+=len*q}
  song.next=t;bt=setTimeout(song,Math.max(0,(t-ac.currentTime-.4)*1000))};
-const sound=()=>{const want=snd.on&&ready&&S.view!=='music'&&!fgOpen&&!document.hidden;
+const sound=()=>{const want=snd.on&&ready&&S.view!=='music'&&!document.hidden;
  if(yt.ok&&ytOK(snd.yt)){quiet();if(want){if(yt.mode!=='bgm'){yt.mode='bgm';yt.cur=snd.yt;ytLoad(snd.yt,yt.bgT)}yt.p.setVolume?.(level()*100)}else if(yt.mode==='bgm'){yt.bgT=yt.p.getCurrentTime?.()||0;yt.p.pauseVideo?.();yt.mode=''}}
  else if(want&&!bgm){audio();bgm=ac.createGain();bgm.gain.value=level();bgm.connect(ac.destination);song()}else if(!want)quiet();else bgm.gain.setTargetAtTime(level(),ac.currentTime,.12);if(yt.mode==='bgm'&&!ytOK(snd.yt)){yt.p?.pauseVideo?.();yt.mode=''}
  document.querySelectorAll('.snd').forEach(b=>{b.textContent=snd.on?'음악 끄기':'음악 켜기';b.hidden=S.view==='music'});$('#vol').value=snd.vol};
@@ -415,8 +402,8 @@ const manager=g=>{const a=g.media==='audio',m=mine(g);return `<div id="edit"><p 
  <label class="chk"><input type="checkbox" id="base" ${S.base[g.media]||!m.length?'checked':''} ${m.length?'':'disabled'}> ${a?'기본 캐럴 10곡도 같이 틀기':'연습용 그림도 같이 쓰기'}</label><div class="row">${btn('close','다 됐어요','main')}</div></div>`};
 
 const house=(g,i)=>`<button data-g="${g.id}"><svg viewBox="0 0 200 190" aria-hidden="true"><ellipse cx="100" cy="184" rx="96" ry="9" fill="#e9b8a8"/><path d="M136 22h22v46h-22z" fill="#7d2a2a"/><path d="M132 16h30v12q-4 8-8 0-5 9-10 1-6 7-12-1z" fill="#fff"/><path d="M30 80h140v104H30z" fill="${g.wall}"/><path d="M134 80h36v104h-36z" fill="#3a0a14" opacity=".13"/><path d="M100 14L10 88h180z" fill="${g.c}"/><path d="M100 8L8 84q2 12 12 6 6 10 16 0 8 12 19-1 9 12 20 0 10 10 24-1 10 12 22 0 10 11 22 0 10 12 20 0 10 8 17 1 10 4 12-5z" fill="#fffaf6" transform="translate(0 -4) scale(1 .78)"/><rect x="62" y="84" width="76" height="66" rx="${i%2?38:8}" fill="#fff"/><rect x="67" y="89" width="66" height="56" rx="${i%2?30:5}" fill="#ffd45c"/>${g.icon}<path d="M36 184v-24q10-10 20 0v24zM144 184v-24q10-10 20 0v24z" fill="#17513c"/><path d="M34 162q12-16 24 0zM142 162q12-16 24 0z" fill="#fffaf6"/><path d="M20 186q80-14 160 0z" fill="#fffaf6"/></svg><span>${g.name}</span></button>`;
-const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home').hidden=!!g;$('#play').hidden=!g;$('#score').hidden=!S.view||S.view==='solo'||S.view==='friend'||SOLO.has(S.view);
- if(!g){$('#lobby').hidden=!!side;$('#town').hidden=!side;$('#home').classList.toggle('lob',!side);$('#ht').textContent=side?.name||'';$('#hp').textContent=side?'어떤 게임을 할까요?':'';if(!side){$('#back').hidden=true;return}$('#back').hidden=!side;const l=side?.id==='friend'?FR||[]:side?G.filter(x=>x.side===side.id):SIDES;$('#town').className=l.length===2?'two':'';$('#town').innerHTML=l.map(house).join('')||`<p class="fnote">${FR===null?'친구들 게임을 불러오는 중이에요.':/github\.io$/.test(location.hostname)?'아직 올라온 게임이 없어요. 저장소의 games 폴더에 게임 파일(.html)을 올리면 여기에 집이 생겨요.':'친구들 게임은 GitHub 사이트에서만 보여요.'}</p>`;return}
+const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home').hidden=!!g;$('#play').hidden=!g;$('#score').hidden=!S.view||S.view==='solo'||SOLO.has(S.view);
+ if(!g){$('#lobby').hidden=!!side;$('#town').hidden=!side;$('#home').classList.toggle('lob',!side);$('#ht').textContent=side?.name||'';$('#hp').textContent=side?'어떤 게임을 할까요?':'';if(!side){$('#back').hidden=true;return}$('#back').hidden=!side;const l=side?G.filter(x=>x.side===side.id):SIDES;$('#town').className=l.length===2?'two':'';$('#town').innerHTML=l.map(house).join('');return}
  $('#play').className='g-'+g.id;$('#play').style.setProperty('--c',g.c);$('#gname').textContent=g.name;$('#eb').hidden=S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':'문제 바꾸기';
  const a=document.activeElement?.dataset?.a,st=$('#stage');
  if(S.edit!==null){if(g.media){st.innerHTML=manager(g);return}
@@ -477,7 +464,7 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(a==='reset')S.edit=g.data;
  else if(a==='save'){const r=rows(S.edit),bad=g.id==='price'&&r.find(x=>!x[1]||goods(x[1]).some(y=>!y));
   if(!r.length)return void($('#msg').textContent='한 줄 이상 적어 주세요.');
-  const badm=g.id==='music'&&r.find(x=>x.length<3||x[3]&&!ytId(x[3]));if(badm)return void($('#msg').textContent=`‘${badm.slice(0,3).join(' | ')}’ 줄을 확인해 주세요. 연대 | 상 | 정답 | 유튜브 링크 | 시작 시간 순서로 쓰고, 링크는 유튜브 영상 주소여야 해요.`);
+  const badm=g.id==='music'&&r.find(x=>x.length<3||x[3]&&!ytId(x[3]));if(badm)return void($('#msg').textContent=`‘${badm.slice(0,3).join(' | ')}’ 줄을 확인해 주세요. 연대 | 상 | 정답 | 유튜브 링크 | 시작 시간 순서로 쓰고, 링크는 노래 하나의 주소여야 해요. 유튜브 뮤직에서는 노래 옆 ⋮ → 공유 → 복사로 받으면 돼요.`);
   if(bad)return void($('#msg').textContent=`‘${bad[0]}’ 줄을 확인해 주세요. 물건마다 끝에 가격을 쓰고 / 로 나눠요. 예: 케이크 32,000 / 콜라 3,600`);
   const v=S.edit;if(net.can){const before=net.q[g.id];net.q[g.id]=v;save('q.'+g.id,null);net.db.doc('q/'+g.id).set({text:v}).catch(()=>{net.q[g.id]=before;save('q.'+g.id,v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.'+g.id,v===g.data&&!net.q[g.id]?null:v);begin()}
  draw()};
@@ -487,7 +474,7 @@ const nav=v=>{location.hash=v;go(v)};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(e.detail)b.blur();const D=b.dataset;
  if(!ready){ready=true;audio();sound()}
  if(b.matches('.snd')){snd.on=!snd.on;save('snd',snd);return sound()}
- if(b.id==='open')return opening();if(b.id==='fgb'){fx('back');return closeFG()}if(D.g?.startsWith('fg')){fx('door');return openFG(+D.g.slice(2))}if(D.c){fx('boing');say(D.c);const q=b.getBoundingClientRect();return pop(24,(q.left+q.width/2)/innerWidth*100,q.top/innerHeight*100)}
+ if(b.id==='open')return opening();if(D.c){fx('boing');say(D.c);const q=b.getBoundingClientRect();return pop(24,(q.left+q.width/2)/innerWidth*100,q.top/innerHeight*100)}
  if(D.g&&!S.view)pop(50);
  if(D.g)fx('door');else if(D.s)fx(D.s>0?'up':'down');else if(b.id==='back')fx('back');else if(!D.a)fx('tap');
  if(D.g)nav(D.g);else if(D.a)act(D.a);
@@ -507,7 +494,7 @@ $('#yt').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  if(yt.ok){e.preventDefault();snd.yt=a.href;snd.on=true;save('snd',snd);yt.bgT=0;yt.mode='';sound();ytLobby();$('#yts').textContent='유튜브 음악을 트는 중이에요.'}
  else{snd.on=false;save('snd',snd);sound()}$('#yt').open=false});
 $('#ytoff').addEventListener('click',()=>{snd.yt=null;save('snd',snd);if(yt.mode==='bgm'){yt.p?.pauseVideo?.();yt.mode=''}sound();ytLobby();$('#yts').textContent=''});
-ytBoot();frLoad();
+ytBoot();
 document.addEventListener('input',e=>{if(e.target.id==='vol'){snd.vol=+e.target.value;save('snd',snd);return sound()}if(e.target.id==='tl'){const q=mcells()[S.pick];if(!yt.ok||!q)return;if(yt.mode!=='q'||yt.cur!==q.url)ytQ(q,+e.target.value);else yt.p.seekTo(+e.target.value,true);return}const t=e.target,D=t.dataset,f=files.find(f=>f.id===(D.f||D.at)),nf=net.media.find(f=>f.id===D.f);
  if(nf){clearTimeout(nf.t);nf.t=setTimeout(()=>net.db.doc('media/'+nf.id).update({title:t.value}).catch(()=>toast('이름을 저장하지 못했어요.')),700);return}
  if(D.i){S.teams[D.i].n=t.value;save('teams',S.teams)}
