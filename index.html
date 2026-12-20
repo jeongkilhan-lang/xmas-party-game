@@ -185,6 +185,8 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .p1 .pb{height:36vh}.p2 .pb{height:25vh}.p3 .pb{height:16vh}.p1 .ptk b{color:var(--sun)}
 .cg{margin:0;font:clamp(22px,2.6vw,40px) Jua,sans-serif;animation:hpop .6s ease 2.2s both}#podx{font:20px Jua,sans-serif}
 @keyframes prise{from{transform:scaleY(0)}}@keyframes pdrop{from{transform:translateY(-60px);opacity:0}}
+.bslot{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px 10px;align-items:start}.bslot b{font:18px/44px Jua,sans-serif;font-weight:400}.bslot textarea{grid-column:2;min-height:84px;border:0;border-radius:10px;padding:9px;font:16px/1.6 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}.bslot small{grid-column:2;font-size:14px;opacity:.8}
+.bsel button{font-size:17px;padding:6px 18px;min-height:40px}
 #snow{position:absolute;left:0;bottom:0;width:100%;height:46px;pointer-events:none}
 #edit{width:100%;max-width:860px;text-align:left;display:grid;gap:12px}
 #edit textarea{width:100%;height:44vh;border:0;border-radius:16px;padding:16px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
@@ -219,7 +221,8 @@ const SIDES=[
 const G=[
 {id:'blink',side:'team',name:'눈 깜짝할 사이!',c:'#17513c',wall:'#cfe6f2',fmt:'문제 이름 | 단어, 단어, 단어',inorder:1,
  icon:'<path d="M70 118q30-32 60 0-30 30-60 0z" fill="#fff"/><circle cx="100" cy="118" r="12" fill="#17513c"/>',
- data:`시범 문제 | 스타벅스, 캐롤, 루돌프, 해리포터, 초밥, 정형외과, 미키마우스, 파티원, 배틀그라운드, 사막여우, 수달, 선인장, 어벤져스, 피아노, 보조배터리, 빨대, 머플러, 아이폰듀오, 선행, 택시`},
+ data:`시범 문제 | 스타벅스, 캐롤, 루돌프, 해리포터, 초밥, 정형외과, 미키마우스, 파티원, 배틀그라운드, 사막여우, 수달, 선인장, 어벤져스, 피아노, 보조배터리, 빨대, 머플러, 아이폰듀오, 선행, 택시
+=== 메인 ===`},
 {id:'price',side:'team',name:'돌아온 정총무!',c:'#b4452a',wall:'#ffe3b5',inorder:1,how:'사진이나 설명을 보고 가격을 맞혀요. 가장 가까운 팀이 이겨요.',
  icon:'<circle cx="100" cy="118" r="23" fill="#b4452a"/><text x="100" y="128" text-anchor="middle" font-family="Jua" font-size="28" fill="#ffd45c">₩</text>',
  data:`딸기 생크림 케이크 1호 | 32,000
@@ -389,7 +392,7 @@ const fx=k=>{if(!ready)return;audio();const t=ac.currentTime,T=(h,at=0,d=.3,v=.2
   end:()=>{[0,.22,.44].forEach(d=>T(440,d,.2,.35));T(330,.66,1,.35)},
   miss:()=>{T(233,0,.3,.3);T(185,.25,.7,.3)}})[k]()};
 
-let S={view:'',i:0,order:[],phase:'ready',open:[],ok:0,pass:0,sec:60,ms:267,seats:load('seats',20),left:[],got:[],res:'',guess:{},pick:-1,eset:0,mset:0,used:[],base:load('base',{audio:true,image:true}),edit:null,
+let S={view:'',i:0,order:[],phase:'ready',open:[],ok:0,pass:0,sec:60,ms:267,seats:load('seats',20),left:[],got:[],res:'',guess:{},pick:-1,eset:0,mset:0,bset:0,used:[],base:load('base',{audio:true,image:true}),edit:null,
  teams:load('teams',[1,2,3,4,5,6,7,8].map(i=>({n:i+'팀',s:0})))};
 let endAt=0,player=null;
 const cur=()=>G.find(g=>g.id===S.view);
@@ -422,7 +425,11 @@ const prows=t=>rows(t||'').map(x=>[x[0]||'',x[1]||'',isF(x[2])?x[2]:'']);
 const pjoin=l=>l.map(x=>x.map(y=>String(y).replace(/\|/g,'/')).join(' | ').replace(/ \| $/,'')).join('\n');
 // 씨네필: 5문제. 한 줄은 '정답 | 문제 그림 | 정답 그림'.
 const crows=t=>{const r=rows(t||'').map(x=>[x[0]||'',isF(x[1])?x[1]:'',isF(x[2])?x[2]:'']);while(r.length<5)r.push(['','','']);return r.slice(0,5)};
-const lines=g=>g.id==='price'?pitems(text(g)):g.id==='poster'?crows(text(g)).filter(x=>x[1]||x[0]):g.id==='memory'?msets(text(g))[S.mset]:g.id==='emoji'?esets(text(g))[S.eset]:g.media?[...mine(g),...(S.base[g.media]||!mine(g).length?(g.media==='audio'?SONGS:DEMO):[])]:rows(text(g));
+// 눈 깜짝: '=== 메인 ===' 위는 시범 2문제, 아래는 메인 3문제. 한 줄은 '문제 이름 | 단어, 단어'.
+const BMK='=== 메인 ===',BN=[2,3];
+const bslots=t=>{const[a,b='']=String(t||'').split(BMK);return [a,b].map((x,k)=>{const r=rows(x).map(y=>[y[0]||'',y.slice(1).join(',')||'']);while(r.length<BN[k])r.push(['','']);return r.slice(0,BN[k])})};
+const bjoin=m=>m.map(l=>l.map(x=>x[0].replace(/\|/g,'/')+' | '+x[1].replace(/\|/g,',')).join('\n')).join('\n'+BMK+'\n');
+const lines=g=>g.id==='blink'?bslots(text(g))[S.bset].filter(x=>words(x).length):g.id==='price'?pitems(text(g)):g.id==='poster'?crows(text(g)).filter(x=>x[1]||x[0]):g.id==='memory'?msets(text(g))[S.mset]:g.id==='emoji'?esets(text(g))[S.eset]:g.media?[...mine(g),...(S.base[g.media]||!mine(g).length?(g.media==='audio'?SONGS:DEMO):[])]:rows(text(g));
 const words=q=>(q[1]??q[0]).split(',').map(x=>x.trim()).filter(Boolean);
 const goods=s=>(s||'').split('/').map(x=>x.trim().match(/^(.+?)\s+([\d,]+)\s*원?$/)).map(m=>m&&[m[1],+m[2].replace(/,/g,'')]);
 const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -451,7 +458,7 @@ const priceBody=q=>{{if(!q)return note('아직 문제가 없어요. 오른쪽 �
  return (q[2]?`<div class="pz"><div class="mm"><img data-ref="${esc(q[2])}" alt="${esc(q[0])}"></div><div class="side">${head}${q[0]?`<p class="pt2">${esc(q[0])}</p>`:''}${ans}<div class="gg">${gs}</div></div></div>`
  :`${head}<p class="mid big">${esc(q[0])}</p>${ans}<div class="row">${gs}</div>`)+pager(all?(S.i===S.order.length-1?'처음부터 다시':L[S.order[S.i+1]]?.[3]!==q[3]?'다음 라운드':'다음 문제'):'정답 공개')}};
 const views={
-blink:q=>{const w=words(q),many=S.order.length>1;return `<div class="board">${{
+blink:q=>{const tg=S.phase==='flash'?'':`<div class="row bsel">${pick('bset',0,'시범문제')}${pick('bset',1,'메인문제')}</div>`;if(!q)return tg+note(`아직 ${S.bset?'메인':'시범'}문제가 없어요. 오른쪽 위 ‘관리자 · 문제 등록’에서 넣어 주세요.`);const w=words(q),many=S.order.length>1;return tg+`<div class="board">${{
  ready:()=>`<p class="head">${esc(q[0])}</p><p class="sub">단어 ${w.length}개가 눈 깜짝할 사이에 지나가요</p><div class="row">${btn('main','시작','main')}</div><div class="row small">${[[400,'천천히'],[267,'보통'],[180,'빠르게']].map(([v,t])=>pick('ms',v,t)).join('')}${many?btn('prev','이전 문제','off')+btn('skip','다음 문제','off'):''}</div>`,
  flash:()=>`<p id="fw" aria-live="off"></p>`,
  hid:()=>`<p class="head">정답은?</p><div class="row">${btn('go','다시 틀기')}${btn('main','정답 확인하기','main')}</div>`,
@@ -485,12 +492,15 @@ const manager=g=>{const a=g.media==='audio',m=mine(g);return `<div id="edit"><p 
 const house=(g,i)=>`<button data-g="${g.id}"><svg viewBox="0 0 200 190" aria-hidden="true"><ellipse cx="100" cy="184" rx="96" ry="9" fill="#e9b8a8"/><path d="M136 22h22v46h-22z" fill="#7d2a2a"/><path d="M132 16h30v12q-4 8-8 0-5 9-10 1-6 7-12-1z" fill="#fff"/><path d="M30 80h140v104H30z" fill="${g.wall}"/><path d="M134 80h36v104h-36z" fill="#3a0a14" opacity=".13"/><path d="M100 14L10 88h180z" fill="${g.c}"/><path d="M100 8L8 84q2 12 12 6 6 10 16 0 8 12 19-1 9 12 20 0 10 10 24-1 10 12 22 0 10 11 22 0 10 12 20 0 10 8 17 1 10 4 12-5z" fill="#fffaf6" transform="translate(0 -4) scale(1 .78)"/><rect x="62" y="84" width="76" height="66" rx="${i%2?38:8}" fill="#fff"/><rect x="67" y="89" width="66" height="56" rx="${i%2?30:5}" fill="#ffd45c"/>${g.icon}<path d="M36 184v-24q10-10 20 0v24zM144 184v-24q10-10 20 0v24z" fill="#17513c"/><path d="M34 162q12-16 24 0zM142 162q12-16 24 0z" fill="#fffaf6"/><path d="M20 186q80-14 160 0z" fill="#fffaf6"/></svg><span>${g.name}</span></button>`;
 const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home').hidden=!!g;$('#play').hidden=!g;$('#score').hidden=!S.view||S.edit!==null||S.view==='solo'||SOLO.has(S.view);
  if(!g){$('#lobby').hidden=!!side;$('#town').hidden=!side;$('#home').classList.toggle('lob',!side);$('#ht').textContent=side?.name||'';$('#hp').textContent=side?'어떤 게임을 할까요?':'';if(!side){$('#back').hidden=true;return}$('#back').hidden=!side;const l=side?G.filter(x=>x.side===side.id):SIDES;$('#town').className=l.length===2?'two':'';$('#town').innerHTML=l.map(house).join('');return}
- $('#play').className='g-'+g.id;$('#play').style.setProperty('--c',g.c);$('#gname').textContent=g.name;$('#eb').hidden=S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':g.id==='music'?'관리자 · 음악 등록':g.id==='memory'?'관리자 · 추억 등록':g.id==='price'||g.id==='poster'?'관리자 · 문제 등록':'문제 바꾸기';
+ $('#play').className='g-'+g.id;$('#play').style.setProperty('--c',g.c);$('#gname').textContent=g.name;$('#eb').hidden=S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':g.id==='music'?'관리자 · 음악 등록':g.id==='memory'?'관리자 · 추억 등록':g.id==='price'||g.id==='poster'||g.id==='blink'?'관리자 · 문제 등록':'문제 바꾸기';
  const a=document.activeElement?.dataset?.a,st=$('#stage');
  if(S.edit!==null){if(g.media){st.innerHTML=manager(g);return}if(g.id==='music'){$('#gname').textContent='관리자 · 음악 등록';st.innerHTML=admin();return}
   if(g.id==='memory'){$('#gname').textContent='관리자 · 추억 등록';const md=msets(S.edit);st.innerHTML=`<div id="edit" class="adm mem"><p class="note">광고와 밈에 각각 5개까지 이미지나 영상을 올리고, 정답을 적어요.</p>
    ${md.map((l,c)=>`<section><h3>${MCAT[c]} <span>${l.length} / 5개</span></h3>${l.map((x,i)=>`<div class="mrow">${x[2]==='v'?`<video data-ref="${esc(x[1])}" muted preload="metadata"></video>`:`<img data-ref="${esc(x[1])}" alt="">`}<input id="ra${c}_${i}" data-ra="${c}_${i}" value="${esc(x[0])}" placeholder="정답" aria-label="${MCAT[c]} ${i+1}번 정답"><button data-a="rx${c}_${i}">빼기</button></div>`).join('')}${l.length<5?`<label class="fb">${MCAT[c]} 이미지·영상 올리기<input type="file" id="rf${c}" multiple accept="image/*,video/*"></label>`:''}</section>`).join('')}
    <p id="msg">${net.can&&net.assets?'올린 파일과 정답은 친구들 화면에도 보여요.':'올린 파일은 지금 쓰는 브라우저에만 저장돼요. 게임을 틀 컴퓨터에서 올려 주세요.'}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장하고 게임하기','main')}</div></div>`;hyd(st);return}
+  if(g.id==='blink'){$('#gname').textContent='관리자 · 눈 깜짝할 사이 문제 등록';const B=bslots(S.edit);st.innerHTML=`<div id="edit" class="adm mem"><p class="note">시범문제 2개, 메인문제 3개를 넣어요. 단어는 쉼표(,)나 줄바꿈으로 나눠 적고, 적은 순서대로 지나가요.</p>
+   ${B.map((l,k)=>`<section><h3>${k?'메인문제':'시범문제'}</h3>${l.map((x,i)=>`<div class="bslot"><b>${k?'메인':'시범'} ${i+1}</b><input id="bt${k}_${i}" data-bt="${k}_${i}" value="${esc(x[0])}" placeholder="문제 이름 (예: 시범 문제)" aria-label="${k?'메인':'시범'} ${i+1} 이름"><textarea id="bw${k}_${i}" data-bw="${k}_${i}" spellcheck="false" placeholder="스타벅스, 캐롤, 루돌프, ..." aria-label="${k?'메인':'시범'} ${i+1} 단어">${esc(x[1])}</textarea><small>단어 ${words(x).length}개</small></div>`).join('')}</section>`).join('')}
+   <p id="msg">${net.can?'저장하면 친구들 화면에도 똑같이 바뀌어요.':'바꾼 내용은 지금 쓰는 브라우저에만 저장돼요.'}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장하고 게임하기','main')}</div></div>`;return}
   if(g.id==='poster'){$('#gname').textContent='관리자 · 씨네필 문제 등록';const l=crows(S.edit);st.innerHTML=`<div id="edit" class="adm mem"><p class="note">다섯 문제 모두 문제 그림, 정답 그림, 정답 글자를 넣어요. 정답 그림은 없어도 돼요.</p>
    ${l.map((x,i)=>`<section><h3>${i+1}번 문제</h3><div class="crow">${['문제 그림','정답 그림'].map((t,k)=>`<div class="cimg">${x[k+1]?`<img data-ref="${esc(x[k+1])}" alt="">`:`<span class="nop">${t} 없음</span>`}<label class="fb">${t} 올리기<input type="file" id="ci${i}_${k}" accept="image/*"></label>${x[k+1]?`<button data-a="cx${i}_${k}">빼기</button>`:''}</div>`).join('')}<input id="cn${i}" data-cn="${i}" value="${esc(x[0])}" placeholder="정답 (영화 제목)" aria-label="${i+1}번 정답"></div></section>`).join('')}
    <p id="msg">${net.can&&net.assets?'올린 그림과 정답은 친구들 화면에도 보여요.':'올린 그림은 지금 쓰는 브라우저에만 저장돼요. 게임을 틀 컴퓨터에서 올려 주세요.'}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장하고 게임하기','main')}</div></div>`;hyd(st);return}
@@ -551,6 +561,7 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(m=a.match(/^pr(\d)$/)){const L=lines(g),k=S.order.findIndex(o=>L[o]?.[3]===+m[1]);if(k>=0){stop();S.i=k;fresh();S.price=null;S.phase='round'}}
  else if(m=a.match(/^pnew(\d)$/)){const P=psets(S.edit);if(P[m[1]].length<5){P[m[1]].push(['','',''])}S.edit=pjoin3(P)}
  else if(m=a.match(/^px(\d)_(\d+)$/)){const P=psets(S.edit);P[m[1]].splice(+m[2],1);S.edit=pjoin3(P)}
+ else if(m=a.match(/^bset(\d)$/)){if(S.bset!==+m[1]){S.bset=+m[1];begin()}}
  else if(m=a.match(/^mset(\d)$/)){if(S.mset!==+m[1]){S.mset=+m[1];begin()}}
  else if(m=a.match(/^rx(\d)_(\d+)$/)){const md=msets(S.edit);md[m[1]].splice(+m[2],1);S.edit=mjoin(md)}
  else if(m=a.match(/^eset(\d)$/)){if(S.eset!==+m[1]){S.eset=+m[1];begin()}}
@@ -565,8 +576,9 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(a==='edit'){stop();fresh();S.edit=g.media?'':text(g)}
  else if(a==='close'){g.media?begin():S.edit=null}
  else if(a==='reset')S.edit=g.data;
- else if(a==='save'){if(g.id==='music'){stop();S.edit=mform()}if(g.id==='price'){S.edit=pjoin3(psets(S.edit).map(l=>l.filter(x=>x[0]||x[1]||x[2])));if(!pitems(S.edit).length)return void($('#msg').textContent='문제를 하나 이상 넣어 주세요.')}const r=g.id==='emoji'||g.id==='memory'||g.id==='poster'||g.id==='price'?[1]:rows(S.edit),bad=g.id==='price'&&pitems(S.edit).find(x=>!pval(x));
+ else if(a==='save'){if(g.id==='music'){stop();S.edit=mform()}if(g.id==='price'){S.edit=pjoin3(psets(S.edit).map(l=>l.filter(x=>x[0]||x[1]||x[2])));if(!pitems(S.edit).length)return void($('#msg').textContent='문제를 하나 이상 넣어 주세요.')}const r=['emoji','memory','poster','price','blink'].includes(g.id)?[1]:rows(S.edit),bad=g.id==='price'&&pitems(S.edit).find(x=>!pval(x));
   if(!r.length)return void($('#msg').textContent='한 줄 이상 적어 주세요.');
+  if(g.id==='blink'&&!bslots(S.edit).flat().some(x=>words(x).length))return void($('#msg').textContent='단어를 한 문제 이상 적어 주세요.');
   if(g.id==='poster'){S.edit=pjoin(crows(S.edit));if(!crows(S.edit).some(x=>x[1]))return void($('#msg').textContent='문제 그림을 하나 이상 넣어 주세요.')}
   if(g.id==='memory'&&!msets(S.edit).some(x=>x.length))return void($('#msg').textContent='광고나 밈에 하나 이상 올려 주세요.');
   if(g.id==='emoji'&&!esets(S.edit).some(x=>x.length))return void($('#msg').textContent='시범이나 실전에 한 줄 이상 적어 주세요.');
@@ -601,7 +613,8 @@ $('#yt').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  else{snd.on=false;save('snd',snd);sound()}$('#yt').open=false});
 $('#ytoff').addEventListener('click',()=>{snd.yt=null;save('snd',snd);if(yt.mode==='bgm'){yt.p?.pauseVideo?.();yt.mode=''}sound();ytLobby();$('#yts').textContent=''});
 ytBoot();
-document.addEventListener('input',e=>{if(e.target.id==='vol'){snd.vol=+e.target.value;save('snd',snd);return sound()}if(e.target.dataset.cn){const l=crows(S.edit);l[e.target.dataset.cn][0]=e.target.value.trim();S.edit=pjoin(l);return}
+document.addEventListener('input',e=>{if(e.target.id==='vol'){snd.vol=+e.target.value;save('snd',snd);return sound()}if(e.target.dataset.bt||e.target.dataset.bw){const D=e.target.dataset,[k,i]=(D.bt??D.bw).split('_'),B=bslots(S.edit);if(B[k]?.[i]){if(D.bt!==undefined)B[k][i][0]=e.target.value.trim();else{B[k][i][1]=e.target.value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean).join(', ');const c=e.target.parentNode.querySelector('small');if(c)c.textContent='단어 '+words(B[k][i]).length+'개'}S.edit=bjoin(B)}return}
+ if(e.target.dataset.cn){const l=crows(S.edit);l[e.target.dataset.cn][0]=e.target.value.trim();S.edit=pjoin(l);return}
  if(e.target.id==='pv'){const n=+e.target.value.replace(/\D/g,'');S.price=n||0;e.target.value=n?n.toLocaleString('ko-KR'):'';clearTimeout(e.target.t);e.target.t=setTimeout(()=>{if(S.phase==='show'){draw();const v=$('#pv');if(v){v.focus();v.setSelectionRange(v.value.length,v.value.length)}}},900);return}
  if(e.target.dataset.pd||e.target.dataset.pp){const D=e.target.dataset,[r,i]=(D.pd??D.pp).split('_'),P=psets(S.edit);if(P[r]?.[i]){P[r][i][D.pd!==undefined?0:1]=e.target.value.trim();S.edit=pjoin3(P)}return}
  if(e.target.dataset.ra){const[c,i]=e.target.dataset.ra.split('_'),md=msets(S.edit);if(md[c][i]){md[c][i][0]=e.target.value.replace(/\|/g,'/').trim()||'정답';S.edit=mjoin(md)}return}
