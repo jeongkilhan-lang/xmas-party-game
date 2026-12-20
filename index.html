@@ -128,8 +128,10 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 #ytp{position:fixed;left:0;bottom:0;width:320px;height:180px;opacity:0;pointer-events:none;z-index:-1}
 .adm{max-width:1100px}.adm section{background:#0003;border-radius:18px;padding:14px;display:grid;gap:8px}.adm .dn{font:20px Jua,sans-serif;display:flex;gap:10px;align-items:center;color:var(--sun)}
 .adm input{border:0;border-radius:10px;padding:9px;min-height:44px;font-size:16px;background:var(--snow);color:var(--ink)}.adm .dn input{flex:1;font:20px Jua,sans-serif}
-.slot{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1.6fr) 5em auto;gap:8px;align-items:center}.slot b{font:18px Jua,sans-serif;font-weight:400}.slot button{min-height:44px;font-size:16px;padding:6px 12px}
-@media(max-width:760px){.slot{grid-template-columns:4.5em minmax(0,1fr) 5em}.slot input[type=url]{grid-column:1/-1;order:5}.slot button{grid-column:1/-1;order:6}}
+.chip{background:var(--sun);color:var(--ink);border-radius:10px;padding:4px 4px 4px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;overflow:hidden}.chip button{min-height:36px!important;flex:none}
+.fb{background:var(--snow);color:var(--ink);border-radius:14px;min-height:44px;display:grid;place-items:center;padding:0 12px;font-size:16px;cursor:pointer;position:relative;overflow:hidden}.fb input{position:absolute;inset:0;opacity:0;cursor:pointer}.fb:focus-within{outline:4px solid var(--sun)}
+.slot{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1.6fr) 5em auto auto;gap:8px;align-items:center}.slot b{font:18px Jua,sans-serif;font-weight:400}.slot button{min-height:44px;font-size:16px;padding:6px 12px}
+@media(max-width:760px){.slot{grid-template-columns:4.5em minmax(0,1fr) 5em}.slot input[type=url]{grid-column:1/-1;order:5}.slot>button,.slot .fb{order:6}.slot>button{grid-column:1/3}}
 #snow{position:absolute;left:0;bottom:0;width:100%;height:46px;pointer-events:none}
 #edit{width:100%;max-width:860px;text-align:left;display:grid;gap:12px}
 #edit textarea{width:100%;height:44vh;border:0;border-radius:16px;padding:16px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
@@ -292,7 +294,7 @@ let ac,bus,timers=[];
 const audio=()=>{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume().catch(()=>{});return ac};
 const freq=n=>{const m=n.match(/([A-G])(b?)(\d)/),k={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]-(m[2]?1:0)+(m[3]-4)*12;return 261.63*2**(k/12)};
 const tone=(f,t,d,v=.25,out=ac.destination)=>{for(const[m,g]of[[1,v],[2,v*.45],[4,v*.12]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*m;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(a).connect(out);o.start(t);o.stop(t+d+.05)}};
-const stop=()=>{timers.forEach(clearTimeout);timers=[];if(yt.mode==='q')yt.p?.pauseVideo?.();if(player){player.pause();player=null}if(bus){bus.disconnect();bus=null}};
+const stop=()=>{timers.forEach(clearTimeout);timers=[];pStop();if(player){player.pause();player=null}if(bus){bus.disconnect();bus=null}};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 
 
@@ -312,15 +314,34 @@ const ytLoad=(u,at=0)=>{const id=ytId(u),l=ytList(u);if(!id&&!l){toast('이 주�
 const ytState=d=>{if(yt.mode==='bgm'&&d===0){const l=ytList(snd.yt);if(l)yt.p.playVideoAt?.(0);else{yt.p.seekTo(0,true);yt.p.playVideo()}}const b=$('[data-a=mplay]');if(b&&yt.mode==='q')b.textContent=d===1||d===3?'멈춤':'재생'};
 const ytErr=c=>{const m=c===101||c===150||c===153?'이 영상은 주인이 다른 사이트에서 틀지 못하게 막아 뒀어요. 같은 노래의 다른 영상 링크로 바꿔 주세요.':'유튜브 영상을 열지 못했어요. 링크를 확인해 주세요.';if(yt.mode==='q'&&$('#pm'))$('#pm').textContent=m;else toast(m)};
 const ytQ=(q,at)=>{if(!yt.ok)return;if(yt.mode==='bgm')yt.bgT=yt.p.getCurrentTime?.()||0;quiet();if(yt.mode!=='q'||yt.cur!==q.url){yt.mode='q';yt.cur=q.url;ytLoad(q.url,at)}else{yt.p.seekTo(at,true);yt.p.playVideo()}yt.p.setVolume(100)};
-setInterval(()=>{if(!yt.ok||yt.mode!=='q'||S.view!=='music')return;const r=$('#tl');if(!r)return;const t=yt.p.getCurrentTime?.()||0,d=yt.p.getDuration?.()||0;if(d)r.max=d;if(document.activeElement!==r)r.value=t;$('#tt').textContent=fmtT(t);$('#td').textContent=d?fmtT(d):'-:--';
- const on=yt.p.getPlayerState?.()===1,bs=document.querySelectorAll('#mbl i');bs.forEach((b,k)=>b.classList.toggle('on',on&&k<=(Date.now()/180|0)%bs.length))},250);
+// 올린 음악·영상 파일(mp3, mp4)도 같은 버튼으로 튼다. file:ID는 이 브라우저, asset:ID는 함께 쓰는 저장소.
+const mp=new Audio();mp.preload='auto';
+const isF=u=>/^(file|asset):[\w.-]+$/.test(u||'');
+const canPlay=u=>isF(u)||!!ytId(u)&&!yt.no;
+const PL={kind:'',cur:''};
+const pmsg=t=>{const e=$('#pm')||$('#msg');if(e)e.textContent=t};
+const fsrc=async u=>{const[k,id]=u.split(':');if(k==='asset')return '/_blob/'+id;let f=files.find(f=>f.id===id);if(!f)try{f=await db('readonly',s=>s.get(id))}catch{}return f?.blob?(url[f.id]??=URL.createObjectURL(f.blob)):null};
+const pPlay=async(q,at)=>{quiet();if(!isF(q.url)){mp.pause();if(!yt.ok)return pmsg(yt.no?'이 주소에서는 유튜브를 화면 안에서 틀 수 없어요.':'유튜브를 준비하는 중이에요. 잠시 뒤에 다시 눌러 주세요.');PL.kind='y';PL.cur=q.url;return ytQ(q,at)}
+ if(yt.mode==='q')yt.p?.pauseVideo?.();if(yt.mode==='bgm'){yt.bgT=yt.p.getCurrentTime?.()||0;yt.p.pauseVideo?.();yt.mode=''}
+ PL.kind='f';if(PL.cur!==q.url){const s=await fsrc(q.url);if(!s){PL.cur='';return pmsg('이 컴퓨터에 올린 파일이 아니라서 틀 수 없어요. 관리자 화면에서 파일을 다시 올려 주세요.')}PL.cur=q.url;mp.src=s;await new Promise(r=>{mp.onloadedmetadata=mp.onerror=r})}
+ try{mp.currentTime=at}catch{}mp.play().catch(()=>pmsg('이 파일은 재생할 수 없어요. mp3나 mp4로 바꿔서 올려 주세요.'))};
+mp.onplay=mp.onpause=()=>{const b=$('[data-a=mplay]');if(b&&PL.kind==='f')b.textContent=mp.paused?'재생':'멈춤'};
+const pT=()=>PL.kind==='f'?mp.currentTime:yt.p?.getCurrentTime?.()||0;
+const pD=()=>PL.kind==='f'?(isFinite(mp.duration)?mp.duration:0):yt.p?.getDuration?.()||0;
+const pOn=()=>PL.kind==='f'?!mp.paused:yt.mode==='q'&&yt.p?.getPlayerState?.()===1;
+const pSeek=t=>{t=Math.max(0,t);PL.kind==='f'?mp.currentTime=t:yt.p.seekTo(t,true)};
+const pToggle=()=>PL.kind==='f'?(mp.paused?mp.play().catch(()=>{}):mp.pause()):(yt.p.getPlayerState()===1?yt.p.pauseVideo():yt.p.playVideo());
+const pStop=()=>{mp.pause();if(yt.mode==='q')yt.p?.pauseVideo?.()};
+const ours=q=>PL.cur===q.url&&(PL.kind==='f'||yt.mode==='q'&&yt.cur===q.url);
+setInterval(()=>{if(S.view!=='music'||!PL.kind||PL.kind==='y'&&(!yt.ok||yt.mode!=='q'))return;const r=$('#tl');if(!r)return;const t=pT(),d=pD();if(d)r.max=d;if(document.activeElement!==r)r.value=t;$('#tt').textContent=fmtT(t);$('#td').textContent=d?fmtT(d):'-:--';
+ const on=pOn(),bs=document.querySelectorAll('#mbl i');bs.forEach((b,k)=>b.classList.toggle('on',on&&k<=(Date.now()/180|0)%bs.length))},250);
 // 관리자: 연대 4개 × 상·중·하 3곡을 칸으로 넣는다. 저장은 다른 게임과 같은 줄 글 형식.
 const LV=['상','중','하'];
 const mgrid=t=>{const r=rows(t||''),dec=[...new Set(r.map(x=>x[0]).filter(Boolean))];while(dec.length<4)dec.push(['1980년대','1990년대','2000~2010년대','2020년대'].find(x=>!dec.includes(x))||'새 연대');
  return dec.map(d=>({d,s:LV.map(l=>{const x=r.find(x=>x[0]===d&&(/상|3/.test(x[1]||'')?'상':/하|1/.test(x[1]||'')?'하':'중')===l)||[];return {t:x[2]&&x[2]!=='정답 노래 제목'?x[2]:'',u:x[3]||'',a:x[4]&&x[4]!=='0:00'?x[4]:''}})}))};
 const mform=()=>[...document.querySelectorAll('.adm section')].map((e,d)=>{const n=$('#md'+d).value.trim()||'연대 '+(d+1);return LV.map((l,k)=>[n,l,$(`#mt${d}${k}`).value.trim()||'정답 노래 제목',$(`#mu${d}${k}`).value.trim(),$(`#ma${d}${k}`).value.trim()||'0:00'].join(' | ')).join('\n')}).join('\n');
-const admin=()=>{const gr=mgrid(S.edit);return `<div id="edit" class="adm"><p class="note">연대마다 상 3점, 중 2점, 하 1점 노래를 하나씩 넣어요. 유튜브나 유튜브 뮤직에서 노래 주소를 복사해 붙여 넣고, 시작 시간은 1:05처럼 적어요.</p>
- ${gr.map((x,d)=>`<section><label class="dn">연대 이름 <input id="md${d}" value="${esc(x.d)}"></label>${x.s.map((c,k)=>`<div class="slot"><b>${LV[k]} ${3-k}점</b><input id="mt${d}${k}" placeholder="정답 (노래 제목)" value="${esc(c.t)}" aria-label="${esc(x.d)} ${LV[k]} 정답"><input id="mu${d}${k}" type="url" placeholder="https://music.youtube.com/watch?v=..." value="${esc(c.u)}" aria-label="${esc(x.d)} ${LV[k]} 유튜브 주소"><input id="ma${d}${k}" class="at" placeholder="0:00" value="${esc(c.a)}" aria-label="${esc(x.d)} ${LV[k]} 시작 시간">${yt.ok?`<button data-a="mtry${d}${k}">들어보기</button>`:''}</div>`).join('')}</section>`).join('')}
+const admin=()=>{const gr=mgrid(S.edit);return `<div id="edit" class="adm"><p class="note">연대마다 상 3점, 중 2점, 하 1점 노래를 하나씩 넣어요. 유튜브 주소를 붙여 넣거나 mp3, mp4 파일을 올려요. 시작 시간은 1:05처럼 적어요.</p>
+ ${gr.map((x,d)=>`<section><label class="dn">연대 이름 <input id="md${d}" value="${esc(x.d)}"></label>${x.s.map((c,k)=>`<div class="slot"><b>${LV[k]} ${3-k}점</b><input id="mt${d}${k}" placeholder="정답 (노래 제목)" value="${esc(c.t)}" aria-label="${esc(x.d)} ${LV[k]} 정답">${isF(c.u)?`<span class="chip">올린 파일${esc(files.find(f=>'file:'+f.id===c.u)?.title?': '+files.find(f=>'file:'+f.id===c.u).title:'')} <button data-a="mx${d}${k}">빼기</button></span><input type="hidden" id="mu${d}${k}" value="${esc(c.u)}">`:`<input id="mu${d}${k}" type="url" placeholder="유튜브 주소 붙여 넣기" value="${esc(c.u)}" aria-label="${esc(x.d)} ${LV[k]} 유튜브 주소">`}<input id="ma${d}${k}" class="at" placeholder="0:00" value="${esc(c.a)}" aria-label="${esc(x.d)} ${LV[k]} 시작 시간"><button data-a="mtry${d}${k}">들어보기</button><label class="fb">파일 올리기<input type="file" id="mf${d}${k}" accept="audio/*,video/*" aria-label="${esc(x.d)} ${LV[k]} 음악 파일 올리기"></label></div>`).join('')}</section>`).join('')}
  <p id="msg">${net.can?'저장하면 친구들 화면에도 똑같이 바뀌어요.':'저장한 노래는 지금 쓰는 브라우저에만 남아요. 게임을 틀 컴퓨터에서 넣어 주세요.'}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장하고 게임하기','main')}</div></div>`};
 const mcells=()=>rows(text(G[2])).map((r,k)=>{const lv=/상|3/.test(r[1]||'')?'상':/하|1/.test(r[1]||'')?'하':'중';return {k,dec:r[0]||'',lv,pt:{상:3,중:2,하:1}[lv],title:r[2]||'',url:(r[3]||'').trim(),at:secs(r[4])}});
 
@@ -395,11 +416,11 @@ price:q=>{const it=goods(q[1]).filter(Boolean),sum=it.reduce((a,x)=>a+x[1],0),n=
  <div class="row">${S.teams.map((t,i)=>`<label class="guess ${all&&m<Infinity&&d[i]===m?'win':''}">${esc(t.n)}<input id="gs${i}" data-gs="${i}" inputmode="numeric" placeholder="예상 금액" value="${S.guess[i]?S.guess[i].toLocaleString('ko-KR'):''}"><span>${all&&d[i]<Infinity?(d[i]===0?'정확히 맞힘!':won(d[i])+' 차이'):' '}</span></label>`).join('')}</div>`+pager(all?nextText():n===it.length-1?'마지막 가격과 합계':'가격 하나 열기')},
 music:()=>{const L=mcells(),q=L[S.pick];
  if(!q){const dec=[...new Set(L.map(x=>x.dec))];return note(G[2].how)+`<div class="mb" style="--n:${dec.length}">${dec.map(d=>`<div><h3>${esc(d)}</h3>${L.filter(x=>x.dec===d).sort((a,b)=>b.pt-a.pt).map(x=>`<button data-a="mc${x.k}" class="${S.used.includes(x.k)?'used':''}" aria-label="${esc(d)} ${x.lv} ${x.pt}점${S.used.includes(x.k)?', 이미 나옴':''}"><b>${x.lv}</b>${x.pt}점</button>`).join('')}</div>`).join('')}</div><div class="row">${btn('mreset','판 처음부터')}</div>`}
- const show=S.phase==='show',id=ytId(q.url),t=fmtT(q.at),o=ytOK0(q.url)?q.url.replace(/[?&]t=\d+s?/,'')+(q.url.includes('?')?'&':'?')+'t='+q.at+'s':'';
+ const show=S.phase==='show',id=ytId(q.url)||isF(q.url),t=fmtT(q.at),o=ytOK0(q.url)?q.url.replace(/[?&]t=\d+s?/,'')+(q.url.includes('?')?'&':'?')+'t='+q.at+'s':'';
  return `<p class="mid big">${esc(q.dec)} · ${q.lv} <span class="pt">${q.pt}점</span></p><div class="bulbs" id="mbl">${'<i></i>'.repeat(16)}</div>${show?`<p class="ans">${esc(q.title)}</p>`:''}
- ${!id?`<p class="note">이 칸에는 아직 유튜브 링크가 없어요. 위의 ‘문제 바꾸기’에서 넣어 주세요.</p>`:yt.no?`<p class="note">이 주소에서는 유튜브를 화면 안에서 틀 수 없어요. 아래 버튼으로 유튜브를 열어 ${t}부터 틀어 주세요.</p><div class="row"><a class="ytgo" href="${esc(o)}" target="_blank" rel="noopener">유튜브에서 ${t}부터 열기</a></div>`
+ ${!id?`<p class="note">이 칸에는 아직 노래가 없어요. 오른쪽 위 ‘관리자 · 음악 등록’에서 유튜브 주소나 파일을 넣어 주세요.</p>`:yt.no&&!isF(q.url)?`<p class="note">이 주소에서는 유튜브를 화면 안에서 틀 수 없어요. 아래 버튼으로 유튜브를 열어 ${t}부터 틀어 주세요.</p><div class="row"><a class="ytgo" href="${esc(o)}" target="_blank" rel="noopener">유튜브에서 ${t}부터 열기</a></div>`
  :`<div class="row">${btn('mstart',`${t}부터 재생`)}${btn('mplay','재생','main')}${btn('mb5','5초 뒤로')}${btn('mf5','5초 앞으로')}</div><div class="tl"><span id="tt">${t}</span><input type="range" id="tl" min="0" max="${Math.max(q.at+60,1)}" step="0.1" value="${q.at}" aria-label="음악 타임라인"><span id="td">-:--</span></div><p id="pm" role="status"></p>`}
- ${show?`<p class="note">맞힌 팀을 눌러 ${q.pt}점을 주세요.</p><div class="row">${S.teams.map((x,i)=>btn('mw'+i,esc(x.n))).join('')}${btn('mnone','아무도 못 맞힘')}</div>`:`<div class="row">${btn('mshow','정답 보기',id&&!yt.no?'':'main')}</div>`}<div class="row">${btn('mboard','판으로 돌아가기','off')}</div>`},
+ ${show?`<p class="note">맞힌 팀을 눌러 ${q.pt}점을 주세요.</p><div class="row">${S.teams.map((x,i)=>btn('mw'+i,esc(x.n))).join('')}${btn('mnone','아무도 못 맞힘')}</div>`:`<div class="row">${btn('mshow','정답 보기',canPlay(q.url)?'':'main')}</div>`}<div class="row">${btn('mboard','판으로 돌아가기','off')}</div>`},
 poster:q=>{const all=S.phase==='show';return `<div class="poster"><img src="${q.blob||q.asset?src(q):q[1]}" alt="${all?esc(title(q)):'가려진 포스터'}"><div>${[...Array(12).keys()].map(i=>`<button data-a="t${i}" class="${all||S.open.includes(i)?'gone':''}" ${all||S.open.includes(i)?'tabindex="-1"':''} aria-label="${i+1}번 칸 열기">${i+1}</button>`).join('')}</div></div>${all?`<p class="ans">${esc(title(q))}</p>`:''}${q.blob||q.asset?'':'<p>연습용 그림이에요. 위의 ‘포스터 넣기’로 바꿀 수 있어요.</p>'}`+(all?'':`<div class="row">${btn('tile','아무 칸이나 열기')}</div>`)+pager(all?nextText():'정답 보기')},
 shout:timed,body:timed,
 emoji:q=>`<p class="big">${esc(q[0])}</p>${S.phase==='show'?`<p class="ans">${esc(q[1]||'')}</p>`:''}`+pager(S.phase==='show'?nextText():'정답 보기'),
@@ -455,15 +476,16 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(a==='tile'){const c=shuffle(12).find(x=>!S.open.includes(x));if(c!==undefined)S.open.push(c)}
  else if(m=a.match(/^p(\d+)$/))return play(+m[1]);
  else if(a==='stop')return stop();
- else if(m=a.match(/^mtry(\d)(\d)$/)){const u=$(`#mu${m[1]}${m[2]}`).value.trim();if(!ytId(u))return void($('#msg').textContent='노래 주소를 먼저 넣어 주세요.');yt.cur='';return ytQ({url:u},secs($(`#ma${m[1]}${m[2]}`).value))}
+ else if(m=a.match(/^mtry(\d)(\d)$/)){const u=$(`#mu${m[1]}${m[2]}`).value.trim();if(!ytId(u)&&!isF(u))return void($('#msg').textContent='노래 주소나 파일을 먼저 넣어 주세요.');yt.cur='';PL.cur='';return pPlay({url:u},secs($(`#ma${m[1]}${m[2]}`).value))}
  else if(m=a.match(/^mc(\d+)$/)){S.pick=+m[1];S.phase='ready'}
  else if(a==='mboard'){stop();S.pick=-1;S.phase='ready'}
  else if(a==='mreset'){S.used=[];S.pick=-1}
  else if(a==='mshow')S.phase='show';
  else if(m=a.match(/^mw(\d+)$/)||a==='mnone'){const q=mcells()[S.pick];stop();if(m&&q){S.teams[m[1]].s+=q.pt;score()}if(!S.used.includes(S.pick))S.used.push(S.pick);S.pick=-1;S.phase='ready'}
- else if(/^m(start|play|b5|f5)$/.test(a)){const q=mcells()[S.pick];if(!q||!yt.ok||!ytId(q.url))return;const p=yt.p,t=p.getCurrentTime?.()||0;
-  if(a==='mstart'||yt.mode!=='q'||yt.cur!==q.url)return ytQ(q,a==='mstart'?q.at:yt.mode==='q'&&yt.cur===q.url?t:q.at);
-  if(a==='mplay')return p.getPlayerState()===1?p.pauseVideo():p.playVideo();p.seekTo(Math.max(0,t+(a==='mf5'?5:-5)),true);return}
+ else if(/^m(start|play|b5|f5)$/.test(a)){const q=mcells()[S.pick];if(!q||!canPlay(q.url))return;
+  if(a==='mstart'||!ours(q))return pPlay(q,q.at);
+  if(a==='mplay')return pToggle();pSeek(pT()+(a==='mf5'?5:-5));return}
+ else if(m=a.match(/^mx(\d)(\d)$/)){$(`#mu${m[1]}${m[2]}`).value='';S.edit=mform()}
  else if(m=a.match(/^(sec|ms)(\d+)$/))S[m[1]]=+m[2];
  else if(m=a.match(/^seat(-?1)$/)){S.seats=Math.min(300,Math.max(1,S.seats+ +m[1]));save('seats',S.seats)}
  else if(a==='spin')return spin();
@@ -477,7 +499,7 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(a==='reset')S.edit=g.data;
  else if(a==='save'){if(g.id==='music'){stop();S.edit=mform()}const r=rows(S.edit),bad=g.id==='price'&&r.find(x=>!x[1]||goods(x[1]).some(y=>!y));
   if(!r.length)return void($('#msg').textContent='한 줄 이상 적어 주세요.');
-  const badm=g.id==='music'&&r.find(x=>x.length<3||x[3]&&!ytId(x[3]));if(badm)return void($('#msg').textContent=`‘${badm.slice(0,3).join(' | ')}’ 줄을 확인해 주세요. 연대 | 상 | 정답 | 유튜브 링크 | 시작 시간 순서로 쓰고, 링크는 노래 하나의 주소여야 해요. 유튜브 뮤직에서는 노래 옆 ⋮ → 공유 → 복사로 받으면 돼요.`);
+  const badm=g.id==='music'&&r.find(x=>x.length<3||x[3]&&!ytId(x[3])&&!isF(x[3]));if(badm)return void($('#msg').textContent=`‘${badm.slice(0,3).join(' | ')}’ 줄을 확인해 주세요. 연대 | 상 | 정답 | 유튜브 링크 | 시작 시간 순서로 쓰고, 링크는 노래 하나의 주소여야 해요. 유튜브 뮤직에서는 노래 옆 ⋮ → 공유 → 복사로 받으면 돼요.`);
   if(bad)return void($('#msg').textContent=`‘${bad[0]}’ 줄을 확인해 주세요. 물건마다 끝에 가격을 쓰고 / 로 나눠요. 예: 케이크 32,000 / 콜라 3,600`);
   const v=S.edit;if(net.can){const before=net.q[g.id];net.q[g.id]=v;save('q.'+g.id,null);net.db.doc('q/'+g.id).set({text:v}).catch(()=>{net.q[g.id]=before;save('q.'+g.id,v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.'+g.id,v===g.data&&!net.q[g.id]?null:v);begin()}
  draw()};
@@ -508,7 +530,7 @@ $('#yt').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  else{snd.on=false;save('snd',snd);sound()}$('#yt').open=false});
 $('#ytoff').addEventListener('click',()=>{snd.yt=null;save('snd',snd);if(yt.mode==='bgm'){yt.p?.pauseVideo?.();yt.mode=''}sound();ytLobby();$('#yts').textContent=''});
 ytBoot();
-document.addEventListener('input',e=>{if(e.target.id==='vol'){snd.vol=+e.target.value;save('snd',snd);return sound()}if(e.target.closest?.('.adm')){S.edit=mform();return}if(e.target.id==='tl'){const q=mcells()[S.pick];if(!yt.ok||!q)return;if(yt.mode!=='q'||yt.cur!==q.url)ytQ(q,+e.target.value);else yt.p.seekTo(+e.target.value,true);return}const t=e.target,D=t.dataset,f=files.find(f=>f.id===(D.f||D.at)),nf=net.media.find(f=>f.id===D.f);
+document.addEventListener('input',e=>{if(e.target.id==='vol'){snd.vol=+e.target.value;save('snd',snd);return sound()}if(e.target.closest?.('.adm')){S.edit=mform();return}if(e.target.id==='tl'){const q=mcells()[S.pick];if(!q||!canPlay(q.url))return;ours(q)?pSeek(+e.target.value):pPlay(q,+e.target.value);return}const t=e.target,D=t.dataset,f=files.find(f=>f.id===(D.f||D.at)),nf=net.media.find(f=>f.id===D.f);
  if(nf){clearTimeout(nf.t);nf.t=setTimeout(()=>net.db.doc('media/'+nf.id).update({title:t.value}).catch(()=>toast('이름을 저장하지 못했어요.')),700);return}
  if(D.i){S.teams[D.i].n=t.value;save('teams',S.teams)}
  else if(D.gs){const n=+t.value.replace(/\D/g,'');S.guess[D.gs]=n||0;t.value=n?n.toLocaleString('ko-KR'):''}
@@ -519,6 +541,11 @@ document.addEventListener('change',async e=>{if(e.target.id!=='up')return;const 
  for(const x of [...e.target.files]){if(!x.type.startsWith(kind))continue;
   if(kind==='image'&&net.can&&net.assets){try{const u=await net.assets.upload(x);await net.db.collection('media').add({kind,title:x.name.replace(/\.[^.]+$/,'').normalize('NFC'),asset:u.id});continue}catch(e){toast('함께 쓰는 곳에 올리지 못해서 이 브라우저에만 넣었어요.')}}const f={id:'x'+Date.now()+Math.random().toString(36).slice(2,7),kind,title:x.name.replace(/\.[^.]+$/,'').normalize('NFC'),at:0,blob:x};files.push(f);await put(f).catch(()=>fail=true)}
  draw();if(fail&&$('#msg'))$('#msg').textContent='저장 공간을 쓸 수 없어서, 이 창을 닫으면 넣은 파일이 사라져요.'});
+document.addEventListener('change',async e=>{const m=e.target.id?.match(/^mf(\d)(\d)$/),x=e.target.files?.[0];if(!m||!x)return;pmsg('파일을 넣는 중이에요.');let ref='',local=false;
+ if(net.can&&net.assets){try{const u=await net.assets.upload(x);if(/^[\w.-]+$/.test(u?.id||''))ref='asset:'+u.id}catch{}}
+ if(!ref){local=true;const f={id:'x'+Date.now()+Math.random().toString(36).slice(2,7),kind:'song',title:x.name.normalize('NFC'),blob:x};files.push(f);ref='file:'+f.id;await put(f).catch(()=>local='lost')}
+ const u=$(`#mu${m[1]}${m[2]}`),t=$(`#mt${m[1]}${m[2]}`);if(!u)return;u.value=ref;if(t&&!t.value)t.value=x.name.replace(/\.[^.]+$/,'').normalize('NFC');S.edit=mform();draw();
+ pmsg(local==='lost'?'저장 공간을 쓸 수 없어서, 이 창을 닫으면 파일이 사라져요.':local?'파일을 넣었어요. 이 컴퓨터에서만 틀 수 있어요. 저장을 눌러 주세요.':'파일을 넣었어요. 저장을 눌러 주세요.')});
 addEventListener('keydown',e=>{if(!cur()||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)||S.edit!==null||e.ctrlKey||e.metaKey)return;
  if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)$('#stage .main')?.click()}
  else if(e.key==='ArrowLeft')$('#stage [data-a=prev]')?.click()});
