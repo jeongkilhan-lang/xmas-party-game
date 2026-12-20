@@ -331,7 +331,7 @@ const isF=u=>/^(file|asset):[\w.-]+$/.test(u||'');
 const canPlay=u=>isF(u)||!!ytId(u)&&!yt.no;
 const PL={kind:'',cur:''};
 const pmsg=t=>{const e=$('#pm')||$('#msg');if(e)e.textContent=t};
-const fsrc=async u=>{const[k,id]=u.split(':');if(k==='asset')return '/_blob/'+id;let f=files.find(f=>f.id===id);if(!f)try{f=await db('readonly',s=>s.get(id))}catch{}return f?.blob?(url[f.id]??=URL.createObjectURL(f.blob)):((window.BAKED||{})[id]||null)};
+const fsrc=async u=>{const[k,id]=u.split(':');if(k==='asset')return (window.BAKED||{})[id]||'/_blob/'+id;let f=files.find(f=>f.id===id);if(!f)try{f=await db('readonly',s=>s.get(id))}catch{}return f?.blob?(url[f.id]??=URL.createObjectURL(f.blob)):((window.BAKED||{})[id]||null)};
 const pPlay=async(q,at)=>{quiet();if(!isF(q.url)){mp.pause();if(!yt.ok)return pmsg(yt.no?'이 주소에서는 유튜브를 화면 안에서 틀 수 없어요.':'유튜브를 준비하는 중이에요. 잠시 뒤에 다시 눌러 주세요.');PL.kind='y';PL.cur=q.url;return ytQ(q,at)}
  if(yt.mode==='q')yt.p?.pauseVideo?.();if(yt.mode==='bgm'){yt.bgT=yt.p.getCurrentTime?.()||0;yt.p.pauseVideo?.();yt.mode=''}
  PL.kind='f';if(PL.cur!==q.url){const s=await fsrc(q.url);if(!s){PL.cur='';return pmsg('이 컴퓨터에 올린 파일이 아니라서 틀 수 없어요. 관리자 화면에서 파일을 다시 올려 주세요.')}PL.cur=q.url;mp.src=s;await new Promise(r=>{mp.onloadedmetadata=mp.onerror=r})}
