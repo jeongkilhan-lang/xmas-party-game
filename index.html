@@ -160,6 +160,17 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .cart .box{animation:bob .3s ease-in-out 7 alternate .5s}
 .cart .how{position:absolute;right:2%;top:27%;margin:0;background:#e31837;color:#fff;font:clamp(30px,4.4vw,72px)/1.1 "Black Han Sans",Jua,sans-serif;padding:.25em .5em;border-radius:22px;rotate:8deg;box-shadow:0 8px 0 #0003;animation:hpop .6s cubic-bezier(.3,1.8,.5,1) 2.6s both}
 @keyframes ldrop{from{transform:translateY(-140%)}}@keyframes roll{from{transform:translateX(-130vw)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{to{transform:translateY(-8px)}}@keyframes hpop{from{transform:scale(0);opacity:0}}
+.prw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;width:100%;align-items:center}.pmain{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.rsel{display:grid;gap:12px;align-self:center}.rsel button{display:grid;justify-items:center;gap:0;width:110px;padding:10px 6px;border-radius:18px;background:#0003;color:#fff;font:17px/1.2 Jua,sans-serif}.rsel b{font:44px/1 "Black Han Sans",Jua,sans-serif;font-weight:400}.rsel small{font-size:14px;opacity:.8}.rsel .on{background:var(--sun);color:var(--ink)}.rsel button:disabled{opacity:.35;cursor:default}
+@media(max-width:700px){.prw{grid-template-columns:1fr}.rsel{grid-auto-flow:column;justify-content:center}.rsel button{width:96px}}
+.cat .reg{background:var(--sun);color:var(--ink)}
+.cine{position:relative;width:min(100%,calc(60vh*16/9 + 96px));padding:30px 48px;background:linear-gradient(#2b0e14,#120509);border-radius:20px;box-shadow:0 16px 0 #0004,inset 0 0 0 4px #5a1a24}
+.cine::before,.cine::after{content:"";position:absolute;top:0;bottom:0;width:48px;background:repeating-linear-gradient(90deg,#8d1226 0 8px,#b91d2e 8px 16px);border-radius:20px 0 0 20px;box-shadow:inset -8px 0 14px #0006}.cine::before{left:0}.cine::after{right:0;border-radius:0 20px 20px 0;box-shadow:inset 8px 0 14px #0006}
+.scr{position:relative;aspect-ratio:16/9;background:#000;border:8px solid #0b0b0b;border-radius:6px;box-shadow:0 0 0 3px #3a2a10,0 0 46px #fff2;display:grid;place-items:center;overflow:hidden;line-height:0}
+.scr img,.scr video{width:100%;height:100%;object-fit:contain;display:block}.scr .empty{line-height:1.5;color:#fff9;font:clamp(18px,2vw,28px)/1.5 Jua,sans-serif;padding:20px}
+.lt{position:absolute;left:56px;right:56px;top:9px;height:12px;background:radial-gradient(circle,#ffd45c 4px,#ffd45c55 5px,transparent 6px) 0 50%/26px 12px repeat-x;animation:mq 1s steps(2) infinite}.lt.b{top:auto;bottom:9px;animation-delay:-.5s}
+@keyframes mq{50%{filter:brightness(.45)}}
+@media(max-width:700px){.cine{padding:22px 26px}.cine::before,.cine::after{width:26px}.lt{left:32px;right:32px}}
 #snow{position:absolute;left:0;bottom:0;width:100%;height:46px;pointer-events:none}
 #edit{width:100%;max-width:860px;text-align:left;display:grid;gap:12px}
 #edit textarea{width:100%;height:44vh;border:0;border-radius:16px;padding:16px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
@@ -414,13 +425,7 @@ const nextText=()=>S.i===S.order.length-1?'처음부터 다시':'다음 문제';
 const timed=q=>{const g=cur();return S.phase==='ready'?note(g.how)+`<div class="row">${[60,90,120].map(s=>pick('sec',s,s+'초')).join('')}</div><div class="row">${btn('go','시작','main')}</div>`
  :S.phase==='run'?`<p class="mid big" id="t" aria-live="off">${Math.ceil((endAt-Date.now())/1000)}초</p><p class="big">${esc(q[0])}</p><p class="note">맞힘 ${S.ok}, 패스 ${S.pass}</p><div class="row">${btn('pass','패스')}${btn('ok','맞혔다','main')}</div>`
  :`<p class="mid big">시간 끝!</p><p class="big">${S.ok}개 맞혔어요</p>${note(`패스 ${S.pass}개`)}<div class="row">${btn('again','다음 팀','main')}</div>`};
-const views={
-blink:q=>{const w=words(q),many=S.order.length>1;return `<div class="board">${{
- ready:()=>`<p class="head">${esc(q[0])}</p><p class="sub">단어 ${w.length}개가 눈 깜짝할 사이에 지나가요</p><div class="row">${btn('main','시작','main')}</div><div class="row small">${[[400,'천천히'],[267,'보통'],[180,'빠르게']].map(([v,t])=>pick('ms',v,t)).join('')}${many?btn('prev','이전 문제','off')+btn('skip','다음 문제','off'):''}</div>`,
- flash:()=>`<p id="fw" aria-live="off"></p>`,
- hid:()=>`<p class="head">정답은?</p><div class="row">${btn('go','다시 틀기')}${btn('main','정답 확인하기','main')}</div>`,
- show:()=>`<ol class="words" style="--n:${w.length>20?5:4}">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="row">${btn('go','다시 틀기')}${many?btn('main',S.i===S.order.length-1?'첫 문제로':'다음 문제','main'):btn('again','처음 화면','main')}</div>`}[S.phase]()}</div>`},
-price:q=>{if(!q)return note('아직 문제가 없어요. 오른쪽 위 ‘관리자 · 문제 등록’에서 넣어 주세요.');const L=lines(G[1]),rd=q[3]+1,inR=L.filter(x=>x[3]===q[3]),k=L.slice(0,S.order[S.i]+1).filter(x=>x[3]===q[3]).length;
+const priceBody=q=>{{if(!q)return note('아직 문제가 없어요. 오른쪽 위 ‘관리자 · 문제 등록’에서 넣어 주세요.');const L=lines(G[1]),rd=q[3]+1,inR=L.filter(x=>x[3]===q[3]),k=L.slice(0,S.order[S.i]+1).filter(x=>x[3]===q[3]).length;
  if(S.phase==='round')return `<div class="rcard"><p class="rn">${rd}라운드</p><p class="note">${inR.length}문제${rd===3?' · 마지막 라운드!':''}</p><div class="row">${btn('main','시작','main')}</div></div>`;
  const fin=S.i===S.order.length-1&&L.length>1,all=S.phase==='show',sum=S.price??pval(q);
  const d=S.teams.map((t,i)=>S.guess[i]&&sum?Math.abs(S.guess[i]-sum):Infinity),m=Math.min(...d);
@@ -430,7 +435,15 @@ price:q=>{if(!q)return note('아직 문제가 없어요. 오른쪽 위 ‘관리
  if(fin&&!all){const key=S.i+':'+S.order.length;if(cartKey!==key){cartKey=key;later(()=>fx('cart'),50)}
   return `<div class="pz"><div class="cart"><img class="logo" src="${LOGO}" alt="코스트코"><div class="cv">${CART}</div><p class="how">얼마일까요?!</p></div><div class="side">${head}<div class="gg">${gs}</div></div></div>`+pager('정답 공개')}
  return (q[2]?`<div class="pz"><div class="mm"><img data-ref="${esc(q[2])}" alt="${esc(q[0])}"></div><div class="side">${head}${q[0]?`<p class="pt2">${esc(q[0])}</p>`:''}${ans}<div class="gg">${gs}</div></div></div>`
- :`${head}<p class="mid big">${esc(q[0])}</p>${ans}<div class="row">${gs}</div>`)+pager(all?(S.i===S.order.length-1?'처음부터 다시':L[S.order[S.i+1]]?.[3]!==q[3]?'다음 라운드':'다음 문제'):'정답 공개')},
+ :`${head}<p class="mid big">${esc(q[0])}</p>${ans}<div class="row">${gs}</div>`)+pager(all?(S.i===S.order.length-1?'처음부터 다시':L[S.order[S.i+1]]?.[3]!==q[3]?'다음 라운드':'다음 문제'):'정답 공개')}};
+const views={
+blink:q=>{const w=words(q),many=S.order.length>1;return `<div class="board">${{
+ ready:()=>`<p class="head">${esc(q[0])}</p><p class="sub">단어 ${w.length}개가 눈 깜짝할 사이에 지나가요</p><div class="row">${btn('main','시작','main')}</div><div class="row small">${[[400,'천천히'],[267,'보통'],[180,'빠르게']].map(([v,t])=>pick('ms',v,t)).join('')}${many?btn('prev','이전 문제','off')+btn('skip','다음 문제','off'):''}</div>`,
+ flash:()=>`<p id="fw" aria-live="off"></p>`,
+ hid:()=>`<p class="head">정답은?</p><div class="row">${btn('go','다시 틀기')}${btn('main','정답 확인하기','main')}</div>`,
+ show:()=>`<ol class="words" style="--n:${w.length>20?5:4}">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="row">${btn('go','다시 틀기')}${many?btn('main',S.i===S.order.length-1?'첫 문제로':'다음 문제','main'):btn('again','처음 화면','main')}</div>`}[S.phase]()}</div>`},
+price:q=>{const L=lines(G[1]),cr=q?.[3];return `<div class="prw"><div class="rsel" role="group" aria-label="라운드 고르기">${[0,1,2].map(r=>{const n=L.filter(x=>x[3]===r).length;return `<button data-a="pr${r}" class="${cr===r?'on':''}" aria-pressed="${cr===r}" ${n?'':'disabled'}><b>${r+1}</b>라운드<small>${n}문제</small></button>`}).join('')}</div><div class="pmain">${priceBody(q)}</div></div>`},
+
 music:()=>{const L=mcells(),q=L[S.pick];
  if(!q){const dec=[...new Set(L.map(x=>x.dec))];return note(G[2].how)+`<div class="mb" style="--n:${dec.length}">${dec.map(d=>`<div><h3>${esc(d)}</h3>${L.filter(x=>x.dec===d).sort((a,b)=>b.pt-a.pt).map(x=>`<button data-a="mc${x.k}" class="${S.used.includes(x.k)?'used':''}" aria-label="${esc(d)} ${x.lv} ${x.pt}점${S.used.includes(x.k)?', 이미 나옴':''}"><b>${x.lv}</b>${x.pt}점</button>`).join('')}</div>`).join('')}</div><div class="row">${btn('mreset','판 처음부터')}</div>`}
  const show=S.phase==='show',id=ytId(q.url)||isF(q.url),t=fmtT(q.at),o=ytOK0(q.url)?q.url.replace(/[?&]t=\d+s?/,'')+(q.url.includes('?')?'&':'?')+'t='+q.at+'s':'';
@@ -441,8 +454,9 @@ music:()=>{const L=mcells(),q=L[S.pick];
 poster:q=>{if(!q)return note('아직 문제가 없어요. 오른쪽 위 ‘관리자 · 문제 등록’에서 문제 그림과 정답을 넣어 주세요.');const all=S.phase==='show',r=all&&q[2]?q[2]:q[1];
  return `<p class="mid big">${S.i+1}번 문제</p>${r?`<div class="mm"><img data-ref="${esc(r)}" alt="${all?esc(q[0]):'문제 그림'}"></div>`:''}${all?`<p class="ans">${esc(q[0])}</p>`:''}`+pager(all?nextText():'정답 보기')},
 shout:timed,body:timed,
-memory:q=>`<div class="row">${MCAT.map((c,i)=>pick('mset',i,c)).join('')}</div>`+(!q?note(`아직 ${MCAT[S.mset]} 문제가 없어요. 오른쪽 위 ‘관리자 · 추억 등록’에서 이미지나 영상을 올려 주세요.`)
- :`<div class="mm">${q[2]==='v'?`<video data-ref="${esc(q[1])}" controls playsinline preload="metadata"></video>`:`<img data-ref="${esc(q[1])}" alt="${S.phase==='show'?esc(q[0]):'문제 그림'}">`}</div>${S.phase==='show'?`<p class="ans">${esc(q[0])}</p>`:''}`+pager(S.phase==='show'?nextText():'정답 보기')),
+memory:q=>{const sh=S.phase==='show';return `<div class="row cat">${MCAT.map((c,i)=>pick('mset',i,c)).join('')}${btn('edit','이미지·영상 등록하기','reg')}</div>
+ <div class="cine"><i class="lt"></i><div class="scr">${!q?`<p class="empty">아직 ${MCAT[S.mset]} 문제가 없어요.<br>‘이미지·영상 등록하기’를 눌러 올려 주세요.</p>`:q[2]==='v'?`<video data-ref="${esc(q[1])}" controls playsinline preload="metadata"></video>`:`<img data-ref="${esc(q[1])}" alt="${sh?esc(q[0]):'문제 그림'}">`}</div><i class="lt b"></i></div>
+ ${q&&sh?`<p class="ans">${esc(q[0])}</p>`:''}${q?pager(sh?nextText():'정답 보기'):''}`},
 emoji:q=>`<div class="row">${pick('eset',0,'시범게임')}${pick('eset',1,'실전게임')}</div>`+(!q?note(S.eset?'아직 실전 문제가 없어요. 오른쪽 위 ‘문제 바꾸기’에서 넣어 주세요.':'아직 시범 문제가 없어요. 오른쪽 위 ‘문제 바꾸기’에서 넣어 주세요.'):`<p class="big">${esc(q[0])}</p>${S.phase==='show'?`<p class="ans">${esc(q[1]||'')}</p>`:''}`+pager(S.phase==='show'?nextText():'정답 보기')),
 chair:()=>{const done=S.got.length>=S.seats;
  return S.phase==='spin'?`<p class="mid big">두구두구두구</p><p class="seat" id="spin" aria-live="off">?</p>`
@@ -520,6 +534,7 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
   if(a==='mplay')return pToggle();pSeek(pT()+(a==='mf5'?5:-5));return}
  else if(m=a.match(/^mx(\d)(\d)$/)){$(`#mu${m[1]}${m[2]}`).value='';S.edit=mform()}
  else if(m=a.match(/^cx(\d)_(\d)$/)){const l=crows(S.edit);l[m[1]][+m[2]+1]='';S.edit=pjoin(l)}
+ else if(m=a.match(/^pr(\d)$/)){const L=lines(g),k=S.order.findIndex(o=>L[o]?.[3]===+m[1]);if(k>=0){stop();S.i=k;fresh();S.price=null;S.phase='round'}}
  else if(m=a.match(/^pnew(\d)$/)){const P=psets(S.edit);if(P[m[1]].length<5){P[m[1]].push(['','',''])}S.edit=pjoin3(P)}
  else if(m=a.match(/^px(\d)_(\d+)$/)){const P=psets(S.edit);P[m[1]].splice(+m[2],1);S.edit=pjoin3(P)}
  else if(m=a.match(/^mset(\d)$/)){if(S.mset!==+m[1]){S.mset=+m[1];begin()}}
