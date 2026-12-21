@@ -969,7 +969,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!
 // 한 번 더 누르면 실행(실수로 지우지 않게)
 const confirmClr=b=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.old;return true}b.dataset.old=b.textContent;b.dataset.sure=1;b.textContent='한 번 더 누르면 지워요';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.old}},3000);return false};
 const ovRefresh=()=>{if(!$('#memo').hidden&&document.activeElement!==$('#memot')&&!MEMO.t)$('#memot').value=memoText().replace(/^ $/,'');if(!$('#prize').hidden&&!PZ.adm&&!PZ.busy)prizeShow()};
-const go=v=>{v=v||'';const OV=v==='memo'?'memo':/^prize/.test(v)?'prize':'';$('#memo').hidden=OV!=='memo';$('#prize').hidden=OV!=='prize';if(OV){SEAT.on=false;$('#seat').hidden=true;S.view='';stop();S.edit=null;draw();return OV==='memo'?memoShow():prizeShow(v==='prize-admin')}
+const go=v=>{v=v||'';const OV=v==='memo'?'memo':/^prize/.test(v)?'prize':'';if(OV==='prize'&&$('#prize').hidden){PZ.open={};PZ.i=0}$('#memo').hidden=OV!=='memo';$('#prize').hidden=OV!=='prize';if(OV){SEAT.on=false;$('#seat').hidden=true;S.view='';stop();S.edit=null;draw();return OV==='memo'?memoShow():prizeShow(v==='prize-admin')}
  SEAT.on=/^seat/.test(v||'');$('#seat').hidden=!SEAT.on;if(SEAT.on){S.view='';stop();S.edit=null;draw();return seatShow(v==='seat-admin')}if(v==='music-admin'){S.view='music';begin();S.edit=text(G[2]);return draw()}v=[...G,...SIDES].some(g=>g.id===v)?v:'';if(v===S.view&&S.order.length)return draw();S.view=v;cur()?begin():(stop(),S.edit=null);draw();scrollTo(0,0)};
 const nav=v=>{location.hash=v;go(v)};
 
