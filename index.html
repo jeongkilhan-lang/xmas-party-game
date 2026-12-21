@@ -76,7 +76,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <svg id="garland" style="position:absolute;left:0;top:0;width:100%;height:64px" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
 <header><button id="back" class="arrow" aria-label="처음 화면으로 돌아가기" hidden><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl"><h1 id="ht"></h1><p id="hp"></p></div><div class="row"><button class="snd">음악 끄기</button><details id="yt"><summary>배경음악 넣기</summary><div><p class="bgh">mp3 파일을 올리면 차례대로 이어서 틀어요. 게임 화면에서도 계속 나와요.</p><label class="fb bgfb">mp3 파일 올리기<input type="file" id="bgf" multiple accept="audio/*,.mp3,.m4a,video/mp4"></label><ol id="bgl"></ol><p id="bgs" role="status"></p><span hidden><a id="ytm" href="#"></a><input id="ytu"><p id="yts"></p><button id="ytoff"></button><p id="ythow"></p></span></div></details><label class="vol">음악 크기<input type="range" id="vol" min="0" max="100" step="5"></label><button id="full">전체 화면</button></div></header>
 <div id="lobby"><h1 id="logo" aria-label="정길's 크리스마스 파티 게임time!"></h1>
-<div class="party"><div class="gang" id="gl"></div><div class="gates"><p class="credit"><i class="st">★</i> Game Idea by <b>한정길</b><i class="ht">♥</i><b>강하정</b><i class="ht">♥</i><b>김병건</b> <i class="st">★</i></p><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button></div><div class="gang" id="gr"></div></div></div>
+<div class="party"><div class="gang" id="gl"></div><div class="gates"><p class="credit"><i class="st">★</i> Game Idea by <b>한정길</b><i class="ht">♥</i><b>강하정</b><i class="ht">♥</i><b>김병건</b> <i class="st">★</i></p><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button><button data-g="seat" class="seatg"><b>자리배치</b>내 자리 찾기!</button></div><div class="gang" id="gr"></div></div></div>
 <div id="town" hidden></div>
 </section>
 
@@ -191,6 +191,57 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 #edit{width:100%;max-width:860px;text-align:left;display:grid;gap:12px}
 #edit textarea{width:100%;height:44vh;border:0;border-radius:16px;padding:16px;font:17px/1.7 "Noto Sans KR",sans-serif;background:var(--snow);color:var(--ink)}
 </style>
+<style>
+.gates button.seatg{background:#fff;rotate:-2deg}
+.gates button.seatg b{font-size:clamp(24px,3.1vw,46px);line-height:1.45}
+#seat{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#23324a,#0f1726);color:#fff;display:flex;flex-direction:column;font-family:inherit}
+#seat[hidden]{display:none}
+#seat .sbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(14px,2vw);background:rgba(0,0,0,.35);position:relative;z-index:2}
+#seat .sbar h2{margin:0 10px 0 4px;font-size:clamp(20px,2.2vw,30px);color:#ffd45c;letter-spacing:.02em}
+#seat .sbar button,#seat .sbar input{font:inherit;font-size:15px;border-radius:12px;border:0;padding:8px 12px}
+#seat .sbar button{background:#fff;color:#2a1a1a;font-weight:700;cursor:pointer}
+#seat .sbar button.on{background:#ffd45c}
+#seat .sbar .sp{flex:1}
+#seat .sbar input[type=search]{width:min(220px,40vw);background:#fff;color:#222}
+#seat .sbar .arrow{background:none;color:#fff;padding:4px 6px}
+#seat .sbar .arrow svg{width:30px;height:30px}
+#seat .sbar .vol{display:flex;align-items:center;gap:6px;font-size:14px}
+#seat .sbar .vol input{padding:0;width:90px}
+#sview{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#sview.drag{cursor:grabbing}
+#sview svg{position:absolute;left:50%;top:50%;width:1600px;height:2000px;margin:-1000px 0 0 -800px;transform-origin:50% 50%;will-change:transform}
+#sview .tb{fill:#e8474f;stroke:#ffb3b3;stroke-width:4}
+#sview .tb.stf{fill:#c0283a}
+#sview .st circle{fill:#ffe2e2;stroke:#fff;stroke-width:3}
+#sview .st.has circle{fill:#fff6d8;stroke:#ffd45c;stroke-width:5}
+#sview .st.hit circle{fill:#ffd45c;stroke:#fff;stroke-width:7;animation:shit 1s ease-in-out infinite}
+@keyframes shit{50%{stroke-width:14;stroke:#ff4f7a}}
+#sview .st .n{fill:#8a2433;font-weight:800}
+#sview .st .nm{fill:#2a1220;font-weight:800}
+#sview .lb{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central}
+#sview .st text{text-anchor:middle;dominant-baseline:central}
+#sadm{flex:1;overflow:auto;padding:16px max(16px,3vw) 40px;background:#fdf6ee;color:#2a1a1a}
+#sadm[hidden]{display:none}
+#sadm p.tip{margin:0 0 14px;font-size:15px}
+#sadm .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+#sadm .tcard{background:#fff;border:3px solid #e8474f;border-radius:16px;padding:10px 12px}
+#sadm .tcard h3{margin:0 0 8px;font-size:16px;color:#c0283a}
+#sadm .trow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#sadm .tmid{height:14px;margin:6px 0;border-radius:6px;background:#f6b9bd}
+#sadm label{display:flex;flex-direction:column;font-size:12px;color:#8a2433;font-weight:700}
+#sadm input{font:inherit;font-size:15px;padding:6px 8px;border:2px solid #ddd;border-radius:9px;min-width:0}
+#sadm .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#sadm .row button{font:inherit;font-size:16px;font-weight:800;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:#eee}
+#sadm .row button.main{background:#e8474f;color:#fff}
+#seat .shelp{position:absolute;right:14px;bottom:12px;z-index:2;font-size:13px;opacity:.7;pointer-events:none}
+</style>
+<section id="seat" hidden>
+<div class="sbar"><button class="arrow" data-sa="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>🎄 자리배치</h2>
+<span class="vctl"><button data-sa="rl" title="왼쪽으로 돌리기">⟲ 돌리기</button> <button data-sa="rr" title="오른쪽으로 돌리기">⟳ 돌리기</button> <button data-sa="zo" aria-label="작게">－</button> <button data-sa="zi" aria-label="크게">＋</button> <button data-sa="fit">화면 맞춤</button> <input type="search" id="sq" placeholder="이름으로 자리 찾기"></span>
+<span class="sp"></span><button class="snd">음악 끄기</button><label class="vol nvol">음악 크기<input type="range" class="volr" min="0" max="1" step="0.05"></label><button data-sa="adm" id="sadmb">관리자 · 이름 넣기</button></div>
+<div id="sview"><svg id="smap" viewBox="0 0 1600 2000" aria-label="자리 배치도"></svg><p class="shelp">끌어서 움직이기 · 휠이나 두 손가락으로 확대</p></div>
+<div id="sadm" hidden></div>
+</section>
 <section id="play" hidden>
 <nav><button data-a="home" class="arrow" aria-label="게임 목록으로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="gname"></h2><button class="snd">음악 끄기</button><label class="vol nvol">음악 크기<input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></label><button data-a="edit" id="eb">문제 바꾸기</button></nav>
 <div id="stage" aria-live="polite"></div><div id="ytp"></div>
@@ -549,7 +600,7 @@ const manager=g=>{const a=g.media==='audio',m=mine(g);return `<div id="edit"><p 
  <label class="chk"><input type="checkbox" id="base" ${S.base[g.media]||!m.length?'checked':''} ${m.length?'':'disabled'}> ${a?'기본 캐럴 10곡도 같이 틀기':'연습용 그림도 같이 쓰기'}</label><div class="row">${btn('close','다 됐어요','main')}</div></div>`};
 
 const house=(g,i)=>`<button data-g="${g.id}"><svg viewBox="0 0 200 190" aria-hidden="true"><ellipse cx="100" cy="184" rx="96" ry="9" fill="#e9b8a8"/><path d="M136 22h22v46h-22z" fill="#7d2a2a"/><path d="M132 16h30v12q-4 8-8 0-5 9-10 1-6 7-12-1z" fill="#fff"/><path d="M30 80h140v104H30z" fill="${g.wall}"/><path d="M134 80h36v104h-36z" fill="#3a0a14" opacity=".13"/><path d="M100 14L10 88h180z" fill="${g.c}"/><path d="M100 8L8 84q2 12 12 6 6 10 16 0 8 12 19-1 9 12 20 0 10 10 24-1 10 12 22 0 10 11 22 0 10 12 20 0 10 8 17 1 10 4 12-5z" fill="#fffaf6" transform="translate(0 -4) scale(1 .78)"/><rect x="62" y="84" width="76" height="66" rx="${i%2?38:8}" fill="#fff"/><rect x="67" y="89" width="66" height="56" rx="${i%2?30:5}" fill="#ffd45c"/>${g.icon}<path d="M36 184v-24q10-10 20 0v24zM144 184v-24q10-10 20 0v24z" fill="#17513c"/><path d="M34 162q12-16 24 0zM142 162q12-16 24 0z" fill="#fffaf6"/><path d="M20 186q80-14 160 0z" fill="#fffaf6"/></svg><span>${g.name}</span></button>`;
-const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home').hidden=!!g;$('#play').hidden=!g;$('#score').hidden=!S.view||S.edit!==null||S.view==='solo'||SOLO.has(S.view);
+const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);$('#home').hidden=!!g||SEAT.on;$('#play').hidden=!g;$('#score').hidden=!S.view||S.edit!==null||S.view==='solo'||SOLO.has(S.view);
  if(!g){$('#lobby').hidden=!!side;$('#town').hidden=!side;$('#home').classList.toggle('lob',!side);$('#ht').textContent=side?.name||'';$('#hp').textContent=side?'어떤 게임을 할까요?':'';if(!side){$('#back').hidden=true;return}$('#back').hidden=!side;const l=side?G.filter(x=>x.side===side.id):SIDES;$('#town').className=l.length===2?'two':l.length<=3?'one':'';$('#town').innerHTML=l.map(house).join('');return}
  $('#play').className='g-'+g.id+(g.id==='line'?' g-memory':g.id==='anime'?' g-poster':'');$('#play').style.setProperty('--c',g.c);$('#gname').textContent=g.name;$('#eb').hidden=S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':g.id==='music'?'관리자 · 음악 등록':g.id==='memory'?'관리자 · 추억 등록':g.id==='line'?'관리자 · 대사 등록':g.id==='anime'?'관리자 · 음악 등록':g.id==='price'||g.id==='poster'||g.id==='blink'?'관리자 · 문제 등록':'문제 바꾸기';
  const a=document.activeElement?.dataset?.a,st=$('#stage');
@@ -654,7 +705,59 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
   if(bad)return void($('#msg').textContent=`‘${bad[0]}’ 줄을 확인해 주세요. 가격을 숫자로 적어 주세요.`);
   const v=S.edit;if(net.can){const before=net.q[g.id];net.q[g.id]=v;save('q.'+g.id,null);net.db.doc('q/'+g.id).set({text:v}).catch(()=>{net.q[g.id]=before;save('q.'+g.id,v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.'+g.id,v===g.data&&!net.q[g.id]?null:v);begin()}
  draw()};
-const go=v=>{if(v==='music-admin'){S.view='music';begin();S.edit=text(G[2]);return draw()}v=[...G,...SIDES].some(g=>g.id===v)?v:'';if(v===S.view&&S.order.length)return draw();S.view=v;cur()?begin():(stop(),S.edit=null);draw();scrollTo(0,0)};
+
+// 자리배치: 공간 그림(스크린 위, 출입구 아래) 그대로 그린 배치도. 이름은 '번호 | 이름' 줄로 q/seat에 저장한다.
+const SEAT={on:false,rot:null,z:1,tx:0,ty:0,adm:false};
+const seatText=()=>{const l=load('q.seat',null),s=net.q.seat;return (net.can?s??l:l??s)??''};
+const seatNames=()=>{const m={};rows(seatText()).forEach(([k,n])=>{if(k&&n)m[k]=n});return m};
+const TBL=(()=>{const T=[],cx=[160,580],ry=[278,641,1009,1363];let n=1;
+ ry.forEach((y,r)=>{const top=[],bot=[];cx.forEach((x,c)=>{const t={x,y,w:281,h:206,top:[],bot:[]};T.push(t)});
+  const a=T.slice(-2);a.forEach(t=>{t.top=[0,1,2].map(i=>n++)});a.forEach(t=>{t.bot=[0,1,2].map(i=>n++)})});
+ [679,1234].forEach(y=>{const t={x:982,y,w:281,h:206};t.top=[0,1,2].map(()=>n++);t.bot=[0,1,2].map(()=>n++);T.push(t)});return T})();
+const STAFF=[['s1','MC',985,162],['s2','MC',985,257],['s3','진행',985,352],['s4','진행',1275,162],['s5','진행',1275,257],['s6','진행',1275,352]];
+const seatPos=()=>{const P=[];TBL.forEach(t=>{const xs=[t.x+48,t.x+t.w/2,t.x+t.w-48];t.top.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y-42]));t.bot.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y+t.h+42]))});STAFF.forEach(([k,l,x,y])=>P.push([k,l,x,y]));return P};
+const up=(x,y)=>`transform="rotate(${-(SEAT.rot||0)} ${x} ${y})" class="up" data-x="${x}" data-y="${y}"`;
+const fitTxt=(t,w,max)=>Math.min(max,Math.floor(w/Math.max(1,[...t].length)*1.08));
+const seatMap=()=>{const N=seatNames(),q=($('#sq')?.value||'').trim();
+ let h=`<rect x="0" y="0" width="1600" height="2000" rx="40" fill="#1a2436" stroke="#55657f" stroke-width="6"/>`;
+ h+=`<rect x="595" y="14" width="406" height="42" rx="10" fill="#cfe6ff"/><text class="lb" font-size="40" x="798" y="150" ${up(798,150)}>📽 스크린</text>`;
+ h+=`<rect x="1029" y="110" width="206" height="282" rx="14" class="tb stf"/><g ${up(1132,251)}><text class="lb" font-size="34" x="1132" y="230">진행자</text><text class="lb" font-size="28" x="1132" y="272">테이블</text></g>`;
+ h+=`<path d="M1336 129h70v-28h152v300h-152v-36h-70z" fill="#ffe100" stroke="#fff3a0" stroke-width="4"/><text class="lb" font-size="52" x="1450" y="252" fill="#2a1a1a" style="fill:#2a1a1a" ${up(1450,252)}>소파</text>`;
+ [453,1001,1548].forEach(y=>h+=`<rect x="982" y="${y}" width="113" height="104" rx="8" fill="#b9b9b9" stroke="#e2e2e2" stroke-width="4"/><text class="lb" font-size="30" x="1038" y="${y+52}" style="fill:#333" ${up(1038,y+52)}>기둥</text>`);
+ h+=`<path d="M452 2000V1745h536V2000" fill="none" stroke="#55657f" stroke-width="22"/>`;
+ h+=`<rect x="0" y="1955" width="405" height="45" fill="#6ff0dc"/><text class="lb" font-size="40" x="203" y="1850" ${up(203,1850)}>🚪 출입구</text>`;
+ TBL.forEach((t,i)=>h+=`<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="16" class="tb"/><text class="lb" font-size="30" x="${t.x+t.w/2}" y="${t.y+t.h/2}" style="fill:#ffe9e9;opacity:.75" ${up(t.x+t.w/2,t.y+t.h/2)}>${i+1}번 테이블</text>`);
+ seatPos().forEach(([k,l,x,y])=>{const nm=N[k]||'',hit=q&&nm&&nm.includes(q);
+  h+=`<g class="st${nm?' has':''}${hit?' hit':''}" data-k="${k}"><circle cx="${x}" cy="${y}" r="38"/><g ${up(x,y)}>${nm?`<text class="n" x="${x}" y="${y-20}" font-size="15">${esc(l)}</text><text class="nm" x="${x}" y="${y+6}" font-size="${fitTxt(nm,58,24)}">${esc(nm)}</text>`:`<text class="n" x="${x}" y="${y}" font-size="${k.startsWith('s')?20:30}">${esc(l)}</text>`}</g></g>`});
+ $('#smap').innerHTML=h};
+const seatCam=()=>{const v=$('#sview'),sv=$('#smap');sv.style.transform=`translate(${SEAT.tx}px,${SEAT.ty}px) scale(${SEAT.z}) rotate(${SEAT.rot}deg)`;
+ sv.querySelectorAll('.up').forEach(e=>e.setAttribute('transform',`rotate(${-SEAT.rot} ${e.dataset.x} ${e.dataset.y})`))};
+const seatFit=()=>{const v=$('#sview'),W=v.clientWidth,H=v.clientHeight,side=Math.abs(SEAT.rot%180)===90,bw=side?2000:1600,bh=side?1600:2000;SEAT.z=Math.min(W/bw,H/bh)*.96;SEAT.tx=0;SEAT.ty=0;seatCam()};
+const seatAdm=()=>{const N=seatNames(),inp=(k,l)=>`<label>${esc(l)}<input data-sk="${k}" value="${esc(N[k]||'')}" placeholder="이름"></label>`;
+ $('#sadm').innerHTML=`<p class="tip">자리마다 이름을 적고 <b>저장하기</b>를 누르세요. 비워 두면 배치도에 번호가 나와요. 그림처럼 위 줄 3자리, 아래 줄 3자리예요.</p>
+ <div class="grid"><div class="tcard"><h3>진행자 테이블</h3><div class="trow">${STAFF.slice(0,3).map(([k,l],i)=>inp(k,l+' (왼쪽)')).join('')}</div><div class="tmid"></div><div class="trow">${STAFF.slice(3).map(([k,l])=>inp(k,l+' (오른쪽)')).join('')}</div></div>
+ ${TBL.map((t,i)=>`<div class="tcard"><h3>${i+1}번 테이블</h3><div class="trow">${t.top.map(n=>inp(n,n+'번')).join('')}</div><div class="tmid"></div><div class="trow">${t.bot.map(n=>inp(n,n+'번')).join('')}</div></div>`).join('')}</div>
+ <div class="row"><button class="main" data-sa="ssave">저장하기</button><button data-sa="sclear">이름 모두 지우기</button><button data-sa="sback">배치도 보기</button></div><p id="smsg"></p>`};
+const seatSave=v=>{if(net.can&&net.db){const was=net.q.seat;net.q.seat=v;save('q.seat',null);net.db.doc('q/seat').set({text:v}).catch(()=>{net.q.seat=was;save('q.seat',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.seat',v||null)};
+const seatShow=adm=>{SEAT.adm=adm;$('#sadm').hidden=!adm;$('#sview').hidden=adm;document.querySelector('#seat .vctl').hidden=adm;$('#sadmb').textContent=adm?'배치도 보기':'관리자 · 이름 넣기';sbtn();
+ if(adm)return seatAdm();if(SEAT.rot===null)SEAT.rot=innerWidth>innerHeight?-90:0;seatMap();requestAnimationFrame(seatFit)};
+const seatZoom=(k,cx,cy)=>{const v=$('#sview').getBoundingClientRect(),z=Math.max(.15,Math.min(6,SEAT.z*k)),r=z/SEAT.z;cx??=v.width/2;cy??=v.height/2;const ox=cx-v.width/2,oy=cy-v.height/2;SEAT.tx=ox-(ox-SEAT.tx)*r;SEAT.ty=oy-(oy-SEAT.ty)*r;SEAT.z=z;seatCam()};
+$('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa;
+ if(a==='home')return nav('');if(a==='adm')return nav(SEAT.adm?'seat':'seat-admin');if(a==='sback')return nav('seat');
+ if(a==='rl'||a==='rr'){SEAT.rot=((SEAT.rot+(a==='rl'?-90:90))%360+360)%360;if(SEAT.rot>180)SEAT.rot-=360;return seatFit()}
+ if(a==='zi')return seatZoom(1.25);if(a==='zo')return seatZoom(.8);if(a==='fit')return seatFit();
+ if(a==='ssave'){const v=[...document.querySelectorAll('[data-sk]')].map(i=>[i.dataset.sk,i.value.replace(/\|/g,' ').trim()]).filter(x=>x[1]).map(x=>x.join(' | ')).join('\n');seatSave(v);$('#smsg').textContent='저장했어요! 배치도에 이름이 나와요.';return toast('자리 이름을 저장했어요.')}
+ if(a==='sclear'){document.querySelectorAll('[data-sk]').forEach(i=>i.value='');$('#smsg').textContent='지웠어요. 저장하기를 눌러야 반영돼요.'}});
+$('#sq').addEventListener('input',()=>{seatMap();seatCam();const h=[...document.querySelectorAll('#smap .st.hit circle')];if(h.length===1){const c=h[0],v=$('#sview');const x=+c.getAttribute('cx')-800,y=+c.getAttribute('cy')-1000,r=SEAT.rot*Math.PI/180,z=Math.max(SEAT.z,Math.min(v.clientWidth,v.clientHeight)/700);SEAT.z=z;SEAT.tx=-(x*Math.cos(r)-y*Math.sin(r))*z;SEAT.ty=-(x*Math.sin(r)+y*Math.cos(r))*z;seatCam()}});
+{const v=$('#sview'),pts=new Map();let last=null,dist=0;
+ v.addEventListener('wheel',e=>{e.preventDefault();const r=v.getBoundingClientRect();seatZoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ v.addEventListener('pointerdown',e=>{v.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);v.classList.add('drag');last=null;dist=0});
+ v.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=v.getBoundingClientRect();if(dist)seatZoom(d/dist,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);dist=d;return}
+  SEAT.tx+=e.clientX-p[0];SEAT.ty+=e.clientY-p[1];seatCam()});
+ const end=e=>{pts.delete(e.pointerId);dist=0;if(!pts.size)v.classList.remove('drag')};v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>{if(SEAT.on&&!SEAT.adm)seatFit()})}
+const go=v=>{SEAT.on=/^seat/.test(v||'');$('#seat').hidden=!SEAT.on;if(SEAT.on){S.view='';stop();S.edit=null;draw();return seatShow(v==='seat-admin')}if(v==='music-admin'){S.view='music';begin();S.edit=text(G[2]);return draw()}v=[...G,...SIDES].some(g=>g.id===v)?v:'';if(v===S.view&&S.order.length)return draw();S.view=v;cur()?begin():(stop(),S.edit=null);draw();scrollTo(0,0)};
 const nav=v=>{location.hash=v;go(v)};
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(e.detail)b.blur();const D=b.dataset;
@@ -769,7 +872,7 @@ const start=d=>{if(d?.teams)$('#open')?.remove();if(d?.teams)Object.assign(S,d);
 const refresh=id=>{const g=cur();if(!g||id&&g.id!==id)return;if(S.edit!==null){if(g.media&&!/^f/.test(document.activeElement?.id||''))draw();return}if(S.phase==='ready'&&!S.open.length){const i=S.i;begin();S.i=Math.min(i,S.order.length-1);draw()}};
 (async()=>{try{const use=window.claude?.use;if(!use)return;const[d,u,as]=await Promise.all([use('db'),use('user'),use('assets')]);if(!d)return;
  net.db=d;net.assets=as;net.can=!!(u&&await u.canEdit());
- d.collection('q').onSnapshot(s=>{const was=net.q;net.q={};s.docs.forEach(x=>{const v=x.data()?.text;if(typeof v==='string'&&v.trim())net.q[x.id]=v});G.forEach(g=>{if(was[g.id]!==net.q[g.id])refresh(g.id)})},()=>{net.can=false});
+ d.collection('q').onSnapshot(s=>{const was=net.q;net.q={};s.docs.forEach(x=>{const v=x.data()?.text;if(typeof v==='string'&&v.trim())net.q[x.id]=v});G.forEach(g=>{if(was[g.id]!==net.q[g.id])refresh(g.id)});if(SEAT.on&&!SEAT.adm&&was.seat!==net.q.seat){seatMap();seatCam()}},()=>{net.can=false});
  d.collection('media').onSnapshot(s=>{net.media=s.docs.map(x=>({...x.data(),id:x.id})).filter(f=>/^[\w.-]+$/.test(f.asset||'')).map(f=>({...f,title:String(f.title??'')}));refresh('poster')},()=>{});
 }catch{}})();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
@@ -779,12 +882,12 @@ window.BAKED={};
 const onClaude=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
 window.shareNote=()=>'바꾼 내용은 지금 쓰는 브라우저에만 저장돼요.';
 if(!onClaude&&location.protocol!=='file:')new MutationObserver(()=>{const m=document.getElementById('msg');if(m&&!m.nextElementSibling?.classList.contains('sharebar'))m.insertAdjacentHTML('afterend','<div class="sharebar"><b>링크로 같이 풀기</b> 다른 컴퓨터에서도 이 문제가 나오게 하려면, 먼저 <b>저장</b>한 뒤 <button type="button" data-share>공유 파일 만들기</button>를 눌러 받은 파일을 사이트에 올려 주세요.</div>')}).observe(document.body,{childList:true,subtree:true});
-if(!onClaude&&location.protocol!=='file:')fetch('game-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;Object.assign(window.BAKED,d.media||{});if(!net.can)Object.assign(net.q,d.q||{});try{refresh();if(S.edit===null)draw()}catch(e){}}).catch(()=>{});
+if(!onClaude&&location.protocol!=='file:')fetch('game-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;Object.assign(window.BAKED,d.media||{});if(!net.can)Object.assign(net.q,d.q||{});try{if(SEAT.on&&!SEAT.adm){seatMap();seatCam()}refresh();if(S.edit===null)draw()}catch(e){}}).catch(()=>{});
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return ~c>>>0};
 const mkzip=list=>{const enc=new TextEncoder(),parts=[],cen=[];let off=0;for(const f of list){const nm=enc.encode(f.name),d=f.data,c=crc32(d),h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);parts.push(h,nm,d);const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);cen.push(e,nm);off+=30+nm.length+d.length}const cs=cen.reduce((a,x)=>a+x.byteLength,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,list.length,true);end.setUint16(10,list.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);return new Blob([...parts,...cen,end],{type:'application/zip'})};
 const extOf=t=>({'audio/mpeg':'mp3','audio/mp3':'mp3','video/mp4':'mp4','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/wav':'wav','image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp','video/quicktime':'mov','video/webm':'webm'}[t]||(t.split('/')[1]||'bin').replace(/[^a-z0-9]/g,'').slice(0,5)||'bin');
-async function makeShare(btn){btn.disabled=true;const old=btn.textContent;btn.textContent='만드는 중…';try{const q={},media={},list=[];for(const g of G){const t=text(g);if(t!==g.data)q[g.id]=t}if(bgmText())q.bgm=bgmText();
+async function makeShare(btn){btn.disabled=true;const old=btn.textContent;btn.textContent='만드는 중…';try{const q={},media={},list=[];for(const g of G){const t=text(g);if(t!==g.data)q[g.id]=t}if(bgmText())q.bgm=bgmText();if(seatText())q.seat=seatText();
  const ids=[...new Set(Object.values(q).join('\n').match(/file:[\w]+/g)||[])].map(x=>x.slice(5));let miss=0;
  for(const id of ids){let b=files.find(f=>f.id===id)?.blob;if(!b)try{b=(await db('readonly',st=>st.get(id)))?.blob}catch{}if(!b&&window.BAKED[id])try{b=await (await fetch(window.BAKED[id])).blob()}catch{}if(!b){miss++;continue}const path='media/'+id+'.'+extOf(b.type||'');media[id]=path;list.push({name:path,data:new Uint8Array(await b.arrayBuffer())})}
  list.unshift({name:'game-data.json',data:new TextEncoder().encode(JSON.stringify({v:1,at:new Date().toISOString(),q,media}))});
