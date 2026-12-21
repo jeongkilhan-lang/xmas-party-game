@@ -271,14 +271,29 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 #spop div{display:flex;gap:6px}
 #spop button{white-space:nowrap;font:inherit;font-size:14px;font-weight:800;border:0;border-radius:10px;padding:7px 10px;cursor:pointer;background:#eee;flex:1}
 #spop button.main{background:#e8474f;color:#fff}
+#seat .sbar button.manib{background:linear-gradient(135deg,#ff4f7a,#ffd45c);color:#3a0a14;font-size:16px;box-shadow:0 4px 0 #8a2433}
+#mani{position:absolute;inset:0;z-index:20;background:rgba(8,12,30,.78);display:flex;align-items:center;justify-content:center;padding:70px 16px 16px}
+#mani[hidden]{display:none}
+#mani .mbox{background:#fffaf2;color:#2a1a1a;border:6px solid #ffd45c;border-radius:28px;padding:20px 26px;width:min(900px,96vw);max-height:100%;display:flex;flex-direction:column;box-shadow:0 14px 0 rgba(0,0,0,.35)}
+#mani h3{margin:0 0 12px;text-align:center;font:clamp(26px,3vw,40px) Jua,sans-serif;color:#c0283a}
+#mani ol{list-style:none;margin:0;padding:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+#mani li{display:flex;align-items:center;justify-content:center;gap:10px;font:clamp(20px,2vw,28px) Jua,sans-serif;background:#fff;border:3px solid #ffd9e4;border-radius:18px;padding:10px 12px;opacity:0;transform:translateY(-14px) scale(.9);animation:mpop .35s cubic-bezier(.3,1.6,.5,1) forwards}
+#mani li span{white-space:nowrap}
+#mani li{flex-wrap:wrap}
+#mani li em{font-style:normal;font-size:.8em;color:#c0283a;width:1.8em;text-align:right}
+#mani li i{font-style:normal;color:#ffb400;font-size:1.1em}
+@keyframes mpop{to{opacity:1;transform:none}}
+#mani .mrowb{display:flex;gap:10px;justify-content:center;margin-top:14px}
+#mani .mrowb button{font:20px Jua,sans-serif;border:0;border-radius:14px;padding:10px 22px;cursor:pointer;background:#eee}
+#mani .mrowb button.main{background:#e8474f;color:#fff}
 #seat .shelp{position:absolute;right:14px;bottom:12px;z-index:2;font-size:13px;opacity:.7;pointer-events:none}
 </style>
 <section id="seat" hidden>
 <div class="sbar"><button class="arrow" data-sa="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>🎄 자리배치</h2>
 <span class="vctl"><button data-sa="rl" title="왼쪽으로 돌리기">⟲ 돌리기</button> <button data-sa="rr" title="오른쪽으로 돌리기">⟳ 돌리기</button> <button data-sa="zo" aria-label="작게">－</button> <button data-sa="zi" aria-label="크게">＋</button> <button data-sa="fit">화면 맞춤</button> <input type="search" id="sq" placeholder="이름으로 자리 찾기"></span>
-<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span></div>
+<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-sa="mani" class="manib">🎁 마니또 Play</button></div>
 <div id="sview"><svg id="smap" viewBox="0 0 1600 3000" aria-label="자리 배치도"></svg><p class="shelp">자리를 누르면 이름을 넣을 수 있어요 · 끌어서 움직이기 · 휠이나 두 손가락으로 확대</p><form id="spop" hidden><b id="spt"></b><input id="spi" placeholder="이름" autocomplete="off"><div><button type="submit" class="main">넣기</button><button type="button" data-sa="pclr">비우기</button><button type="button" data-sa="px">닫기</button></div></form></div>
-<div id="sadm" hidden></div>
+<div id="sadm" hidden></div><div id="mani" hidden><div class="mbox"><h3>🎁 오늘의 마니또 짝꿍! 🎁</h3><ol id="manil"></ol><div class="mrowb"><button data-sa="mani" class="main">다시 섞기</button><button data-sa="manix">닫기</button></div></div></div>
 </section>
 <section id="play" hidden><div id="scene" aria-hidden="true"></div><div id="snowf" aria-hidden="true"></div>
 <nav><button data-a="home" class="arrow" aria-label="게임 목록으로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="gname"></h2><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-a="edit" id="eb">문제 바꾸기</button></nav>
@@ -825,10 +840,16 @@ const seatAdm=()=>{const N=seatNames(),inp=(k,l)=>`<label>${esc(l)}<input data-s
  ${TBL.map((t,i)=>`<div class="tcard"><h3>${i+1}번 테이블</h3><div class="trow">${t.top.map(n=>inp(n,n+'번')).join('')}</div><div class="tmid"></div><div class="trow">${t.bot.map(n=>inp(n,n+'번')).join('')}</div></div>`).join('')}</div>
  <div class="row"><button class="main" data-sa="ssave">저장하기</button><button data-sa="sclear">이름 모두 지우기</button><button data-sa="sback">배치도 보기</button></div><p id="smsg"></p>`};
 const seatSave=v=>{if(net.can&&net.db){const was=net.q.seat;net.q.seat=v;save('q.seat',null);net.db.doc('q/seat').set({text:v}).catch(()=>{net.q.seat=was;save('q.seat',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.seat',v||null)};
-const seatShow=()=>{const adm=false;SEAT.adm=false;$('#sadm').hidden=true;$('#sview').hidden=false;document.querySelector('#seat .vctl').hidden=false;$('#spop').hidden=true;sbtn();
+const seatShow=()=>{$('#mani').hidden=true;const adm=false;SEAT.adm=false;$('#sadm').hidden=true;$('#sview').hidden=false;document.querySelector('#seat .vctl').hidden=false;$('#spop').hidden=true;sbtn();
  if(adm)return seatAdm();if(SEAT.rot===null)SEAT.rot=innerWidth>innerHeight?-90:0;seatMap();requestAnimationFrame(seatFit)};
 const seatZoom=(k,cx,cy)=>{const v=$('#sview').getBoundingClientRect(),z=Math.max(.15,Math.min(6,SEAT.z*k)),r=z/SEAT.z;cx??=v.width/2;cy??=v.height/2;const ox=cx-v.width/2,oy=cy-v.height/2;SEAT.tx=ox-(ox-SEAT.tx)*r;SEAT.ty=oy-(oy-SEAT.ty)*r;SEAT.z=z;seatCam()};
+const maniPlay=()=>{const N=seatNames(),L=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot]).map(String)].map(k=>N[k]).filter(Boolean);
+ if(L.length<2){toast('자리에 이름을 두 명 이상 넣어야 마니또를 정할 수 있어요.');return}
+ for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
+ const P=[];for(let i=0;i+1<L.length;i+=2)P.push([L[i],L[i+1]]);if(L.length%2)P[P.length-1].push(L[L.length-1]);
+ $('#manil').innerHTML=P.map((p,i)=>`<li style="animation-delay:${(i*.12).toFixed(2)}s"><em>${i+1}</em>${p.map(n=>`<span>${esc(n)}</span>`).join('<i>⭐</i>')}</li>`).join('');$('#mani').hidden=false;fx('party')};
 $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa;
+ if(a==='mani')return maniPlay();if(a==='manix'){$('#mani').hidden=true;return}
  if(a==='home')return nav('');if(a==='adm')return nav(SEAT.adm?'seat':'seat-admin');if(a==='sback')return nav('seat');
  if(a==='rl'||a==='rr'){SEAT.rot=((SEAT.rot+(a==='rl'?-90:90))%360+360)%360;if(SEAT.rot>180)SEAT.rot-=360;return seatFit()}
  if(a==='zi')return seatZoom(1.25);if(a==='zo')return seatZoom(.8);if(a==='fit')return seatFit();
