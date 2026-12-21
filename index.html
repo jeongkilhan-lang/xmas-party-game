@@ -403,7 +403,7 @@ const G=[
 {id:'line',side:'solo',name:'캐릭터 대사 맞추기!',c:'#2c6e4f',wall:'#d8f0e2',inorder:1,data:'',how:'밈과 장면을 보고 누구의 대사인지 맞혀요.',
  icon:'<path d="M72 102h56a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H96l-14 10v-10h-10a6 6 0 0 1-6-6v-22a6 6 0 0 1 6-6z" fill="#2c6e4f"/><circle cx="86" cy="119" r="4" fill="#ffd45c"/><circle cx="100" cy="119" r="4" fill="#ffd45c"/><circle cx="114" cy="119" r="4" fill="#ffd45c"/>'}];
 // 같은 틀(영화관 화면)을 쓰는 게임: 분류와 최대 개수
-const MEMS={memory:{cats:['광고','밈'],max:5,label:'추억'},line:{cats:['캐릭터 대사'],max:10,label:'대사'}};
+const MEMS={memory:{cats:['광고','밈'],max:20,label:'추억'},line:{cats:['캐릭터 대사'],max:10,label:'대사'}};
 const mcat=()=>MEMS[cur()?.id]||MEMS.memory;
 // 추억의 애니: 5문제. 한 줄은 '정답 | 노래(파일이나 유튜브) | 정답 그림 | 시작 시간'.
 const arows=t=>{const r=rows(t||'').map(x=>[x[0]||'',(x[1]||'').trim(),isF(x[2])?x[2]:'',x[3]||'0:00']);while(r.length<5)r.push(['','','','0:00']);return r.slice(0,5)};
