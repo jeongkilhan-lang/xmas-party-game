@@ -847,7 +847,7 @@ const maniPlay=()=>{const N=seatNames(),L=[...STAFF.map(x=>x[0]),...TBL.flatMap(
  if(L.length<2){toast('자리에 이름을 두 명 이상 넣어야 마니또를 정할 수 있어요.');return}
  for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
  const P=[];for(let i=0;i+1<L.length;i+=2)P.push([L[i],L[i+1]]);if(L.length%2)P[P.length-1].push(L[L.length-1]);
- $('#manil').innerHTML=P.map((p,i)=>`<li style="animation-delay:${(i*.12).toFixed(2)}s"><em>${i+1}</em>${p.map(n=>`<span>${esc(n)}</span>`).join('<i>⭐</i>')}</li>`).join('');$('#mani').hidden=false;const ol=$('#manil'),n=P.length,C=n<=4?2:n<=12?3:n<=24?4:n<=40?5:6,rows=Math.ceil(n/C),mx=Math.max(...P.map(p=>p.join('').length+p.length*1.6+1.5));ol.style.setProperty('--mc',C);requestAnimationFrame(()=>{const h=ol.clientHeight/rows,w=ol.clientWidth/C;ol.style.setProperty('--mf',Math.max(12,Math.min(34,h*.42,w/mx))+'px')});fx('party')};
+ $('#manil').innerHTML=P.map((p,i)=>`<li style="animation-delay:${(i*.12).toFixed(2)}s"><em>${i+1}</em>${p.map(n=>`<span>${esc(n)}</span>`).join('<i>⭐</i>')}</li>`).join('');$('#mani').hidden=false;const ol=$('#manil'),n=P.length,ph=innerWidth<=760,C=ph?2:n<=4?2:n<=12?3:n<=24?4:n<=40?5:6,rows=Math.ceil(n/C),mx=Math.max(...P.map(p=>p.join('').length+p.length*1.6+1.5));ol.style.setProperty('--mc',C);$('#mani').classList.toggle('phone',ph);if(ph){ol.style.removeProperty('--mf')}else requestAnimationFrame(()=>{const h=ol.clientHeight/rows,w=ol.clientWidth/C;ol.style.setProperty('--mf',Math.max(12,Math.min(34,h*.42,w/mx))+'px')});fx('party')};
 $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa;
  if(a==='mani')return maniPlay();if(a==='manix'){$('#mani').hidden=true;return}
  if(a==='home')return nav('');if(a==='adm')return nav(SEAT.adm?'seat':'seat-admin');if(a==='sback')return nav('seat');
@@ -1012,5 +1012,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');i
 }
 </script>
 <script>document.addEventListener('click',e=>{const t=e.target.closest('#stab');if(!t)return;const o=document.body.classList.toggle('sopen');t.textContent=o?'▼':'▲';const sc=document.getElementById('score');if(sc)document.body.style.setProperty('--sh',sc.offsetHeight+'px')});</script>
+<style id="phonecss">
+/* 휴대폰(좁은 화면) 전용: 큰 화면 모양은 그대로 둔다 */
+@media(max-width:760px){
+ .psh{grid-template-columns:1fr;justify-items:center;gap:12px}
+ .psh .mm{max-width:94vw;overflow:visible}
+ .psh .mm img{height:auto!important;max-height:48vh;width:auto;max-width:94vw;object-fit:contain}
+ #play nav{gap:8px}
+ #play nav h2{flex:1 1 100%;order:-1;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #play nav .arrow{order:-2}
+ #mani{padding:60px 8px 8px}
+ #mani .mbox{padding:12px 10px}
+ #mani h3{font-size:22px}
+ #mani.phone ol{grid-auto-rows:max-content;align-content:start;overflow:auto;gap:6px}
+ #mani.phone li{flex-wrap:wrap;white-space:normal;padding:8px 6px;row-gap:2px;font-size:16px;height:auto;min-height:max-content}
+ #mani.phone li em{width:auto}
+}
+</style>
 </body>
 </html>
