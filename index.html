@@ -172,6 +172,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 @media(max-width:700px){.crow{grid-template-columns:1fr 1fr}.crow>input{grid-column:1/-1}}
 .pz{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;width:100%;max-width:1700px;align-items:center}.pz .mm{background:none;box-shadow:none}.pz .mm img{height:70vh;width:100%;max-width:none;max-height:none;object-fit:contain}
 .pz .side{display:grid;gap:12px}.pz .pt2{margin:0;font:clamp(18px,1.7vw,28px)/1.3 Jua,sans-serif}.pz .ans{font-size:clamp(24px,2.6vw,44px);padding:6px 18px}
+.pgg{gap:6px!important}.pgg .guess{padding:3px 8px;font-size:14px;gap:2px}.pgg .guess input{width:6.2em;min-height:30px;font-size:16px;padding:3px}.pgg .guess span{font-size:12px}.g-price .pq,.pq{margin:.1em auto .2em;line-height:1.12}
 .pz .gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pz .guess{padding:6px 10px;font-size:16px}.pz .guess input{width:100%;font-size:19px;min-height:40px;padding:4px}
 @media(max-width:800px){.pz{grid-template-columns:1fr}.pz .mm img{height:auto;max-height:50vh}}
 .g-memory #stage,.g-poster #stage,.g-price #stage{gap:12px;padding-bottom:56px}
@@ -639,12 +640,12 @@ const priceBody=q=>{{if(!q)return note('아직 문제가 없어요. 오른쪽 �
  const fin=S.i===S.order.length-1&&L.length>1,all=S.phase==='show',sum=S.price??pval(q);
  const d=S.teams.map((t,i)=>S.guess[i]&&sum?Math.abs(S.guess[i]-sum):Infinity),m=Math.min(...d);
  const gs=S.teams.map((t,i)=>`<label class="guess ${all&&m<Infinity&&d[i]===m?'win':''}">${esc(t.n)}<input id="gs${i}" data-gs="${i}" inputmode="numeric" placeholder="예상 금액" value="${S.guess[i]?S.guess[i].toLocaleString('ko-KR'):''}"><span>${all&&d[i]<Infinity?(d[i]===0?'정확히 맞힘!':won(d[i])+' 차이'):' '}</span></label>`).join('');
- const ans=all?sum?`<p class="ans">${won(sum)}</p>`:`<label class="pin">정답 금액 <input id="pv" inputmode="numeric" value="${sum?sum.toLocaleString('ko-KR'):''}" placeholder="여기에 입력"></label>`:`<p class="ans">얼마일까요?</p>`;
+ const ans=all?sum?`<p class="ans">${won(sum)}</p>`:`<label class="pin">정답 금액 <input id="pv" inputmode="numeric" value="${sum?sum.toLocaleString('ko-KR'):''}" placeholder="여기에 입력"></label>`:'';
  const head=`<p class="rtag">${rd}라운드 · ${k} / ${inR.length}${fin?' · 마지막 문제':''}</p>`;
  if(fin&&!all){const key=S.i+':'+S.order.length;if(cartKey!==key){cartKey=key;later(()=>fx('cart'),50)}
   return `<div class="pz"><div class="cart"><img class="logo" src="${LOGO}" alt="코스트코"><div class="cv">${CART}</div><p class="how">얼마일까요?!</p></div><div class="side">${head}<div class="gg">${gs}</div></div></div>`+pager('정답 공개')}
  return (q[2]?`<div class="pz"><div class="mm"><img data-ref="${esc(q[2])}" alt="${esc(q[0])}"></div><div class="side">${head}${q[0]?`<p class="pt2">${esc(q[0])}</p>`:''}${ans}<div class="gg">${gs}</div></div></div>`
- :`${head}<p class="mid big pq">${esc(q[0])}</p>${ans}<div class="row">${gs}</div>`)+pager(all?(S.i===S.order.length-1?'처음부터 다시':L[S.order[S.i+1]]?.[3]!==q[3]?'다음 라운드':'다음 문제'):'정답 공개')}};
+ :`${head}<p class="mid big pq">${esc(q[0])}</p>${ans}<div class="row pgg">${gs}</div>`)+pager(all?(S.i===S.order.length-1?'처음부터 다시':L[S.order[S.i+1]]?.[3]!==q[3]?'다음 라운드':'다음 문제'):'정답 공개')}};
 const views={
 blink:q=>{const tg=S.phase==='flash'?'':`<div class="row bsel">${pick('bset',0,'시범문제')}${pick('bset',1,'메인문제')}</div>`;if(!q)return tg+note(`아직 ${S.bset?'메인':'시범'}문제가 없어요. 오른쪽 위 ‘관리자 · 문제 등록’에서 넣어 주세요.`);const w=words(q),many=S.order.length>1;return tg+`<div class="board">${{
  ready:()=>`<p class="head">${esc(q[0])}</p><p class="sub">단어 ${w.length}개가 눈 깜짝할 사이에 지나가요</p><div class="row">${btn('main','시작','main')}</div><div class="row small">${[[400,'천천히'],[267,'보통'],[180,'빠르게']].map(([v,t])=>pick('ms',v,t)).join('')}${many?btn('prev','이전 문제','off')+btn('skip','다음 문제','off'):''}</div>`,
@@ -748,9 +749,9 @@ const tick=()=>{const left=endAt-Date.now();if(left<=0){S.phase='done';fx('end')
  const s=Math.ceil(left/1000),e=$('#t');if(e&&e.textContent!==s+'초'){e.textContent=s+'초';if(s<=5)tone(880,audio().currentTime,.15)}later(tick,100)};
 const fitFw=(e,w)=>{const bd=e.closest('.board');if(!bd)return;const lg=w.reduce((a,b)=>[...b].length>[...a].length?b:a,'');e.className='';e.style.fontSize='100px';e.textContent=lg;const cs=getComputedStyle(bd),aw=bd.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=bd.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const f=100*Math.min(aw*.97/e.scrollWidth,ah*.9/e.offsetHeight);e.textContent='';e.dataset.fs=f};
 
-const fitPq=()=>{const el=$('#stage .pq'),st=$('#stage');if(!el)return;el.style.fontSize='';const n=[...el.textContent].length;let f=parseFloat(getComputedStyle(el).fontSize);if(n>14)f=Math.max(28,f*Math.sqrt(14/n)*1.25);
+const fitPq=()=>{const el=$('#stage .pq'),st=$('#stage');if(!el)return;el.style.fontSize='';const n=[...el.textContent].length;let f=Math.min(170,innerWidth*.11);
  const over=()=>document.documentElement.scrollHeight>innerHeight+2||st.scrollHeight>st.clientHeight+2;
- el.style.fontSize=f+'px';for(let i=0;i<14&&over()&&f>22;i++){f*=.92;el.style.fontSize=f+'px'}};
+ el.style.fontSize=f+'px';for(let i=0;i<40&&over()&&f>22;i++){f*=.94;el.style.fontSize=f+'px'}};
 addEventListener('resize',()=>{if(S.view==='price')fitPq()});
 const blink=more=>{stop();S.phase='flash';draw();fx('start');const e=$('#fw'),w=words(item()),lead=1500;fitFw(e,w);
  e.style.fontSize='';e.className='head'+(more?' more':'');e.textContent=more?'한번 더!':'준비!';later(()=>e.textContent='',lead-250);
