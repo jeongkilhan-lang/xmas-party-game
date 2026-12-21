@@ -234,13 +234,21 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 #sadm .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 #sadm .row button{font:inherit;font-size:16px;font-weight:800;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:#eee}
 #sadm .row button.main{background:#e8474f;color:#fff}
+#sview .st{cursor:pointer}
+#spop{position:absolute;z-index:5;background:#fff;color:#2a1a1a;border:5px solid #ffd45c;border-radius:20px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px;width:230px}
+#spop[hidden]{display:none}
+#spop b{font-size:17px;color:#c0283a}
+#spop input{font:inherit;font-size:20px;padding:8px 10px;border:2px solid #ddd;border-radius:12px}
+#spop div{display:flex;gap:6px}
+#spop button{white-space:nowrap;font:inherit;font-size:14px;font-weight:800;border:0;border-radius:10px;padding:7px 10px;cursor:pointer;background:#eee;flex:1}
+#spop button.main{background:#e8474f;color:#fff}
 #seat .shelp{position:absolute;right:14px;bottom:12px;z-index:2;font-size:13px;opacity:.7;pointer-events:none}
 </style>
 <section id="seat" hidden>
 <div class="sbar"><button class="arrow" data-sa="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>🎄 자리배치</h2>
 <span class="vctl"><button data-sa="rl" title="왼쪽으로 돌리기">⟲ 돌리기</button> <button data-sa="rr" title="오른쪽으로 돌리기">⟳ 돌리기</button> <button data-sa="zo" aria-label="작게">－</button> <button data-sa="zi" aria-label="크게">＋</button> <button data-sa="fit">화면 맞춤</button> <input type="search" id="sq" placeholder="이름으로 자리 찾기"></span>
-<span class="sp"></span><button class="snd">음악 끄기</button><label class="vol nvol">음악 크기<input type="range" class="volr" min="0" max="1" step="0.05"></label><button data-sa="adm" id="sadmb">관리자 · 이름 넣기</button></div>
-<div id="sview"><svg id="smap" viewBox="0 0 1600 3000" aria-label="자리 배치도"></svg><p class="shelp">끌어서 움직이기 · 휠이나 두 손가락으로 확대</p></div>
+<span class="sp"></span><button class="snd">음악 끄기</button><label class="vol nvol">음악 크기<input type="range" class="volr" min="0" max="1" step="0.05"></label></div>
+<div id="sview"><svg id="smap" viewBox="0 0 1600 3000" aria-label="자리 배치도"></svg><p class="shelp">자리를 누르면 이름을 넣을 수 있어요 · 끌어서 움직이기 · 휠이나 두 손가락으로 확대</p><form id="spop" hidden><b id="spt"></b><input id="spi" placeholder="이름" autocomplete="off"><div><button type="submit" class="main">넣기</button><button type="button" data-sa="pclr">비우기</button><button type="button" data-sa="px">닫기</button></div></form></div>
 <div id="sadm" hidden></div>
 </section>
 <section id="play" hidden>
@@ -747,7 +755,7 @@ const seatAdm=()=>{const N=seatNames(),inp=(k,l)=>`<label>${esc(l)}<input data-s
  ${TBL.map((t,i)=>`<div class="tcard"><h3>${i+1}번 테이블</h3><div class="trow">${t.top.map(n=>inp(n,n+'번')).join('')}</div><div class="tmid"></div><div class="trow">${t.bot.map(n=>inp(n,n+'번')).join('')}</div></div>`).join('')}</div>
  <div class="row"><button class="main" data-sa="ssave">저장하기</button><button data-sa="sclear">이름 모두 지우기</button><button data-sa="sback">배치도 보기</button></div><p id="smsg"></p>`};
 const seatSave=v=>{if(net.can&&net.db){const was=net.q.seat;net.q.seat=v;save('q.seat',null);net.db.doc('q/seat').set({text:v}).catch(()=>{net.q.seat=was;save('q.seat',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.seat',v||null)};
-const seatShow=adm=>{SEAT.adm=adm;$('#sadm').hidden=!adm;$('#sview').hidden=adm;document.querySelector('#seat .vctl').hidden=adm;$('#sadmb').textContent=adm?'배치도 보기':'관리자 · 이름 넣기';sbtn();
+const seatShow=()=>{const adm=false;SEAT.adm=false;$('#sadm').hidden=true;$('#sview').hidden=false;document.querySelector('#seat .vctl').hidden=false;$('#spop').hidden=true;sbtn();
  if(adm)return seatAdm();if(SEAT.rot===null)SEAT.rot=innerWidth>innerHeight?-90:0;seatMap();requestAnimationFrame(seatFit)};
 const seatZoom=(k,cx,cy)=>{const v=$('#sview').getBoundingClientRect(),z=Math.max(.15,Math.min(6,SEAT.z*k)),r=z/SEAT.z;cx??=v.width/2;cy??=v.height/2;const ox=cx-v.width/2,oy=cy-v.height/2;SEAT.tx=ox-(ox-SEAT.tx)*r;SEAT.ty=oy-(oy-SEAT.ty)*r;SEAT.z=z;seatCam()};
 $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa;
@@ -756,14 +764,22 @@ $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if
  if(a==='zi')return seatZoom(1.25);if(a==='zo')return seatZoom(.8);if(a==='fit')return seatFit();
  if(a==='ssave'){const v=[...document.querySelectorAll('[data-sk]')].map(i=>[i.dataset.sk,i.value.replace(/\|/g,' ').trim()]).filter(x=>x[1]).map(x=>x.join(' | ')).join('\n');seatSave(v);$('#smsg').textContent='저장했어요! 배치도에 이름이 나와요.';return toast('자리 이름을 저장했어요.')}
  if(a==='sclear'){document.querySelectorAll('[data-sk]').forEach(i=>i.value='');$('#smsg').textContent='지웠어요. 저장하기를 눌러야 반영돼요.'}});
+const seatLabel=k=>{if(k.startsWith('s')){const f=STAFF.find(x=>x[0]===k);return '진행자 테이블 · '+f[1]}const t=TBL.findIndex(t=>t.top.includes(+k)||t.bot.includes(+k));return `${t+1}번 테이블 · ${k}번 자리`};
+const seatPop=(k,cx,cy)=>{const p=$('#spop'),v=$('#sview');p.dataset.k=k;$('#spt').textContent=seatLabel(k);$('#spi').value=seatNames()[k]||'';p.hidden=false;
+ const W=v.clientWidth,H=v.clientHeight,pw=p.offsetWidth,ph=p.offsetHeight;p.style.left=Math.max(8,Math.min(W-pw-8,cx-pw/2))+'px';p.style.top=Math.max(8,Math.min(H-ph-8,cy+30))+'px';$('#spi').focus();$('#spi').select()};
+const seatSet=(k,nm)=>{const m=seatNames();nm=nm.replace(/\|/g,' ').trim();if(nm)m[k]=nm;else delete m[k];const keys=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot]).map(String)];seatSave(keys.filter(x=>m[x]).map(x=>x+' | '+m[x]).join('\n'));$('#spop').hidden=true;seatMap();seatCam()};
+$('#spop').addEventListener('submit',e=>{e.preventDefault();seatSet($('#spop').dataset.k,$('#spi').value);toast('자리에 이름을 넣었어요.')});
+$('#spop').addEventListener('click',e=>{const a=e.target.dataset.sa;if(a==='px')$('#spop').hidden=true;else if(a==='pclr')seatSet($('#spop').dataset.k,'')});
+$('#spop').addEventListener('pointerdown',e=>e.stopPropagation());$('#spop').addEventListener('wheel',e=>e.stopPropagation());
+$('#spi').addEventListener('keydown',e=>{if(e.key==='Escape')$('#spop').hidden=true;e.stopPropagation()});
 $('#sq').addEventListener('input',()=>{seatMap();seatCam();const h=[...document.querySelectorAll('#smap .st.hit circle')];if(h.length===1){const c=h[0],v=$('#sview');const x=+c.getAttribute('cx')-800,y=+c.getAttribute('cy')-1500,r=SEAT.rot*Math.PI/180,z=Math.max(SEAT.z,Math.min(v.clientWidth,v.clientHeight)/700);SEAT.z=z;SEAT.tx=-(x*Math.cos(r)-y*Math.sin(r))*z;SEAT.ty=-(x*Math.sin(r)+y*Math.cos(r))*z;seatCam()}});
 {const v=$('#sview'),pts=new Map();let last=null,dist=0;
  v.addEventListener('wheel',e=>{e.preventDefault();const r=v.getBoundingClientRect();seatZoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top)},{passive:false});
- v.addEventListener('pointerdown',e=>{v.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);v.classList.add('drag');last=null;dist=0});
+ let down=null,moved=0;v.addEventListener('pointerdown',e=>{v.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);v.classList.add('drag');last=null;dist=0;if(pts.size===1){down=[e.clientX,e.clientY];moved=0}else down=null});
  v.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=v.getBoundingClientRect();if(dist)seatZoom(d/dist,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);dist=d;return}
-  SEAT.tx+=e.clientX-p[0];SEAT.ty+=e.clientY-p[1];seatCam()});
- const end=e=>{pts.delete(e.pointerId);dist=0;if(!pts.size)v.classList.remove('drag')};v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
+  if(down)moved=Math.max(moved,Math.hypot(e.clientX-down[0],e.clientY-down[1]));SEAT.tx+=e.clientX-p[0];SEAT.ty+=e.clientY-p[1];seatCam()});
+ const end=e=>{pts.delete(e.pointerId);dist=0;if(!pts.size)v.classList.remove('drag');if(e.type==='pointerup'&&down&&moved<8){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#smap .st'),r=v.getBoundingClientRect();if(el)seatPop(el.dataset.k,e.clientX-r.left,e.clientY-r.top);else $('#spop').hidden=true}down=null};v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
  addEventListener('resize',()=>{if(SEAT.on&&!SEAT.adm)seatFit()})}
 const go=v=>{SEAT.on=/^seat/.test(v||'');$('#seat').hidden=!SEAT.on;if(SEAT.on){S.view='';stop();S.edit=null;draw();return seatShow(v==='seat-admin')}if(v==='music-admin'){S.view='music';begin();S.edit=text(G[2]);return draw()}v=[...G,...SIDES].some(g=>g.id===v)?v:'';if(v===S.view&&S.order.length)return draw();S.view=v;cur()?begin():(stop(),S.edit=null);draw();scrollTo(0,0)};
 const nav=v=>{location.hash=v;go(v)};
