@@ -209,7 +209,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 #seat .sbar .vol input{padding:0;width:90px}
 #sview{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
 #sview.drag{cursor:grabbing}
-#sview svg{position:absolute;left:50%;top:50%;width:1600px;height:2000px;margin:-1000px 0 0 -800px;transform-origin:50% 50%;will-change:transform}
+#sview svg{position:absolute;left:50%;top:50%;width:1600px;height:3000px;margin:-1500px 0 0 -800px;transform-origin:50% 50%;will-change:transform}
 #sview svg text{font-family:Jua,"Noto Sans KR",sans-serif}
 #sview .tb{fill:#ff6b7a;stroke:#fff;stroke-width:6}
 #sview .tb.stf{fill:#c0283a}
@@ -240,7 +240,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <div class="sbar"><button class="arrow" data-sa="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>🎄 자리배치</h2>
 <span class="vctl"><button data-sa="rl" title="왼쪽으로 돌리기">⟲ 돌리기</button> <button data-sa="rr" title="오른쪽으로 돌리기">⟳ 돌리기</button> <button data-sa="zo" aria-label="작게">－</button> <button data-sa="zi" aria-label="크게">＋</button> <button data-sa="fit">화면 맞춤</button> <input type="search" id="sq" placeholder="이름으로 자리 찾기"></span>
 <span class="sp"></span><button class="snd">음악 끄기</button><label class="vol nvol">음악 크기<input type="range" class="volr" min="0" max="1" step="0.05"></label><button data-sa="adm" id="sadmb">관리자 · 이름 넣기</button></div>
-<div id="sview"><svg id="smap" viewBox="0 0 1600 2000" aria-label="자리 배치도"></svg><p class="shelp">끌어서 움직이기 · 휠이나 두 손가락으로 확대</p></div>
+<div id="sview"><svg id="smap" viewBox="0 0 1600 3000" aria-label="자리 배치도"></svg><p class="shelp">끌어서 움직이기 · 휠이나 두 손가락으로 확대</p></div>
 <div id="sadm" hidden></div>
 </section>
 <section id="play" hidden>
@@ -711,10 +711,10 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
 const SEAT={on:false,rot:null,z:1,tx:0,ty:0,adm:false};
 const seatText=()=>{const l=load('q.seat',null),s=net.q.seat;return (net.can?s??l:l??s)??''};
 const seatNames=()=>{const m={};rows(seatText()).forEach(([k,n])=>{if(k&&n)m[k]=n});return m};
-const TBL=(()=>{const T=[],cx=[160,580],ry=[278,641,1009,1363];let n=1;
+const TBL=(()=>{const T=[],cx=[160,580],ry=[400,1020,1640,2260];let n=1;
  ry.forEach((y,r)=>{const top=[],bot=[];cx.forEach((x,c)=>{const t={x,y,w:281,h:206,top:[],bot:[]};T.push(t)});
   const a=T.slice(-2);a.forEach(t=>{t.top=[0,1,2].map(i=>n++)});a.forEach(t=>{t.bot=[0,1,2].map(i=>n++)})});
- [679,1234].forEach(y=>{const t={x:982,y,w:281,h:206};t.top=[0,1,2].map(()=>n++);t.bot=[0,1,2].map(()=>n++);T.push(t)});return T})();
+ [1020,1960].forEach(y=>{const t={x:982,y,w:281,h:206};t.top=[0,1,2].map(()=>n++);t.bot=[0,1,2].map(()=>n++);T.push(t)});return T})();
 const STAFF=[['s1','MC',985,162],['s2','MC',985,257],['s3','진행',985,352],['s4','진행',1275,162],['s5','진행',1275,257],['s6','진행',1275,352]];
 const seatPos=()=>{const P=[];TBL.forEach(t=>{const xs=[t.x+48,t.x+t.w/2,t.x+t.w-48];t.top.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y-42]));t.bot.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y+t.h+42]))});STAFF.forEach(([k,l,x,y])=>P.push([k,l,x,y]));return P};
 const up=(x,y)=>`transform="rotate(${-(SEAT.rot||0)} ${x} ${y})" class="up" data-x="${x}" data-y="${y}"`;
@@ -724,21 +724,21 @@ const seatMap=()=>{const N=seatNames(),q=($('#sq')?.value||'').trim();
  let h=`<defs><pattern id="sflo" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#24324d"/><circle cx="18" cy="22" r="3" fill="#fff" opacity=".18"/><circle cx="62" cy="58" r="2" fill="#fff" opacity=".14"/><path d="M70 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffd45c" opacity=".22"/></pattern>
  <pattern id="scane" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="34" height="34" fill="#fff"/><rect width="17" height="34" fill="#e8474f"/></pattern>
  <filter id="ssh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="0" flood-color="#0b1220" flood-opacity=".45"/></filter></defs>`;
- h+=`<rect x="0" y="0" width="1600" height="2000" rx="60" fill="url(#sflo)" stroke="#ffd45c" stroke-width="8" stroke-dasharray="2 26" stroke-linecap="round"/>`;
+ h+=`<rect x="0" y="0" width="1600" height="3000" rx="60" fill="url(#sflo)" stroke="#ffd45c" stroke-width="8" stroke-dasharray="2 26" stroke-linecap="round"/>`;
  const bulbs=['#ff6b7a','#ffd45c','#6ff0dc','#9fd3ff'];for(let x=70,k=0;x<1560;x+=70,k++)h+=`<circle cx="${x}" cy="${k%2?10:16}" r="9" fill="${bulbs[k%4]}"/>`;
  h+=`<g filter="url(#ssh)"><rect x="595" y="22" width="406" height="40" rx="20" fill="#cfe6ff" stroke="#fff" stroke-width="5"/></g><text class="lb" font-size="40" x="798" y="104">📽️ 스크린</text>`;
  h+=`<g filter="url(#ssh)"><rect x="1029" y="110" width="206" height="282" rx="40" class="tb stf"/></g><rect x="1043" y="124" width="178" height="254" rx="30" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" opacity=".7"/><g ${up(1132,251)}><text class="lb" font-size="38" x="1132" y="200">⭐</text><text class="lb" font-size="32" x="1132" y="248">진행자</text><text class="lb" font-size="26" x="1132" y="288">테이블</text></g>`;
  h+=`<g filter="url(#ssh)"><rect x="1380" y="150" width="150" height="200" rx="40" fill="#ffe100" stroke="#fff" stroke-width="6"/></g><rect x="1394" y="166" width="28" height="168" rx="14" fill="#fff3a0"/><g ${up(1470,250)}><text class="lb" font-size="38" x="1470" y="250" style="fill:#5a3b00">소파</text></g>`;
- [453,1001,1548].forEach(y=>h+=`<g filter="url(#ssh)"><rect x="988" y="${y}" width="104" height="104" rx="28" fill="url(#scane)" stroke="#fff" stroke-width="5"/></g><g ${up(1040,y+52)}><rect x="1004" y="${y+34}" width="72" height="36" rx="18" fill="#fff"/><text class="lb" font-size="24" x="1040" y="${y+52}" style="fill:#c0283a">기둥</text></g>`);
- h+=`<path d="M452 2000V1760q0-15 15-15h506q15 0 15 15V2000" fill="none" stroke="#7d8db0" stroke-width="18" stroke-linecap="round" opacity=".8"/>`;
- h+=`<g filter="url(#ssh)"><rect x="12" y="1948" width="393" height="40" rx="20" fill="#6ff0dc" stroke="#fff" stroke-width="5"/></g><text class="lb" font-size="40" x="208" y="1892">🚪 출입구</text>`;
+ [700,1640,2560].forEach(y=>h+=`<g filter="url(#ssh)"><rect x="988" y="${y}" width="104" height="104" rx="28" fill="url(#scane)" stroke="#fff" stroke-width="5"/></g><g ${up(1040,y+52)}><rect x="1004" y="${y+34}" width="72" height="36" rx="18" fill="#fff"/><text class="lb" font-size="24" x="1040" y="${y+52}" style="fill:#c0283a">기둥</text></g>`);
+ h+=`<path d="M452 3000V2760q0-15 15-15h506q15 0 15 15V3000" fill="none" stroke="#7d8db0" stroke-width="18" stroke-linecap="round" opacity=".8"/>`;
+ h+=`<g filter="url(#ssh)"><rect x="12" y="2948" width="393" height="40" rx="20" fill="#6ff0dc" stroke="#fff" stroke-width="5"/></g><text class="lb" font-size="40" x="208" y="2892">🚪 출입구</text>`;
  TBL.forEach((t,i)=>{const cx=t.x+t.w/2,cy=t.y+t.h/2;h+=`<g filter="url(#ssh)"><rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="40" class="tb"/></g><rect x="${t.x+14}" y="${t.y+14}" width="${t.w-28}" height="${t.h-28}" rx="30" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" opacity=".7"/><g ${up(cx,cy)}><text class="lb" font-size="34" x="${cx}" y="${cy-22}">🎄</text><text class="lb" font-size="30" x="${cx}" y="${cy+22}" style="fill:#fff">${i+1}번</text></g>`});
  seatPos().forEach(([k,l,x,y],n)=>{const nm=N[k]||'',hit=q&&nm&&nm.includes(q),c=k.startsWith('s')?'#fff':SPAL[Math.floor((+k-1)/6)%SPAL.length];
   h+=`<g class="st${nm?' has':''}${hit?' hit':''}" data-k="${k}"><circle cx="${x}" cy="${y}" r="38" style="${nm||hit?'':`fill:${c}`}" filter="url(#ssh)"/><g ${up(x,y)}>${nm?`<text class="n" x="${x}" y="${y-20}" font-size="15">${esc(l)}</text><text class="nm" x="${x}" y="${y+6}" font-size="${fitTxt(nm,58,24)}">${esc(nm)}</text>`:`<text class="n" x="${x}" y="${y}" font-size="${k.startsWith('s')?20:30}">${esc(l)}</text>`}</g></g>`});
  $('#smap').innerHTML=h};
 const seatCam=()=>{const v=$('#sview'),sv=$('#smap');sv.style.transform=`translate(${SEAT.tx}px,${SEAT.ty}px) scale(${SEAT.z}) rotate(${SEAT.rot}deg)`;
  sv.querySelectorAll('.up').forEach(e=>e.setAttribute('transform',`rotate(${-SEAT.rot} ${e.dataset.x} ${e.dataset.y})`))};
-const seatFit=()=>{const v=$('#sview'),W=v.clientWidth,H=v.clientHeight,side=Math.abs(SEAT.rot%180)===90,bw=side?2000:1600,bh=side?1600:2000;SEAT.z=Math.min(W/bw,H/bh)*.96;SEAT.tx=0;SEAT.ty=0;seatCam()};
+const seatFit=()=>{const v=$('#sview'),W=v.clientWidth,H=v.clientHeight,side=Math.abs(SEAT.rot%180)===90,bw=side?3000:1600,bh=side?1600:3000;SEAT.z=Math.min(W/bw,H/bh)*.96;SEAT.tx=0;SEAT.ty=0;seatCam()};
 const seatAdm=()=>{const N=seatNames(),inp=(k,l)=>`<label>${esc(l)}<input data-sk="${k}" value="${esc(N[k]||'')}" placeholder="이름"></label>`;
  $('#sadm').innerHTML=`<p class="tip">자리마다 이름을 적고 <b>저장하기</b>를 누르세요. 비워 두면 배치도에 번호가 나와요. 그림처럼 위 줄 3자리, 아래 줄 3자리예요.</p>
  <div class="grid"><div class="tcard"><h3>진행자 테이블</h3><div class="trow">${STAFF.slice(0,3).map(([k,l],i)=>inp(k,l+' (왼쪽)')).join('')}</div><div class="tmid"></div><div class="trow">${STAFF.slice(3).map(([k,l])=>inp(k,l+' (오른쪽)')).join('')}</div></div>
@@ -754,7 +754,7 @@ $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if
  if(a==='zi')return seatZoom(1.25);if(a==='zo')return seatZoom(.8);if(a==='fit')return seatFit();
  if(a==='ssave'){const v=[...document.querySelectorAll('[data-sk]')].map(i=>[i.dataset.sk,i.value.replace(/\|/g,' ').trim()]).filter(x=>x[1]).map(x=>x.join(' | ')).join('\n');seatSave(v);$('#smsg').textContent='저장했어요! 배치도에 이름이 나와요.';return toast('자리 이름을 저장했어요.')}
  if(a==='sclear'){document.querySelectorAll('[data-sk]').forEach(i=>i.value='');$('#smsg').textContent='지웠어요. 저장하기를 눌러야 반영돼요.'}});
-$('#sq').addEventListener('input',()=>{seatMap();seatCam();const h=[...document.querySelectorAll('#smap .st.hit circle')];if(h.length===1){const c=h[0],v=$('#sview');const x=+c.getAttribute('cx')-800,y=+c.getAttribute('cy')-1000,r=SEAT.rot*Math.PI/180,z=Math.max(SEAT.z,Math.min(v.clientWidth,v.clientHeight)/700);SEAT.z=z;SEAT.tx=-(x*Math.cos(r)-y*Math.sin(r))*z;SEAT.ty=-(x*Math.sin(r)+y*Math.cos(r))*z;seatCam()}});
+$('#sq').addEventListener('input',()=>{seatMap();seatCam();const h=[...document.querySelectorAll('#smap .st.hit circle')];if(h.length===1){const c=h[0],v=$('#sview');const x=+c.getAttribute('cx')-800,y=+c.getAttribute('cy')-1500,r=SEAT.rot*Math.PI/180,z=Math.max(SEAT.z,Math.min(v.clientWidth,v.clientHeight)/700);SEAT.z=z;SEAT.tx=-(x*Math.cos(r)-y*Math.sin(r))*z;SEAT.ty=-(x*Math.sin(r)+y*Math.cos(r))*z;seatCam()}});
 {const v=$('#sview'),pts=new Map();let last=null,dist=0;
  v.addEventListener('wheel',e=>{e.preventDefault();const r=v.getBoundingClientRect();seatZoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top)},{passive:false});
  v.addEventListener('pointerdown',e=>{v.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);v.classList.add('drag');last=null;dist=0});
