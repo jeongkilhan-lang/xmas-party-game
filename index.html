@@ -274,12 +274,12 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 #seat .sbar button.manib{background:linear-gradient(135deg,#ff4f7a,#ffd45c);color:#3a0a14;font-size:16px;box-shadow:0 4px 0 #8a2433}
 #mani{position:absolute;inset:0;z-index:20;background:rgba(8,12,30,.78);display:flex;align-items:center;justify-content:center;padding:70px 16px 16px}
 #mani[hidden]{display:none}
-#mani .mbox{background:#fffaf2;color:#2a1a1a;border:6px solid #ffd45c;border-radius:28px;padding:20px 26px;width:min(900px,96vw);max-height:100%;display:flex;flex-direction:column;box-shadow:0 14px 0 rgba(0,0,0,.35)}
+#mani .mbox{background:#fffaf2;color:#2a1a1a;border:6px solid #ffd45c;border-radius:28px;padding:16px 22px;width:96vw;height:100%;display:flex;flex-direction:column;box-shadow:0 14px 0 rgba(0,0,0,.35)}
 #mani h3{margin:0 0 12px;text-align:center;font:clamp(26px,3vw,40px) Jua,sans-serif;color:#c0283a}
-#mani ol{list-style:none;margin:0;padding:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-#mani li{display:flex;align-items:center;justify-content:center;gap:10px;font:clamp(20px,2vw,28px) Jua,sans-serif;background:#fff;border:3px solid #ffd9e4;border-radius:18px;padding:10px 12px;opacity:0;transform:translateY(-14px) scale(.9);animation:mpop .35s cubic-bezier(.3,1.6,.5,1) forwards}
+#mani ol{list-style:none;margin:0;padding:0;overflow:hidden;flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--mc,3),1fr);grid-auto-rows:1fr;gap:8px}
+#mani li{display:flex;align-items:center;justify-content:center;gap:.4em;font:var(--mf,24px) Jua,sans-serif;background:#fff;border:3px solid #ffd9e4;border-radius:16px;padding:2px 10px;min-height:0;opacity:0;transform:translateY(-14px) scale(.9);animation:mpop .35s cubic-bezier(.3,1.6,.5,1) forwards}
 #mani li span{white-space:nowrap}
-#mani li{flex-wrap:wrap}
+#mani li{flex-wrap:nowrap;white-space:nowrap}
 #mani li em{font-style:normal;font-size:.8em;color:#c0283a;width:1.8em;text-align:right}
 #mani li i{font-style:normal;color:#ffb400;font-size:1.1em}
 @keyframes mpop{to{opacity:1;transform:none}}
@@ -847,7 +847,7 @@ const maniPlay=()=>{const N=seatNames(),L=[...STAFF.map(x=>x[0]),...TBL.flatMap(
  if(L.length<2){toast('자리에 이름을 두 명 이상 넣어야 마니또를 정할 수 있어요.');return}
  for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
  const P=[];for(let i=0;i+1<L.length;i+=2)P.push([L[i],L[i+1]]);if(L.length%2)P[P.length-1].push(L[L.length-1]);
- $('#manil').innerHTML=P.map((p,i)=>`<li style="animation-delay:${(i*.12).toFixed(2)}s"><em>${i+1}</em>${p.map(n=>`<span>${esc(n)}</span>`).join('<i>⭐</i>')}</li>`).join('');$('#mani').hidden=false;fx('party')};
+ $('#manil').innerHTML=P.map((p,i)=>`<li style="animation-delay:${(i*.12).toFixed(2)}s"><em>${i+1}</em>${p.map(n=>`<span>${esc(n)}</span>`).join('<i>⭐</i>')}</li>`).join('');$('#mani').hidden=false;const ol=$('#manil'),n=P.length,C=n<=4?2:n<=12?3:n<=24?4:n<=40?5:6,rows=Math.ceil(n/C),mx=Math.max(...P.map(p=>p.join('').length+p.length*1.6+1.5));ol.style.setProperty('--mc',C);requestAnimationFrame(()=>{const h=ol.clientHeight/rows,w=ol.clientWidth/C;ol.style.setProperty('--mf',Math.max(12,Math.min(34,h*.42,w/mx))+'px')});fx('party')};
 $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa;
  if(a==='mani')return maniPlay();if(a==='manix'){$('#mani').hidden=true;return}
  if(a==='home')return nav('');if(a==='adm')return nav(SEAT.adm?'seat':'seat-admin');if(a==='sback')return nav('seat');
