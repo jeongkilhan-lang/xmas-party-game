@@ -65,6 +65,23 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 </style>
 <button id="open"><svg viewBox="0 0 400 360" aria-hidden="true"><circle class="boom" cx="200" cy="150" r="90" fill="#ffd45c"/><g stroke="#4a0d1a" stroke-width="10" stroke-linejoin="round"><path d="M60 150h280v200H60z" fill="#1fa39a"/><path d="M172 150h56v200h-56z" fill="#ffd45c"/><g class="lid"><path d="M200 86Q90-30 84 34t116 52Q310-30 316 34T200 86" fill="#ffd45c"/><path d="M40 86h320v68H40z" fill="#2cc0b4"/><path d="M168 86h64v68h-64z" fill="#ffe28a"/></g></g><g fill="#4a0d1a"><ellipse cx="130" cy="232" rx="13" ry="18"/><ellipse cx="270" cy="232" rx="13" ry="18"/></g><circle cx="126" cy="225" r="6" fill="#fff"/><circle cx="266" cy="225" r="6" fill="#fff"/><path d="M150 268h100q-6 46-50 46t-50-46z" fill="#4a0d1a"/><path d="M176 304q24-24 48 0-24 20-48 0z" fill="#ff7d86"/></svg><span>눌러서 파티 시작!</span></button>
 <p id="toast" role="status" hidden></p>
+<style>
+.mctl{position:relative;display:inline-flex}
+.mctl[hidden]{display:none}
+.mbtn{font:18px Jua,sans-serif;background:var(--snow,#fff);color:var(--ink,#2a1a1a);border:0;border-radius:14px;padding:0 16px;min-height:46px;cursor:pointer}
+#play nav .mbtn,#seat .mbtn{font-size:16px;min-height:44px;background:#fff;color:#2a1a1a}
+.mpan{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:320px;background:#fff;color:#2a1a1a;border:4px solid #ffd45c;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 0 rgba(0,0,0,.25);transform-origin:top;animation:mdrop .22s ease-out;font:15px Jua,sans-serif}
+.mpan[hidden]{display:none}
+@keyframes mdrop{from{opacity:0;transform:scaleY(.4) translateY(-10px)}}
+.mpan .mrow{display:flex;align-items:center;gap:10px}
+.mpan .mrow b{width:64px;flex:none;font-weight:400;color:#c0283a}
+.mpan input[type=range]{flex:1;width:auto;min-height:30px;accent-color:#b91d2e;padding:0}
+.mpan input[type=range]:disabled{opacity:.35}
+.mpan .mi{font-size:13px;gap:8px}
+.mpan .mi i{flex:1;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#555}
+.mpan .mi em{font-style:normal;color:#888}
+.mpan .bgnx{font:inherit;font-size:13px;border:0;border-radius:10px;padding:5px 9px;background:#ffd45c;cursor:pointer;white-space:nowrap}
+</style>
 <section id="home" class="lob"><div class="rays"></div>
 <svg id="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <circle cx="910" cy="215" r="118" fill="#ffe7b8"/><circle cx="880" cy="190" r="17" fill="#f7cf94"/><circle cx="945" cy="255" r="25" fill="#f7cf94"/>
@@ -74,7 +91,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <path d="M0 700Q330 620 700 690T1200 660V800H0Z" fill="#fffaf6"/>
 </svg>
 <svg id="garland" style="position:absolute;left:0;top:0;width:100%;height:64px" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
-<header><button id="back" class="arrow" aria-label="처음 화면으로 돌아가기" hidden><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl"><h1 id="ht"></h1><p id="hp"></p></div><div class="row"><button class="snd">음악 끄기</button><details id="yt"><summary>배경음악 넣기</summary><div><p class="bgh">mp3 파일을 올리면 차례대로 이어서 틀어요. 게임 화면에서도 계속 나와요.</p><label class="fb bgfb">mp3 파일 올리기<input type="file" id="bgf" multiple accept="audio/*,.mp3,.m4a,video/mp4"></label><ol id="bgl"></ol><p id="bgs" role="status"></p><span hidden><a id="ytm" href="#"></a><input id="ytu"><p id="yts"></p><button id="ytoff"></button><p id="ythow"></p></span></div></details><label class="vol">음악 크기<input type="range" id="vol" min="0" max="100" step="5"></label><button id="full">전체 화면</button></div></header>
+<header><button id="back" class="arrow" aria-label="처음 화면으로 돌아가기" hidden><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl"><h1 id="ht"></h1><p id="hp"></p></div><div class="row"><button class="snd">음악 끄기</button><details id="yt"><summary>배경음악 넣기</summary><div><p class="bgh">mp3 파일을 올리면 차례대로 이어서 틀어요. 게임 화면에서도 계속 나와요.</p><label class="fb bgfb">mp3 파일 올리기<input type="file" id="bgf" multiple accept="audio/*,.mp3,.m4a,video/mp4"></label><ol id="bgl"></ol><p id="bgs" role="status"></p><span hidden><a id="ytm" href="#"></a><input id="ytu"><p id="yts"></p><button id="ytoff"></button><p id="ythow"></p></span></div></details><span class="mctl"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" id="vol" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button id="full">전체 화면</button></div></header>
 <div id="lobby"><h1 id="logo" aria-label="정길's 크리스마스 파티 게임time!"></h1>
 <div class="party"><div class="gang" id="gl"></div><div class="gates"><p class="credit"><i class="st">★</i> Game Idea by <b>한정길</b><i class="ht">♥</i><b>강하정</b><i class="ht">♥</i><b>김병건</b> <i class="st">★</i></p><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button><button data-g="seat" class="seatg"><b>자리배치</b>내 자리 찾기!</button></div><div class="gang" id="gr"></div></div></div>
 <div id="town" hidden></div>
@@ -247,12 +264,12 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <section id="seat" hidden>
 <div class="sbar"><button class="arrow" data-sa="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>🎄 자리배치</h2>
 <span class="vctl"><button data-sa="rl" title="왼쪽으로 돌리기">⟲ 돌리기</button> <button data-sa="rr" title="오른쪽으로 돌리기">⟳ 돌리기</button> <button data-sa="zo" aria-label="작게">－</button> <button data-sa="zi" aria-label="크게">＋</button> <button data-sa="fit">화면 맞춤</button> <input type="search" id="sq" placeholder="이름으로 자리 찾기"></span>
-<span class="sp"></span><button class="snd">음악 끄기</button><label class="vol nvol">음악 크기<input type="range" class="volr" min="0" max="1" step="0.05"></label></div>
+<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span></div>
 <div id="sview"><svg id="smap" viewBox="0 0 1600 3000" aria-label="자리 배치도"></svg><p class="shelp">자리를 누르면 이름을 넣을 수 있어요 · 끌어서 움직이기 · 휠이나 두 손가락으로 확대</p><form id="spop" hidden><b id="spt"></b><input id="spi" placeholder="이름" autocomplete="off"><div><button type="submit" class="main">넣기</button><button type="button" data-sa="pclr">비우기</button><button type="button" data-sa="px">닫기</button></div></form></div>
 <div id="sadm" hidden></div>
 </section>
 <section id="play" hidden>
-<nav><button data-a="home" class="arrow" aria-label="게임 목록으로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="gname"></h2><button class="snd">음악 끄기</button><label class="vol nvol">음악 크기<input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></label><button data-a="edit" id="eb">문제 바꾸기</button></nav>
+<nav><button data-a="home" class="arrow" aria-label="게임 목록으로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="gname"></h2><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-a="edit" id="eb">문제 바꾸기</button></nav>
 <div id="stage" aria-live="polite"></div><div id="ytp"></div>
 <svg id="snow" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q200 0 420 22T820 18T1200 12V46H0Z" fill="#fffaf6"/></svg>
 </section>
@@ -418,7 +435,7 @@ const ytBoot=()=>{if(/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostn
   events:{onReady:()=>{yt.ok=true;ytLobby();sound();if(S.view==='music')draw()},onStateChange:e=>ytState(e.data),onError:e=>ytErr(e.data)}})}catch{fail()}};
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=fail;document.head.append(s);setTimeout(fail,15000)};
 const ytLoad=(u,at=0)=>{const id=ytId(u),l=ytList(u);if(!id&&!l){toast('이 주소로는 틀 수 없어요. 노래나 재생목록 주소를 넣어 주세요.');return}yt.p.setVolume?.(snd.vol);if(l&&(!id||yt.mode==='bgm'))yt.p.loadPlaylist({list:l,listType:'playlist',index:0,startSeconds:at});else yt.p.loadVideoById({videoId:id,startSeconds:at})};
-const ytState=d=>{if(yt.mode==='bgm'&&d===0){const l=ytList(snd.yt);if(l)yt.p.playVideoAt?.(0);else{yt.p.seekTo(0,true);yt.p.playVideo()}}const b=$('[data-a=mplay]');if(b&&yt.mode==='q')b.textContent=d===1||d===3?'멈춤':'재생'};
+const ytState=d=>{if(yt.mode==='bgm'&&d===0){const l=ytList(snd.yt);if(l)yt.p.playVideoAt?.(0);else{yt.p.seekTo(0,true);yt.p.playVideo()}}const b=$('[data-a=mplay]');if(b&&yt.mode==='q')b.textContent=d===1||d===3?'멈춤':'재생';if(yt.mode==='q'&&QV.includes(S.view))sound()};
 const ytErr=c=>{const m=c===101||c===150||c===153?'이 영상은 주인이 다른 사이트에서 틀지 못하게 막아 뒀어요. 같은 노래의 다른 영상 링크로 바꿔 주세요.':'유튜브 영상을 열지 못했어요. 링크를 확인해 주세요.';if(yt.mode==='q'&&$('#pm'))$('#pm').textContent=m;else toast(m)};
 const ytQ=(q,at)=>{if(!yt.ok)return;if(yt.mode==='bgm')yt.bgT=yt.p.getCurrentTime?.()||0;quiet();if(yt.mode!=='q'||yt.cur!==q.url){yt.mode='q';yt.cur=q.url;ytLoad(q.url,at)}else{yt.p.seekTo(at,true);yt.p.playVideo()}yt.p.setVolume(100)};
 // 올린 음악·영상 파일(mp3, mp4)도 같은 버튼으로 튼다. file:ID는 이 브라우저, asset:ID는 함께 쓰는 저장소.
@@ -464,9 +481,13 @@ const song=()=>{if(!bgm)return;const[no,m,up]=MIX[mi++%MIX.length],[,b0,s]=SONGS
  for(let k=0;k<2;k++){let u=t;for(const[p,b]of notes){const f=freq(p);tone(f*2,u,Math.max(.4,b*q*1.3),.1,bgm);if(k){tone(f*4,u,.25,.035,bgm);if(b>=1)tone(f*2,u+q/2,.2,.04,bgm)}if(b>=1)tone(f/2,u,.28,.08,bgm);u+=b*q}
   for(let i=0;i<len;i++){const at=t+i*q,pos=((i-up)%m+m)%m;m===4?pos%2?noise(at,.12,.16,1600,'bandpass',bgm):thump(at):pos?noise(at,.09,.1,1600,'bandpass',bgm):thump(at);noise(at,.07,.07,7000,'highpass',bgm);noise(at+q/2,.05,.045,7500,'highpass',bgm)}t+=len*q}
  song.next=t;bt=setTimeout(song,Math.max(0,(t-ac.currentTime-.4)*1000))};
-const NOBGM=['music'];
-const songOn=()=>S.view==='anime'&&PL.kind==='f'&&!mp.paused;
-['play','pause','ended'].forEach(k=>mp.addEventListener(k,()=>{if(S.view==='anime')sound()}));
+const NOBGM=[];
+// 문제 노래(아니 이 음악은!?, 추억의 애니)가 나오는 동안만 배경음악을 살짝 줄였다가(페이드) 끝나면 다시 올린다.
+const QV=['music','anime'];
+const songOn=()=>QV.includes(S.view)&&!!PL.kind&&pOn();
+['play','pause','ended'].forEach(k=>mp.addEventListener(k,()=>{if(QV.includes(S.view))sound()}));
+let bgF=0;const bgFade=(to,stop)=>{cancelAnimationFrame(bgF);const from=bga.volume,t0=performance.now(),d=stop?450:800;if(to>0&&bga.paused&&bga.src)bga.play().catch(()=>{});
+ const st=n=>{const k=Math.min(1,(n-t0)/d);bga.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)bgF=requestAnimationFrame(st);else if(stop)bga.pause()};bgF=requestAnimationFrame(st)};
 // 내가 올린 배경음악(mp3): 줄마다 '제목 | 파일'. 있으면 기본 캐럴 대신 차례대로 튼다.
 const bgmText=()=>{const l=load('q.bgm',null),s=net.q.bgm;return (net.can?s??l:l??s)??''};
 const bgmList=()=>{try{return rows(bgmText()).filter(x=>isF(x[1]))}catch{return []}};
@@ -475,13 +496,25 @@ const bgaSet=async play=>{const L=bgmList();if(!L.length)return;bgi%=L.length;co
 bga.onended=()=>{bgi++;bgaSet(true)};bga.onerror=()=>{if(bgmList().length>1){bgi++;setTimeout(()=>bgaSet(true),500)}};
 const bgmSave=v=>{if(net.can&&net.db){const was=net.q.bgm;net.q.bgm=v;save('q.bgm',null);net.db.doc('q/bgm').set({text:v}).catch(()=>{net.q.bgm=was;save('q.bgm',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.bgm',v||null);bgmUI();sound()};
 const bgmUI=()=>{const l=$('#bgl');if(!l)return;const L=bgmList();l.innerHTML=L.map((x,i)=>`<li${bga.dataset.r===x[1]&&!bga.paused?' class="on"':''}><span>${esc(x[0]||'노래 '+(i+1))}</span><button type="button" data-bgp="${i}">틀기</button><button type="button" data-bx="${i}">빼기</button></li>`).join('');$('#bgs').textContent=L.length?`${L.length}곡을 차례대로 틀어요.`:'아직 넣은 노래가 없어서 기본 캐럴이 나와요.'};
-const sbtn=()=>{document.querySelectorAll('.snd').forEach(b=>{b.textContent=snd.on?'음악 끄기':'음악 켜기';b.hidden=NOBGM.includes(S.view)});document.querySelectorAll('.nvol').forEach(b=>b.hidden=NOBGM.includes(S.view));$('#vol').value=snd.vol;document.querySelectorAll('.volr').forEach(r=>r.value=snd.vol)};
-const sound=()=>{const want=snd.on&&ready&&!NOBGM.includes(S.view)&&!songOn()&&!document.hidden;
- const BL=bgmList();if(BL.length){quiet();if(yt.mode==='bgm'){yt.p?.pauseVideo?.();yt.mode=''}bga.volume=Math.min(1,level());
-  if(want){if(!BL.some(x=>x[1]===bga.dataset.r)){bgi=0;bgaSet(true)}else if(bga.paused&&bga.src)bga.play().catch(()=>{})}else bga.pause();return sbtn()}
+const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const bgSrc=()=>{if(bgmList().length)return {t:bga.currentTime,d:isFinite(bga.duration)?bga.duration:0,n:(bgmList()[bgi%bgmList().length]||[])[0]||'내가 넣은 노래',seek:x=>bga.currentTime=x};
+ if(yt.mode==='bgm'&&yt.p?.getDuration)return {t:yt.p.getCurrentTime?.()||0,d:yt.p.getDuration()||0,n:'유튜브 배경음악',seek:x=>yt.p.seekTo(x,true)};return {t:0,d:0,n:'기본 캐럴 (구간 이동은 mp3를 넣으면 돼요)',seek:null}};
+let tlDrag=false;
+const tlUpd=()=>{const o=bgSrc();document.querySelectorAll('.mpan:not([hidden])').forEach(p=>{const r=p.querySelector('.bgtl');r.disabled=!o.seek||!o.d;if(!tlDrag)r.value=o.d?Math.round(o.t/o.d*1000):0;p.querySelector('.bgt').textContent=mmss(o.t)+' / '+mmss(o.d);p.querySelector('.bgn').textContent=o.n;p.querySelector('.bgnx').hidden=bgmList().length<2})};
+setInterval(tlUpd,400);
+document.addEventListener('click',e=>{const m=e.target.closest('.mbtn');if(m){const p=m.nextElementSibling,o=p.hidden;document.querySelectorAll('.mpan').forEach(x=>x.hidden=true);document.querySelectorAll('.mbtn').forEach(x=>{x.setAttribute('aria-expanded','false');x.textContent='음악 조절 ▾'});if(o){p.hidden=false;m.setAttribute('aria-expanded','true');m.textContent='음악 조절 ▴';sbtn();tlUpd()}return}
+ if(e.target.closest('.bgnx')){if(bgmList().length){bgi++;bgaSet(snd.on&&!songOn())}return}
+ if(!e.target.closest('.mpan'))document.querySelectorAll('.mpan:not([hidden])').forEach(p=>{p.hidden=true;const b=p.previousElementSibling;b.setAttribute('aria-expanded','false');b.textContent='음악 조절 ▾'})},true);
+document.addEventListener('pointerdown',e=>{if(e.target.classList?.contains('bgtl'))tlDrag=true});document.addEventListener('pointerup',()=>{tlDrag=false});
+document.addEventListener('input',e=>{if(e.target.classList?.contains('bgtl')){const o=bgSrc();if(o.seek&&o.d)o.seek(e.target.value/1000*o.d);tlUpd()}});
+const sbtn=()=>{document.querySelectorAll('.snd').forEach(b=>{b.textContent=snd.on?'음악 끄기':'음악 켜기';b.hidden=NOBGM.includes(S.view)});document.querySelectorAll('.nvol').forEach(b=>b.hidden=NOBGM.includes(S.view));if($('#vol'))$('#vol').value=snd.vol;document.querySelectorAll('.volr').forEach(r=>r.value=snd.vol)};
+const sound=()=>{const on=snd.on&&ready&&!NOBGM.includes(S.view)&&!document.hidden,duck=songOn(),want=on&&!duck;
+ const BL=bgmList();if(BL.length){quiet();if(yt.mode==='bgm'){yt.p?.pauseVideo?.();yt.mode=''}
+  if(on&&!BL.some(x=>x[1]===bga.dataset.r)){bgi=0;bga.volume=duck?0:Math.min(1,level());bgaSet(!duck);return sbtn()}
+  if(want){if(bga.paused){bga.volume=0}bgFade(Math.min(1,level()),false)}else if(!bga.paused)bgFade(0,true);return sbtn()}
  if(!bga.paused)bga.pause();
- if(yt.ok&&ytOK(snd.yt)){quiet();if(want){if(yt.mode!=='bgm'){yt.mode='bgm';yt.cur=snd.yt;ytLoad(snd.yt,yt.bgT)}yt.p.setVolume?.(level()*100)}else if(yt.mode==='bgm'){yt.bgT=yt.p.getCurrentTime?.()||0;yt.p.pauseVideo?.();yt.mode=''}}
- else if(want&&!bgm){audio();bgm=ac.createGain();bgm.gain.value=level();bgm.connect(ac.destination);song()}else if(!want)quiet();else bgm.gain.setTargetAtTime(level(),ac.currentTime,.12);if(yt.mode==='bgm'&&!ytOK(snd.yt)){yt.p?.pauseVideo?.();yt.mode=''}
+ if(yt.ok&&ytOK(snd.yt)){quiet();if(want&&!(QV.includes(S.view)&&PL.kind==='y')){if(yt.mode!=='bgm'){yt.mode='bgm';yt.cur=snd.yt;ytLoad(snd.yt,yt.bgT)}yt.p.setVolume?.(level()*100)}else if(yt.mode==='bgm'){yt.bgT=yt.p.getCurrentTime?.()||0;yt.p.pauseVideo?.();yt.mode=''}}
+ else if(on&&!bgm){audio();bgm=ac.createGain();bgm.gain.value=duck?0:level();bgm.connect(ac.destination);song()}else if(!on)quiet();else bgm.gain.setTargetAtTime(duck?0:level(),ac.currentTime,duck?.15:.35);if(yt.mode==='bgm'&&!ytOK(snd.yt)){yt.p?.pauseVideo?.();yt.mode=''}
  sbtn()};
 const fx=k=>{if(!ready)return;audio();const t=ac.currentTime,T=(h,at=0,d=.3,v=.2)=>tone(h,t+at,d,v);
  ({party:()=>{for(let i=0;i<14;i++)noise(t+i*.055,.07,.1+i*.015,900,'bandpass');const sl=(a,b,at,d,v,ty)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(a,t+at);o.frequency.exponentialRampToValueAtTime(b,t+at+d);g.gain.setValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+d+.05);o.connect(g).connect(ac.destination);o.start(t+at);o.stop(t+at+d+.1)};
