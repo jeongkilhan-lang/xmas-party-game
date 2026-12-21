@@ -274,7 +274,8 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 #spop div{display:flex;gap:6px}
 #spop button{white-space:nowrap;font:inherit;font-size:14px;font-weight:800;border:0;border-radius:10px;padding:7px 10px;cursor:pointer;background:#eee;flex:1}
 #spop button.main{background:#e8474f;color:#fff}
-:is(#seat,#memo,#prize) .sbar button.manib{background:linear-gradient(135deg,#ff4f7a,#ffd45c);color:#3a0a14;font-size:16px;box-shadow:0 4px 0 #8a2433}
+:is(#seat,#memo,#prize) .sbar button.mixb{background:linear-gradient(135deg,#6ff0dc,#ffd45c);color:#3a0a14;font-size:16px;box-shadow:0 4px 0 #1f6a5c}.mixb.on{outline:3px solid #fff}.resb{background:#fff6d8;color:#3a0a14;font-size:16px;box-shadow:0 4px 0 #8a6a33}
+.manib{background:linear-gradient(135deg,#ff4f7a,#ffd45c);color:#3a0a14;font-size:16px;box-shadow:0 4px 0 #8a2433}
 #mani{position:absolute;inset:0;z-index:20;background:rgba(8,12,30,.78);display:flex;align-items:center;justify-content:center;padding:70px 16px 16px}
 #mani[hidden]{display:none}
 #mani .mbox{background:#fffaf2;color:#2a1a1a;border:6px solid #ffd45c;border-radius:28px;padding:16px 22px;width:96vw;height:100%;display:flex;flex-direction:column;box-shadow:0 14px 0 rgba(0,0,0,.35)}
@@ -294,7 +295,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <section id="seat" hidden>
 <div class="sbar"><button class="arrow" data-sa="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>🎄 자리배치</h2>
 <span class="vctl"><button data-sa="rl" title="왼쪽으로 돌리기">⟲ 돌리기</button> <button data-sa="rr" title="오른쪽으로 돌리기">⟳ 돌리기</button> <button data-sa="zo" aria-label="작게">－</button> <button data-sa="zi" aria-label="크게">＋</button> <button data-sa="fit">화면 맞춤</button> <input type="search" id="sq" placeholder="이름으로 자리 찾기"></span>
-<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-sa="mani" class="manib">🎁 마니또 Play</button></div>
+<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-sa="smix" id="smix" class="mixb">🎲 자리랜덤바꾸기</button><button data-sa="sreset" class="resb">↩ 원상복귀</button><button data-sa="mani" class="manib">🎁 마니또 Play</button></div>
 <div id="sview"><svg id="smap" viewBox="0 0 1600 3000" aria-label="자리 배치도"></svg><p class="shelp">자리를 누르면 이름을 넣을 수 있어요 · 끌어서 움직이기 · 휠이나 두 손가락으로 확대</p><form id="spop" hidden><b id="spt"></b><input id="spi" placeholder="이름" autocomplete="off"><div><button type="submit" class="main">넣기</button><button type="button" data-sa="pclr">비우기</button><button type="button" data-sa="px">닫기</button></div></form></div>
 <div id="sadm" hidden></div><div id="mani" hidden><div class="mbox"><h3>🎁 오늘의 마니또 짝꿍! 🎁</h3><ol id="manil"></ol><div class="mrowb"><button data-sa="mani" class="main">다시 섞기</button><button data-sa="manix">닫기</button></div></div></div>
 </section>
@@ -831,7 +832,12 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
 // 자리배치: 공간 그림(스크린 위, 출입구 아래) 그대로 그린 배치도. 이름은 '번호 | 이름' 줄로 q/seat에 저장한다.
 const SEAT={on:false,rot:null,z:1,tx:0,ty:0,adm:false};
 const seatText=()=>{const l=load('q.seat',null),s=net.q.seat;return (net.can?s??l:l??s)??''};
-const seatNames=()=>{const m={};rows(seatText()).forEach(([k,n])=>{if(k&&n)m[k]=n});return m};
+const seatBase=()=>{const m={};rows(seatText()).forEach(([k,n])=>{if(k&&n)m[k]=n});return m};
+let SMIX=null;const seatNames=()=>{const m=seatBase();if(!SMIX)return m;const o={};Object.keys(m).forEach(k=>{if(!/^\d+$/.test(k))o[k]=m[k]});Object.entries(SMIX).forEach(([k,n])=>o[k]=n);return o};
+const seatShuffle=()=>{const m=seatBase(),ks=Object.keys(m).filter(k=>/^\d+$/.test(k)),ns=ks.map(k=>m[k]);if(ns.length<2)return toast('자리에 이름이 두 명 이상 있어야 바꿀 수 있어요.');
+ for(let t=0;t<20;t++){for(let i=ns.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ns[i],ns[j]]=[ns[j],ns[i]]}if(ns.some((n,i)=>n!==m[ks[i]]))break}
+ SMIX={};ks.forEach((k,i)=>SMIX[k]=ns[i]);$('#spop').hidden=true;seatMap();$('#smix').classList.add('on');fx('party');toast('자리를 랜덤으로 바꿨어요! 🎲')};
+const seatReset=()=>{if(!SMIX)return toast('지금이 원래 자리예요.');SMIX=null;$('#spop').hidden=true;seatMap();$('#smix').classList.remove('on');toast('원래 자리로 돌아왔어요.')};
 // 바닥 좌표(가로 1600 × 세로 3000). 테이블 393×288, 자리 반지름 53. 테이블 사이는 자리 두 개가 나란히 들어갈 만큼.
 const SR=53,SO=60,STF={x:1113,y:300,w:230,h:338};
 const TBL=(()=>{const T=[],cx=[40,545],ry=[420,948,1476,2004];let n=1;
@@ -877,16 +883,16 @@ const maniPlay=()=>{const N=seatNames(),L=[...STAFF.map(x=>x[0]),...TBL.flatMap(
  const P=[];for(let i=0;i+1<L.length;i+=2)P.push([L[i],L[i+1]]);if(L.length%2)P[P.length-1].push(L[L.length-1]);
  $('#manil').innerHTML=P.map((p,i)=>`<li style="animation-delay:${(i*.12).toFixed(2)}s"><em>${i+1}</em>${p.map(n=>`<span>${esc(n)}</span>`).join('<i>⭐</i>')}</li>`).join('');$('#mani').hidden=false;const ol=$('#manil'),n=P.length,ph=innerWidth<=760,C=ph?2:n<=4?2:n<=12?3:n<=24?4:n<=40?5:6,rows=Math.ceil(n/C),mx=Math.max(...P.map(p=>p.join('').length+p.length*1.6+1.5));ol.style.setProperty('--mc',C);$('#mani').classList.toggle('phone',ph);if(ph){ol.style.removeProperty('--mf')}else requestAnimationFrame(()=>{const h=ol.clientHeight/rows,w=ol.clientWidth/C;let f=Math.max(12,Math.min(h*.6,90));const LI=[...ol.querySelectorAll('li')],P2=LI.filter(li=>li.querySelectorAll('span').length<3),fit=li=>(li.clientWidth-28)/li.scrollWidth;for(let t=0;t<4;t++){ol.style.setProperty('--mf',f+'px');const r=Math.min(1,...P2.map(fit));if(r>.985)break;f=Math.max(12,f*r*.99)}LI.forEach(li=>{let k=fit(li);if(k<1){li.style.fontSize=Math.max(12,f*k*.9)+'px'}})});fx('party')};
 $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa;
- if(a==='mani')return maniPlay();if(a==='manix'){$('#mani').hidden=true;return}
+ if(a==='mani')return maniPlay();if(a==='smix')return seatShuffle();if(a==='sreset')return seatReset();if(a==='manix'){$('#mani').hidden=true;return}
  if(a==='home')return nav('');if(a==='adm')return nav(SEAT.adm?'seat':'seat-admin');if(a==='sback')return nav('seat');
  if(a==='rl'||a==='rr'){SEAT.rot=((SEAT.rot+(a==='rl'?-90:90))%360+360)%360;if(SEAT.rot>180)SEAT.rot-=360;return seatFit()}
  if(a==='zi')return seatZoom(1.25);if(a==='zo')return seatZoom(.8);if(a==='fit')return seatFit();
  if(a==='ssave'){const v=[...document.querySelectorAll('[data-sk]')].map(i=>[i.dataset.sk,i.value.replace(/\|/g,' ').trim()]).filter(x=>x[1]).map(x=>x.join(' | ')).join('\n');seatSave(v);$('#smsg').textContent='저장했어요! 배치도에 이름이 나와요.';return toast('자리 이름을 저장했어요.')}
  if(a==='sclear'){document.querySelectorAll('[data-sk]').forEach(i=>i.value='');$('#smsg').textContent='지웠어요. 저장하기를 눌러야 반영돼요.'}});
 const seatLabel=k=>{if(k.startsWith('s')){const f=STAFF.find(x=>x[0]===k);return '진행자 테이블 · '+f[1]}const t=TBL.findIndex(t=>t.top.includes(+k)||t.bot.includes(+k)||(t.ext||[]).includes(+k));return `${t+1}번 테이블 · ${k}번 자리`};
-const seatPop=(k,cx,cy)=>{const p=$('#spop'),v=$('#sview');p.dataset.k=k;$('#spt').textContent=seatLabel(k);$('#spi').value=seatNames()[k]||'';p.hidden=false;
+const seatPop=(k,cx,cy)=>{if(SMIX&&/^\d+$/.test(k))return toast('랜덤 자리일 때는 이름을 바꿀 수 없어요. 원상복귀를 먼저 눌러 주세요.');const p=$('#spop'),v=$('#sview');p.dataset.k=k;$('#spt').textContent=seatLabel(k);$('#spi').value=seatNames()[k]||'';p.hidden=false;
  const W=v.clientWidth,H=v.clientHeight,pw=p.offsetWidth,ph=p.offsetHeight;p.style.left=Math.max(8,Math.min(W-pw-8,cx-pw/2))+'px';p.style.top=Math.max(8,Math.min(H-ph-8,cy+30))+'px';$('#spi').focus();$('#spi').select()};
-const seatSet=(k,nm)=>{const m=seatNames();nm=nm.replace(/\|/g,' ').trim();if(nm)m[k]=nm;else delete m[k];const keys=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot,...(t.ext||[])]).map(String)];seatSave(keys.filter(x=>m[x]).map(x=>x+' | '+m[x]).join('\n'));$('#spop').hidden=true;seatMap();seatCam()};
+const seatSet=(k,nm)=>{const m=seatBase();nm=nm.replace(/\|/g,' ').trim();if(nm)m[k]=nm;else delete m[k];const keys=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot,...(t.ext||[])]).map(String)];seatSave(keys.filter(x=>m[x]).map(x=>x+' | '+m[x]).join('\n'));$('#spop').hidden=true;seatMap();seatCam()};
 $('#spop').addEventListener('submit',e=>{e.preventDefault();seatSet($('#spop').dataset.k,$('#spi').value);toast('자리에 이름을 넣었어요.')});
 $('#spop').addEventListener('click',e=>{const a=e.target.dataset.sa;if(a==='px')$('#spop').hidden=true;else if(a==='pclr')seatSet($('#spop').dataset.k,'')});
 $('#spop').addEventListener('pointerdown',e=>e.stopPropagation());$('#spop').addEventListener('wheel',e=>e.stopPropagation());
@@ -1156,9 +1162,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');i
 .pzbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(40,8,24,.55),rgba(40,8,24,.2) 80%,transparent)}
 .pzb{flex:1;min-height:0;display:grid;grid-template-columns:max-content minmax(0,1fr) clamp(280px,27vw,470px);gap:clamp(12px,1.8vw,28px);padding:clamp(10px,1.6vw,24px)}
 .pzb.adm{display:flex;justify-content:center}.pzb.adm .pzadm{width:min(1200px,100%)}.pzadm .pr>b{white-space:nowrap}.pzadm .pr{grid-template-columns:120px 110px 1fr auto!important}
-.pzs{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0;padding:4px 6px 10px}
+.pzs{display:flex;flex-direction:column;gap:8px;overflow-y:auto;overflow-x:visible;min-height:0;padding:4px 10px 10px 6px;min-width:max-content}
 .pzg{margin:6px 0 0;font:clamp(15px,1.2vw,19px) Jua,sans-serif;color:#ffd45c;text-shadow:0 2px 0 #4a0612}
-.pzt{white-space:nowrap;font:clamp(16px,1.35vw,22px) Jua,sans-serif;text-align:left;border:4px solid #fff;border-radius:16px;padding:8px 12px;background:#fff6d8;color:#5a1020;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .12s}
+.pzt{white-space:nowrap;min-width:max-content;font:clamp(16px,1.35vw,22px) Jua,sans-serif;text-align:left;border:4px solid #fff;border-radius:16px;padding:9px 26px 9px 16px;background:#fff6d8;color:#5a1020;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .12s}
 .pzt:hover{transform:scale(1.03)}
 .pzt.on{background:#ffd45c;border-color:#c0283a;box-shadow:0 4px 0 #c0283a,0 0 0 4px rgba(255,212,92,.45)}
 .pzt.em{opacity:.55}
@@ -1208,7 +1214,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');i
 .sv.open .gwin img{filter:none}
 .svmsg{margin:0;white-space:nowrap;font:clamp(28px,min(3.6vw,6vh),62px) "Black Han Sans",Jua,sans-serif;color:#ffd45c;text-shadow:0 5px 0 #4a0612;opacity:0;transform:scale(.4);transition:all .6s cubic-bezier(.3,1.8,.5,1)}
 .sv.done .svmsg{opacity:1;transform:none}
-.pzt.sur{background:linear-gradient(90deg,#ffd45c,#ff9db0);font-size:.95em;white-space:nowrap}
+.pzt.sur{background:linear-gradient(90deg,#ffd45c,#ff9db0);font-size:1.02em;white-space:nowrap;padding:12px 26px 12px 16px}
 .rlbox{position:relative;background:#7a1022;border:6px solid #ffd45c;border-radius:28px;padding:14px 22px 16px;height:min(96vh,1000px);width:min(94vw,860px);display:flex;flex-direction:column;box-shadow:0 14px 0 rgba(0,0,0,.35)}
 .rlbox h3{margin:0 0 6px;text-align:center;font:clamp(24px,2.6vw,38px) Jua,sans-serif;color:#ffd45c}
 .rlx{position:absolute;right:12px;top:10px;font:22px Jua,sans-serif;border:0;border-radius:50%;width:44px;height:44px;background:#fff;color:#7a1022;cursor:pointer}
