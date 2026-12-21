@@ -809,9 +809,9 @@ const SR=53,SO=60,STF={x:1113,y:300,w:230,h:338};
 const TBL=(()=>{const T=[],cx=[40,545],ry=[420,948,1476,2004];let n=1;
  ry.forEach(y=>{cx.forEach(x=>T.push({x,y,w:393,h:288,top:[],bot:[]}));
   const a=T.slice(-2);a.forEach(t=>{t.top=[0,1,2].map(()=>n++)});a.forEach(t=>{t.bot=[0,1,2].map(()=>n++)})});
- [1001,1806].forEach(y=>{const t={x:1072,y,w:393,h:288};t.top=[0,1,2].map(()=>n++);t.bot=[0,1,2].map(()=>n++);T.push(t)});return T})();
+ [1001,1806].forEach(y=>{const t={x:1072,y,w:393,h:288};t.top=[0,1,2].map(()=>n++);t.bot=[0,1,2].map(()=>n++);T.push(t)});T[6].ext=[61];return T})();
 const STAFF=(()=>{const{x,y,w,h}=STF,ys=[.18,.5,.82].map(f=>y+h*f);return [['s1','MC',x-SO,ys[0]],['s2','MC',x-SO,ys[1]],['s3','진행',x-SO,ys[2]],['s4','진행',x+w+SO,ys[0]],['s5','진행',x+w+SO,ys[1]],['s6','진행',x+w+SO,ys[2]]]})();
-const seatPos=()=>{const P=[];TBL.forEach(t=>{const xs=[t.x+t.w*.17,t.x+t.w/2,t.x+t.w*.83];t.top.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y-SO]));t.bot.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y+t.h+SO]))});STAFF.forEach(([k,l,x,y])=>P.push([k,l,x,y]));return P};
+const seatPos=()=>{const P=[];TBL.forEach(t=>{const xs=[t.x+t.w*.17,t.x+t.w/2,t.x+t.w*.83];t.top.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y-SO]));t.bot.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y+t.h+SO]));(t.ext||[]).forEach(n=>P.push([String(n),String(n),t.x+t.w+SR+4,t.y+t.h/2]))});STAFF.forEach(([k,l,x,y])=>P.push([k,l,x,y]));return P};
 const up=(x,y)=>`transform="rotate(${-(SEAT.rot||0)} ${x} ${y})" class="up" data-x="${x}" data-y="${y}"`;
 const fitTxt=(t,w,max)=>Math.min(max,Math.floor(w/Math.max(1,[...t].length)*1.08));
 const SPAL=['#bff3e6','#ffd9e4','#fff1b8','#d9e8ff','#e8dcff'];
@@ -843,7 +843,7 @@ const seatSave=v=>{if(net.can&&net.db){const was=net.q.seat;net.q.seat=v;save('q
 const seatShow=()=>{$('#mani').hidden=true;const adm=false;SEAT.adm=false;$('#sadm').hidden=true;$('#sview').hidden=false;document.querySelector('#seat .vctl').hidden=false;$('#spop').hidden=true;sbtn();
  if(adm)return seatAdm();if(SEAT.rot===null)SEAT.rot=innerWidth>innerHeight?-90:0;seatMap();requestAnimationFrame(seatFit)};
 const seatZoom=(k,cx,cy)=>{const v=$('#sview').getBoundingClientRect(),z=Math.max(.15,Math.min(6,SEAT.z*k)),r=z/SEAT.z;cx??=v.width/2;cy??=v.height/2;const ox=cx-v.width/2,oy=cy-v.height/2;SEAT.tx=ox-(ox-SEAT.tx)*r;SEAT.ty=oy-(oy-SEAT.ty)*r;SEAT.z=z;seatCam()};
-const maniPlay=()=>{const N=seatNames(),L=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot]).map(String)].map(k=>N[k]).filter(Boolean);
+const maniPlay=()=>{const N=seatNames(),L=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot,...(t.ext||[])]).map(String)].map(k=>N[k]).filter(Boolean);
  if(L.length<2){toast('자리에 이름을 두 명 이상 넣어야 마니또를 정할 수 있어요.');return}
  for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
  const P=[];for(let i=0;i+1<L.length;i+=2)P.push([L[i],L[i+1]]);if(L.length%2)P[P.length-1].push(L[L.length-1]);
@@ -855,10 +855,10 @@ $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if
  if(a==='zi')return seatZoom(1.25);if(a==='zo')return seatZoom(.8);if(a==='fit')return seatFit();
  if(a==='ssave'){const v=[...document.querySelectorAll('[data-sk]')].map(i=>[i.dataset.sk,i.value.replace(/\|/g,' ').trim()]).filter(x=>x[1]).map(x=>x.join(' | ')).join('\n');seatSave(v);$('#smsg').textContent='저장했어요! 배치도에 이름이 나와요.';return toast('자리 이름을 저장했어요.')}
  if(a==='sclear'){document.querySelectorAll('[data-sk]').forEach(i=>i.value='');$('#smsg').textContent='지웠어요. 저장하기를 눌러야 반영돼요.'}});
-const seatLabel=k=>{if(k.startsWith('s')){const f=STAFF.find(x=>x[0]===k);return '진행자 테이블 · '+f[1]}const t=TBL.findIndex(t=>t.top.includes(+k)||t.bot.includes(+k));return `${t+1}번 테이블 · ${k}번 자리`};
+const seatLabel=k=>{if(k.startsWith('s')){const f=STAFF.find(x=>x[0]===k);return '진행자 테이블 · '+f[1]}const t=TBL.findIndex(t=>t.top.includes(+k)||t.bot.includes(+k)||(t.ext||[]).includes(+k));return `${t+1}번 테이블 · ${k}번 자리`};
 const seatPop=(k,cx,cy)=>{const p=$('#spop'),v=$('#sview');p.dataset.k=k;$('#spt').textContent=seatLabel(k);$('#spi').value=seatNames()[k]||'';p.hidden=false;
  const W=v.clientWidth,H=v.clientHeight,pw=p.offsetWidth,ph=p.offsetHeight;p.style.left=Math.max(8,Math.min(W-pw-8,cx-pw/2))+'px';p.style.top=Math.max(8,Math.min(H-ph-8,cy+30))+'px';$('#spi').focus();$('#spi').select()};
-const seatSet=(k,nm)=>{const m=seatNames();nm=nm.replace(/\|/g,' ').trim();if(nm)m[k]=nm;else delete m[k];const keys=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot]).map(String)];seatSave(keys.filter(x=>m[x]).map(x=>x+' | '+m[x]).join('\n'));$('#spop').hidden=true;seatMap();seatCam()};
+const seatSet=(k,nm)=>{const m=seatNames();nm=nm.replace(/\|/g,' ').trim();if(nm)m[k]=nm;else delete m[k];const keys=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot,...(t.ext||[])]).map(String)];seatSave(keys.filter(x=>m[x]).map(x=>x+' | '+m[x]).join('\n'));$('#spop').hidden=true;seatMap();seatCam()};
 $('#spop').addEventListener('submit',e=>{e.preventDefault();seatSet($('#spop').dataset.k,$('#spi').value);toast('자리에 이름을 넣었어요.')});
 $('#spop').addEventListener('click',e=>{const a=e.target.dataset.sa;if(a==='px')$('#spop').hidden=true;else if(a==='pclr')seatSet($('#spop').dataset.k,'')});
 $('#spop').addEventListener('pointerdown',e=>e.stopPropagation());$('#spop').addEventListener('wheel',e=>e.stopPropagation());
