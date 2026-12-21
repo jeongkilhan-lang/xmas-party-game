@@ -910,10 +910,11 @@ const prizeSlots=t=>{t=(t??prizeText()).trim();let a=[];if(t.startsWith('{')){tr
 const prizeSave=v=>{if(net.can&&net.db){const was=net.q.prize;net.q.prize=v;save('q.prize',null);net.db.doc('q/prize').set({text:v||' '}).catch(()=>{net.q.prize=was;save('q.prize',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.prize',v||null)};
 const drawn=()=>{try{return JSON.parse(load('drawn',null)||'[]')}catch{return []}};
 const setImg=async(el,f)=>{const u=await fsrc(f);if(u)el.src=u};
-const wheel=()=>{const n=PZ.N,d=drawn(),r=300,C=['#c0283a','#1f8a4c','#ffd45c','#fffaf2'];let h='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI,x0=300+r*Math.sin(a0),y0=300-r*Math.cos(a0),x1=300+r*Math.sin(a1),y1=300-r*Math.cos(a1),c=C[i%4],used=d.includes(i+1),am=(i+.5)/n*360;
- h+=`<path d="M300 300L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${used?'#6b5a5a':c}" stroke="#4a0612" stroke-width="1.5"/><text x="300" y="${300-r+22}" transform="rotate(${am.toFixed(2)} 300 300)" text-anchor="middle" font-size="17" fill="${used?'#bbb':i%4>1?'#4a0612':'#fff'}">${i+1}</text>`}
+const RLL=[...Array(61).keys()].map(i=>String(i+1)).concat(['한정길','강하정']);const rlab=w=>RLL[w-1]||String(w),rnum=w=>/^\d+$/.test(rlab(w));
+const wheel=()=>{const n=PZ.N,d=drawn(),r=300,C=['#c0283a','#1f8a4c','#ffd45c','#fffaf2'];let h='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI,x0=300+r*Math.sin(a0),y0=300-r*Math.cos(a0),x1=300+r*Math.sin(a1),y1=300-r*Math.cos(a1),c=C[i%4],used=false,am=(i+.5)/n*360;
+ h+=`<path d="M300 300L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${used?'#6b5a5a':c}" stroke="#4a0612" stroke-width="1.5"/><text x="300" y="${300-r+22}" transform="rotate(${am.toFixed(2)} 300 300)" text-anchor="middle" font-size="${rnum(i+1)?17:14}" fill="${used?'#bbb':i%4>1?'#4a0612':'#fff'}">${rnum(i+1)?i+1:[...rlab(i+1)].map((ch,k)=>`<tspan x="300" dy="${k?15:0}">${ch}</tspan>`).join('')}</text>`}
  return `<svg viewBox="-10 -10 620 620"><circle cx="300" cy="300" r="308" fill="#ffd45c" stroke="#4a0612" stroke-width="6"/><g id="wg" style="transform-origin:300px 300px;transform:rotate(${PZ.rot}deg)">${h}</g><circle cx="300" cy="300" r="46" fill="#c0283a" stroke="#ffd45c" stroke-width="8"/><text x="300" y="312" text-anchor="middle" font-size="34" fill="#fff">🎁</text></svg>`};
-const drawnHtml=()=>{const d=drawn();return d.length?`뽑힌 번호: ${d.map(x=>`<b>${x}</b>`).join('')}<button data-ov="rlreset">처음부터</button>`:'아직 뽑힌 번호가 없어요. 한 번 뽑힌 번호는 다시 안 나와요.'};
+const drawnHtml=()=>{const d=drawn();return d.length?`뽑힌 순서: ${d.map(x=>`<b>${esc(rlab(x))}</b>`).join('')}<button data-ov="rlreset">처음부터</button>`:'아직 뽑힌 사람이 없어요. 같은 사람이 또 뽑힐 수도 있어요.'};
 const rlDraw=()=>{$('#rl').innerHTML=`<button class="spin" data-ov="spin">돌리기!</button><div class="whl"><i class="ptr"></i>${wheel()}</div><div class="rlres" id="rlres"></div><div class="rld" id="rld">${drawnHtml()}</div>`};
 const pzSide=L=>{let h='',g='';PZL.forEach(([k,n],i)=>{if(k!==g){g=k;h+=`<p class="pzg">${k==='경품'?'🎁 경품':'⭐ 개인전 상품'}</p>`}h+=`<button class="pzt${i===PZ.i?' on':''}${L[i].f?'':' em'}${PZ.open[i]?' op':''}" data-ov="pslot" data-i="${i}">${k} ${n}</button>`});return h};
 const prizeShow=adm=>{PZ.adm=!!adm;sbtn();const L=prizeSlots(),b=$('#pzb');$('#padmb').classList.toggle('on',PZ.adm);
@@ -935,12 +936,12 @@ const prizeAdm=()=>{const L=PZ.ed??=prizeSlots(),b=$('#pzb');b.className='pzb ad
 document.addEventListener('input',e=>{const t=e.target.dataset||{};if(!PZ.ed)return;if(t.pn!=null)PZ.ed[+t.pn].n=e.target.value;if(t.pd!=null)PZ.ed[+t.pd].d=e.target.value});
 document.addEventListener('change',async e=>{const k=e.target.dataset?.pu;if(k==null||!PZ.ed)return;const x=e.target.files?.[0];if(!x)return;e.target.disabled=true;toast('사진을 올리는 중이에요…');
  const[f]=await keep(x);PZ.ed[+k].f=f;toast('사진을 넣었어요. 저장을 눌러 주세요.');prizeAdm()});
-const pzSpin=()=>{if(PZ.busy)return;const d=drawn(),pool=[...Array(PZ.N).keys()].map(i=>i+1).filter(x=>!d.includes(x));if(!pool.length){toast('모든 번호를 뽑았어요. 처음부터를 눌러 주세요.');return}
+const pzSpin=()=>{if(PZ.busy)return;const d=drawn(),pool=[...Array(PZ.N).keys()].map(i=>i+1);
  const w=pool[Math.floor(Math.random()*pool.length)],seg=360/PZ.N,c=(w-.5)*seg+(Math.random()-.5)*seg*.6,from=PZ.rot,to=from+360*(6+Math.floor(Math.random()*3))+(((-c-from)%360)+360)%360,T=5200+Math.random()*1200,t0=performance.now(),g=$('#wg');
  PZ.busy=true;$('#rl .spin').disabled=true;$('#rlres').textContent='두구두구두구…';$('#rlres').classList.remove('go');let last=Math.floor(from/seg),lt=0;
  const step=n=>{const k=Math.min(1,(n-t0)/T),e=1-Math.pow(1-k,4),a=from+(to-from)*e;PZ.rot=a;if(g)g.style.transform=`rotate(${a}deg)`;const cs=Math.floor(a/seg);if(cs!==last&&n-lt>40){last=cs;lt=n;fx('tap')}
-  if(k<1)return requestAnimationFrame(step);PZ.rot=to%360;PZ.busy=false;const dd=drawn();dd.push(w);save('drawn',JSON.stringify(dd));const nm=seatNames()[String(w)];
-  rlDraw();const r=$('#rlres');r.innerHTML=`🎉 ${w}번! 🎉${nm?`<small>${esc(nm)}</small>`:''}`;r.classList.add('go');fx('party');pop(90,50,40)};
+  if(k<1)return requestAnimationFrame(step);PZ.rot=to%360;PZ.busy=false;const dd=drawn();dd.push(w);save('drawn',JSON.stringify(dd));const nm=rnum(w)?seatNames()[String(w)]:'MC';
+  rlDraw();const r=$('#rlres');r.innerHTML=`🎉 ${rnum(w)?w+'번':esc(rlab(w))}! 🎉${nm?`<small>${esc(nm)}</small>`:''}`;r.classList.add('go');fx('party');pop(90,50,40)};
  requestAnimationFrame(step)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;const a=b.dataset.ov;
  if(a==='home')return nav('');
