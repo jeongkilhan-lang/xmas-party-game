@@ -93,7 +93,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <svg id="garland" style="position:absolute;left:0;top:0;width:100%;height:64px" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
 <header><button id="back" class="arrow" aria-label="처음 화면으로 돌아가기" hidden><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl"><h1 id="ht"></h1><p id="hp"></p></div><div class="row"><button class="snd">음악 끄기</button><details id="yt"><summary>배경음악 넣기</summary><div><p class="bgh">mp3 파일을 올리면 차례대로 이어서 틀어요. 게임 화면에서도 계속 나와요.</p><label class="fb bgfb">mp3 파일 올리기<input type="file" id="bgf" multiple accept="audio/*,.mp3,.m4a,video/mp4"></label><ol id="bgl"></ol><p id="bgs" role="status"></p><span hidden><a id="ytm" href="#"></a><input id="ytu"><p id="yts"></p><button id="ytoff"></button><p id="ythow"></p></span></div></details><span class="mctl"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" id="vol" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button id="full">전체 화면</button></div></header>
 <div id="lobby"><h1 id="logo" aria-label="정길's 크리스마스 파티 게임time!"></h1>
-<div class="party"><div class="gang" id="gl"></div><div class="gates"><p class="credit"><i class="st">★</i> Game Idea by <b>한정길</b><i class="ht">♥</i><b>강하정</b><i class="ht">♥</i><b>김병건</b> <i class="st">★</i></p><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button><button data-g="seat" class="seatg"><b>자리배치</b>내 자리 찾기!</button></div><div class="gang" id="gr"></div></div></div>
+<div class="party"><div class="gang" id="gl"></div><div class="gates"><p class="credit"><i class="st">★</i> Game Idea by <b>한정길</b><i class="ht">♥</i><b>강하정</b><i class="ht">♥</i><b>김병건</b> <i class="st">★</i></p><button data-g="team"><b>팀전</b>다 같이 한판!</button><button data-g="solo"><b>개인전</b>나 혼자 도전!</button><button data-g="seat" class="seatg"><b>자리배치</b>내 자리 찾기!</button><button data-g="memo" class="memog"><b>메모판</b>바로 적어요!</button><button data-g="prize" class="prizeg"><b>🎁경품추첨!🎁</b>두근두근 룰렛</button></div><div class="gang" id="gr"></div></div></div>
 <div id="town" hidden></div>
 </section>
 
@@ -225,17 +225,17 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .gates button.seatg b{font-size:clamp(24px,3.1vw,46px);line-height:1.45}
 #seat{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#23324a,#0f1726);color:#fff;display:flex;flex-direction:column;font-family:inherit}
 #seat[hidden]{display:none}
-#seat .sbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(14px,2vw);background:rgba(0,0,0,.35);position:relative;z-index:2}
-#seat .sbar h2{margin:0 10px 0 4px;font-size:clamp(20px,2.2vw,30px);color:#ffd45c;letter-spacing:.02em}
-#seat .sbar button,#seat .sbar input{font:inherit;font-size:15px;border-radius:12px;border:0;padding:8px 12px}
-#seat .sbar button{background:#fff;color:#2a1a1a;font-weight:700;cursor:pointer}
-#seat .sbar button.on{background:#ffd45c}
-#seat .sbar .sp{flex:1}
-#seat .sbar input[type=search]{width:min(220px,40vw);background:#fff;color:#222}
-#seat .sbar .arrow{background:none;color:#fff;padding:4px 6px}
-#seat .sbar .arrow svg{width:30px;height:30px}
-#seat .sbar .vol{display:flex;align-items:center;gap:6px;font-size:14px}
-#seat .sbar .vol input{padding:0;width:90px}
+:is(#seat,#memo,#prize) .sbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(14px,2vw);background:rgba(0,0,0,.35);position:relative;z-index:2}
+:is(#seat,#memo,#prize) .sbar h2{margin:0 10px 0 4px;font-size:clamp(20px,2.2vw,30px);color:#ffd45c;letter-spacing:.02em}
+:is(#seat,#memo,#prize) .sbar button,:is(#seat,#memo,#prize) .sbar input{font:inherit;font-size:15px;border-radius:12px;border:0;padding:8px 12px}
+:is(#seat,#memo,#prize) .sbar button{background:#fff;color:#2a1a1a;font-weight:700;cursor:pointer}
+:is(#seat,#memo,#prize) .sbar button.on{background:#ffd45c}
+:is(#seat,#memo,#prize) .sbar .sp{flex:1}
+:is(#seat,#memo,#prize) .sbar input[type=search]{width:min(220px,40vw);background:#fff;color:#222}
+:is(#seat,#memo,#prize) .sbar .arrow{background:none;color:#fff;padding:4px 6px}
+:is(#seat,#memo,#prize) .sbar .arrow svg{width:30px;height:30px}
+:is(#seat,#memo,#prize) .sbar .vol{display:flex;align-items:center;gap:6px;font-size:14px}
+:is(#seat,#memo,#prize) .sbar .vol input{padding:0;width:90px}
 #sview{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
 #sview.drag{cursor:grabbing}
 #sview svg{position:absolute;left:50%;top:50%;width:1600px;height:3000px;margin:-1500px 0 0 -800px;transform-origin:50% 50%;will-change:transform}
@@ -271,7 +271,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 #spop div{display:flex;gap:6px}
 #spop button{white-space:nowrap;font:inherit;font-size:14px;font-weight:800;border:0;border-radius:10px;padding:7px 10px;cursor:pointer;background:#eee;flex:1}
 #spop button.main{background:#e8474f;color:#fff}
-#seat .sbar button.manib{background:linear-gradient(135deg,#ff4f7a,#ffd45c);color:#3a0a14;font-size:16px;box-shadow:0 4px 0 #8a2433}
+:is(#seat,#memo,#prize) .sbar button.manib{background:linear-gradient(135deg,#ff4f7a,#ffd45c);color:#3a0a14;font-size:16px;box-shadow:0 4px 0 #8a2433}
 #mani{position:absolute;inset:0;z-index:20;background:rgba(8,12,30,.78);display:flex;align-items:center;justify-content:center;padding:70px 16px 16px}
 #mani[hidden]{display:none}
 #mani .mbox{background:#fffaf2;color:#2a1a1a;border:6px solid #ffd45c;border-radius:28px;padding:16px 22px;width:96vw;height:100%;display:flex;flex-direction:column;box-shadow:0 14px 0 rgba(0,0,0,.35)}
@@ -294,6 +294,17 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-sa="mani" class="manib">🎁 마니또 Play</button></div>
 <div id="sview"><svg id="smap" viewBox="0 0 1600 3000" aria-label="자리 배치도"></svg><p class="shelp">자리를 누르면 이름을 넣을 수 있어요 · 끌어서 움직이기 · 휠이나 두 손가락으로 확대</p><form id="spop" hidden><b id="spt"></b><input id="spi" placeholder="이름" autocomplete="off"><div><button type="submit" class="main">넣기</button><button type="button" data-sa="pclr">비우기</button><button type="button" data-sa="px">닫기</button></div></form></div>
 <div id="sadm" hidden></div><div id="mani" hidden><div class="mbox"><h3>🎁 오늘의 마니또 짝꿍! 🎁</h3><ol id="manil"></ol><div class="mrowb"><button data-sa="mani" class="main">다시 섞기</button><button data-sa="manix">닫기</button></div></div></div>
+</section>
+<section id="memo" class="ovs" hidden>
+<div class="sbar"><button class="arrow" data-ov="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>📝 메모판</h2>
+<span class="vctl"><button data-ov="fs-" aria-label="글자 작게">가－</button><input type="range" id="memofs" min="20" max="220" step="2" aria-label="글자 크기"><button data-ov="fs+" aria-label="글자 크게">가＋</button><em id="memofsv"></em> <button data-ov="mclr">모두 지우기</button></span>
+<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span></div>
+<div class="memob"><textarea id="memot" spellcheck="false" placeholder="여기에 바로 적어요. 띄어쓰기, 줄바꿈 모두 돼요."></textarea><p id="memost"></p></div>
+</section>
+<section id="prize" class="ovs" hidden>
+<div class="sbar"><button class="arrow" data-ov="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>🎁 경품추첨! 🎁</h2>
+<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-ov="padm" id="padmb">관리자 · 경품 넣기</button></div>
+<div class="pzb" id="pzb"></div>
 </section>
 <section id="play" hidden><div id="scene" aria-hidden="true"></div><div id="snowf" aria-hidden="true"></div>
 <nav><button data-a="home" class="arrow" aria-label="게임 목록으로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="gname"></h2><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-a="edit" id="eb">문제 바꾸기</button></nav>
@@ -779,7 +790,7 @@ const act=a=>{const g=cur();{const k=fxFor(a);k&&fx(k)}
  else if(m=a.match(/^eset(\d)$/)){if(S.eset!==+m[1]){S.eset=+m[1];begin()}}
  else if(m=a.match(/^(sec|ms)(\d+)$/))S[m[1]]=+m[2];
  else if(m=a.match(/^seat(-?1)$/)){S.seats=Math.min(300,Math.max(1,S.seats+ +m[1]));save('seats',S.seats)}
- else if(a==='spin')return spin();
+ else if(a==="spin")return pzSpin();
  else if(a==='result'){const bag=rows(text(g)).flatMap(r=>Array(Math.min(99,Math.max(1,parseInt(r[1])||1))).fill(r[0]));S.res=bag[Math.random()*bag.length|0];fx(/^(꽝|벌칙(?! 면제))/.test(S.res)?'miss':'tada')}
  else if(a==='clear')begin();
  else if(a==='go'){if(g.id==='blink')return blink(1);audio();S.phase='run';S.ok=S.pass=0;endAt=Date.now()+S.sec*1000;draw();return tick()}
@@ -872,7 +883,72 @@ $('#sq').addEventListener('input',()=>{seatMap();seatCam();const h=[...document.
   if(down)moved=Math.max(moved,Math.hypot(e.clientX-down[0],e.clientY-down[1]));SEAT.tx+=e.clientX-p[0];SEAT.ty+=e.clientY-p[1];seatCam()});
  const end=e=>{pts.delete(e.pointerId);dist=0;if(!pts.size)v.classList.remove('drag');if(e.type==='pointerup'&&down&&moved<8){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#smap .st'),r=v.getBoundingClientRect();if(el)seatPop(el.dataset.k,e.clientX-r.left,e.clientY-r.top);else $('#spop').hidden=true}down=null};v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
  addEventListener('resize',()=>{if(SEAT.on&&!SEAT.adm)seatFit()})}
-const go=v=>{SEAT.on=/^seat/.test(v||'');$('#seat').hidden=!SEAT.on;if(SEAT.on){S.view='';stop();S.edit=null;draw();return seatShow(v==='seat-admin')}if(v==='music-admin'){S.view='music';begin();S.edit=text(G[2]);return draw()}v=[...G,...SIDES].some(g=>g.id===v)?v:'';if(v===S.view&&S.order.length)return draw();S.view=v;cur()?begin():(stop(),S.edit=null);draw();scrollTo(0,0)};
+
+// 메모판: q/memo에 글 그대로 저장. 글자 크기는 이 컴퓨터에 저장.
+const MEMO={fs:+(load('memofs',null)||72)};
+const memoText=()=>{const l=load('q.memo',null),s=net.q.memo;return (net.can?s??l:l??s)??''};
+const memoSave=v=>{if(net.can&&net.db){net.q.memo=v;save('q.memo',null);$('#memost').textContent='저장하는 중…';net.db.doc('q/memo').set({text:v||' '}).then(()=>$('#memost').textContent='저장했어요').catch(()=>{save('q.memo',v);$('#memost').textContent='이 브라우저에만 저장했어요'})}else{save('q.memo',v||null);$('#memost').textContent='저장했어요'}};
+const memoFs=v=>{MEMO.fs=Math.max(20,Math.min(220,v));save('memofs',MEMO.fs);$('#memot').style.setProperty('--fs',MEMO.fs+'px');$('#memofs').value=MEMO.fs;$('#memofsv').textContent=MEMO.fs+'px'};
+const memoShow=()=>{const t=$('#memot');t.value=memoText().replace(/^ $/,'');memoFs(MEMO.fs);sbtn();$('#memost').textContent='';setTimeout(()=>t.focus(),50)};
+$('#memot').addEventListener('input',e=>{$('#memost').textContent='적는 중…';clearTimeout(MEMO.t);const v=e.target.value;MEMO.t=setTimeout(()=>{MEMO.t=0;memoSave(v)},600)});
+$('#memot').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,a=t.selectionStart;t.setRangeText('    ',a,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))}e.stopPropagation()});
+$('#memofs').addEventListener('input',e=>memoFs(+e.target.value));
+// 경품추첨: q/prize 한 줄에 '파일 | 상품 이름'. 공개 전에는 흐리게, 룰렛은 1~63번.
+const PZ={i:0,open:{},adm:false,rl:false,rot:0,busy:false,N:63,ed:null};
+const prizeText=()=>{const l=load('q.prize',null),s=net.q.prize;return (net.can?s??l:l??s)??''};
+const prizeRows=t=>rows(t??prizeText()).filter(r=>r[0]&&/^(asset|file):/.test(r[0])).map(r=>({f:r[0],n:r[1]||''}));
+const prizeSave=v=>{if(net.can&&net.db){const was=net.q.prize;net.q.prize=v;save('q.prize',null);net.db.doc('q/prize').set({text:v||' '}).catch(()=>{net.q.prize=was;save('q.prize',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.prize',v||null)};
+const drawn=()=>{try{return JSON.parse(load('drawn',null)||'[]')}catch{return []}};
+const setImg=async(el,f)=>{const u=await fsrc(f);if(u)el.src=u};
+const wheel=()=>{const n=PZ.N,d=drawn(),r=300,C=['#c0283a','#1f8a4c','#ffd45c','#fffaf2'];let h='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI,x0=300+r*Math.sin(a0),y0=300-r*Math.cos(a0),x1=300+r*Math.sin(a1),y1=300-r*Math.cos(a1),c=C[i%4],used=d.includes(i+1),am=(i+.5)/n*360;
+ h+=`<path d="M300 300L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${used?'#6b5a5a':c}" stroke="#4a0612" stroke-width="1.5"/><text x="300" y="${300-r+22}" transform="rotate(${am.toFixed(2)} 300 300)" text-anchor="middle" font-size="17" fill="${used?'#bbb':i%4>1?'#4a0612':'#fff'}">${i+1}</text>`}
+ return `<svg viewBox="-10 -10 620 620"><circle cx="300" cy="300" r="308" fill="#ffd45c" stroke="#4a0612" stroke-width="6"/><g id="wg" style="transform-origin:300px 300px;transform:rotate(${PZ.rot}deg)">${h}</g><circle cx="300" cy="300" r="46" fill="#c0283a" stroke="#ffd45c" stroke-width="8"/><text x="300" y="312" text-anchor="middle" font-size="34" fill="#fff">🎁</text></svg>`};
+const drawnHtml=()=>{const d=drawn();return d.length?`뽑힌 번호: ${d.map(x=>`<b>${x}</b>`).join('')}<button data-ov="rlreset">처음부터</button>`:'아직 뽑힌 번호가 없어요. 한 번 뽑힌 번호는 다시 안 나와요.'};
+const prizeShow=adm=>{PZ.adm=!!adm;sbtn();const L=prizeRows(),b=$('#pzb');$('#padmb').classList.toggle('on',PZ.adm);
+ if(PZ.adm)return prizeAdm();
+ PZ.i=Math.max(0,Math.min(PZ.i,L.length-1));const q=L[PZ.i],open=q&&PZ.open[PZ.i];
+ b.innerHTML=`<div class="pzl"><div class="pzimg${open?'':' hide'}" id="pzimg">${q?`<img alt="경품 ${PZ.i+1}"><span class="qm">?</span>`:'<p class="none">아직 경품이 없어요. 오른쪽 위 <b>관리자 · 경품 넣기</b>에서 상품 사진을 넣어 주세요.</p>'}</div>
+ <div class="pznav">${L.length>1?`<button data-ov="pprev">◀ 이전 상품</button><span class="pzn">${PZ.i+1} / ${L.length}</span><button data-ov="pnext">다음 상품 ▶</button>`:''}<span class="pznm" id="pznm">${open&&q.n?esc(q.n):''}</span></div></div>
+ <div class="pzr"><div class="bb"><button class="open${open?' on':''}" data-ov="popen">${open?'🎁 공개됨!':'🎁 공개!'}</button><button class="rlb${PZ.rl?' on':''}" data-ov="rl">🎡 룰렛!</button></div>
+ <div class="rl" id="rl"${PZ.rl?'':' hidden'}><button class="spin" data-ov="spin">돌리기!</button><div class="whl"><i class="ptr"></i>${wheel()}</div><div class="rlres" id="rlres"></div><div class="rld" id="rld">${drawnHtml()}</div></div></div>`;
+ if(q)setImg(b.querySelector('#pzimg img'),q.f)};
+const prizeAdm=()=>{const L=PZ.ed??=prizeRows(),b=$('#pzb');
+ b.innerHTML=`<div class="pzadm"><h3>🎁 경품 넣기</h3><p>상품 사진을 올리고 이름을 적어요(이름은 공개할 때 나와요). 최대 20개, 올린 순서대로 나와요.</p>
+ ${L.map((q,i)=>`<div class="pr"><b>${i+1}</b>${q.f?`<img data-pf="${i}" alt="">`:'<span class="ph">사진 없음</span>'}<input type="text" data-pn="${i}" value="${esc(q.n)}" placeholder="상품 이름 (예: 에어팟)"><span class="pa"><label class="up">사진 ${q.f?'바꾸기':'올리기'}<input type="file" accept="image/*" data-pu="${i}"></label>${i?`<button data-ov="pup" data-i="${i}">▲</button>`:''}<button data-ov="pdel" data-i="${i}">빼기</button></span></div>`).join('')}
+ ${L.length<20?`<div class="pr"><b>+</b><span class="ph">새 경품</span><span></span><span class="pa"><label class="up">사진 올리기<input type="file" accept="image/*" multiple data-pu="new"></label></span></div>`:''}
+ <div class="sv"><button data-ov="psave">저장하고 보기</button><button data-ov="pcancel" style="background:#eee">취소</button></div></div>`;
+ b.querySelectorAll('[data-pf]').forEach(im=>setImg(im,L[+im.dataset.pf].f))};
+document.addEventListener('input',e=>{const k=e.target.dataset?.pn;if(k!=null&&PZ.ed)PZ.ed[+k].n=e.target.value.replace(/\|/g,'/')});
+document.addEventListener('change',async e=>{const k=e.target.dataset?.pu;if(k==null||!PZ.ed)return;const fs=[...e.target.files||[]];if(!fs.length)return;e.target.disabled=true;toast('사진을 올리는 중이에요…');
+ for(const [j,x] of fs.entries()){const[f]=await keep(x);if(k==='new'){if(PZ.ed.length<20)PZ.ed.push({f,n:''})}else if(j===0)PZ.ed[+k].f=f}
+ toast('사진을 넣었어요. 저장을 눌러 주세요.');prizeAdm()});
+const pzSpin=()=>{if(PZ.busy)return;const d=drawn(),pool=[...Array(PZ.N).keys()].map(i=>i+1).filter(x=>!d.includes(x));if(!pool.length){toast('모든 번호를 뽑았어요. 처음부터를 눌러 주세요.');return}
+ const w=pool[Math.floor(Math.random()*pool.length)],seg=360/PZ.N,c=(w-.5)*seg+(Math.random()-.5)*seg*.6,from=PZ.rot,to=from+360*(6+Math.floor(Math.random()*3))+(((-c-from)%360)+360)%360,T=5200+Math.random()*1200,t0=performance.now(),g=$('#wg');
+ PZ.busy=true;$('#rl .spin').disabled=true;$('#rlres').textContent='두구두구두구…';$('#rlres').classList.remove('go');let last=Math.floor(from/seg),lt=0;
+ const step=n=>{const k=Math.min(1,(n-t0)/T),e=1-Math.pow(1-k,4),a=from+(to-from)*e;PZ.rot=a;if(g)g.style.transform=`rotate(${a}deg)`;const cs=Math.floor(a/seg);if(cs!==last&&n-lt>40){last=cs;lt=n;fx('tap')}
+  if(k<1)return requestAnimationFrame(step);PZ.rot=to%360;PZ.busy=false;const dd=drawn();dd.push(w);save('drawn',JSON.stringify(dd));const nm=seatNames()[String(w)];
+  const r=$('#rlres');if(r){r.innerHTML=`🎉 ${w}번! 🎉${nm?`<small>${esc(nm)}</small>`:''}`;r.classList.add('go')}fx('party');pop(90,70,40);
+  const z=$('.whl');if(z){z.innerHTML='<i class="ptr"></i>'+wheel()}$('#rld').innerHTML=drawnHtml();$('#rl .spin').disabled=false};
+ requestAnimationFrame(step)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;const a=b.dataset.ov;
+ if(a==='home')return nav('');
+ if(a==='fs-')return memoFs(MEMO.fs-8);if(a==='fs+')return memoFs(MEMO.fs+8);
+ if(a==='mclr'){if(!$('#memot').value||confirmClr(b)){ $('#memot').value='';memoSave('')}return}
+ if(a==='padm'){PZ.ed=null;return nav(PZ.adm?'prize':'prize-admin')}
+ if(a==='pprev'||a==='pnext'){const n=prizeRows().length;PZ.i=(PZ.i+(a==='pnext'?1:n-1))%n;return prizeShow()}
+ if(a==='popen'){if(!prizeRows().length)return;if(!PZ.open[PZ.i]){PZ.open[PZ.i]=true;const im=$('#pzimg');im.classList.remove('hide');im.classList.add('pop');b.classList.add('on');b.textContent='🎁 공개됨!';const q=prizeRows()[PZ.i];$('#pznm').textContent=q.n;fx('party');pop(70,30,45)}else{PZ.open[PZ.i]=false;prizeShow()}return}
+ if(a==='rl'){PZ.rl=!PZ.rl;return prizeShow()}
+ if(a==="spin")return pzSpin();
+ if(a==='rlreset'){if(confirmClr(b)){save('drawn',null);prizeShow()}return}
+ if(a==='pdel'){PZ.ed.splice(+b.dataset.i,1);return prizeAdm()}
+ if(a==='pup'){const i=+b.dataset.i;[PZ.ed[i-1],PZ.ed[i]]=[PZ.ed[i],PZ.ed[i-1]];return prizeAdm()}
+ if(a==='psave'){prizeSave(PZ.ed.filter(q=>q.f).map(q=>q.f+' | '+q.n).join('\n'));PZ.ed=null;PZ.open={};PZ.i=0;toast('경품을 저장했어요.');return nav('prize')}
+ if(a==='pcancel'){PZ.ed=null;return nav('prize')}});
+// 한 번 더 누르면 실행(실수로 지우지 않게)
+const confirmClr=b=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.old;return true}b.dataset.old=b.textContent;b.dataset.sure=1;b.textContent='한 번 더 누르면 지워요';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.old}},3000);return false};
+const ovRefresh=()=>{if(!$('#memo').hidden&&document.activeElement!==$('#memot')&&!MEMO.t)$('#memot').value=memoText().replace(/^ $/,'');if(!$('#prize').hidden&&!PZ.adm&&!PZ.busy)prizeShow()};
+const go=v=>{v=v||'';const OV=v==='memo'?'memo':/^prize/.test(v)?'prize':'';$('#memo').hidden=OV!=='memo';$('#prize').hidden=OV!=='prize';if(OV){SEAT.on=false;$('#seat').hidden=true;S.view='';stop();S.edit=null;draw();return OV==='memo'?memoShow():prizeShow(v==='prize-admin')}
+ SEAT.on=/^seat/.test(v||'');$('#seat').hidden=!SEAT.on;if(SEAT.on){S.view='';stop();S.edit=null;draw();return seatShow(v==='seat-admin')}if(v==='music-admin'){S.view='music';begin();S.edit=text(G[2]);return draw()}v=[...G,...SIDES].some(g=>g.id===v)?v:'';if(v===S.view&&S.order.length)return draw();S.view=v;cur()?begin():(stop(),S.edit=null);draw();scrollTo(0,0)};
 const nav=v=>{location.hash=v;go(v)};
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(e.detail)b.blur();const D=b.dataset;
@@ -987,7 +1063,7 @@ const start=d=>{if(d?.teams)$('#open')?.remove();if(d?.teams)Object.assign(S,d);
 const refresh=id=>{const g=cur();if(!g||id&&g.id!==id)return;if(S.edit!==null){if(g.media&&!/^f/.test(document.activeElement?.id||''))draw();return}if(S.phase==='ready'&&!S.open.length){const i=S.i;begin();S.i=Math.min(i,S.order.length-1);draw()}};
 (async()=>{try{const use=window.claude?.use;if(!use)return;const[d,u,as]=await Promise.all([use('db'),use('user'),use('assets')]);if(!d)return;
  net.db=d;net.assets=as;net.can=!!(u&&await u.canEdit());
- d.collection('q').onSnapshot(s=>{const was=net.q;net.q={};s.docs.forEach(x=>{const v=x.data()?.text;if(typeof v==='string'&&v.trim())net.q[x.id]=v});G.forEach(g=>{if(was[g.id]!==net.q[g.id])refresh(g.id)});if(SEAT.on&&!SEAT.adm&&was.seat!==net.q.seat){seatMap();seatCam()}},()=>{net.can=false});
+ d.collection('q').onSnapshot(s=>{const was=net.q;net.q={};s.docs.forEach(x=>{const v=x.data()?.text;if(typeof v==='string'&&v.trim())net.q[x.id]=v});G.forEach(g=>{if(was[g.id]!==net.q[g.id])refresh(g.id)});if(SEAT.on&&!SEAT.adm&&was.seat!==net.q.seat){seatMap();seatCam()}if(was.memo!==net.q.memo||was.prize!==net.q.prize)ovRefresh()},()=>{net.can=false});
  d.collection('media').onSnapshot(s=>{net.media=s.docs.map(x=>({...x.data(),id:x.id})).filter(f=>/^[\w.-]+$/.test(f.asset||'')).map(f=>({...f,title:String(f.title??'')}));refresh('poster')},()=>{});
 }catch{}})();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
@@ -997,12 +1073,12 @@ window.BAKED={};
 const onClaude=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
 window.shareNote=()=>'바꾼 내용은 지금 쓰는 브라우저에만 저장돼요.';
 if(!onClaude&&location.protocol!=='file:')new MutationObserver(()=>{const m=document.getElementById('msg');if(m&&!m.nextElementSibling?.classList.contains('sharebar'))m.insertAdjacentHTML('afterend','<div class="sharebar"><b>링크로 같이 풀기</b> 다른 컴퓨터에서도 이 문제가 나오게 하려면, 먼저 <b>저장</b>한 뒤 <button type="button" data-share>공유 파일 만들기</button>를 눌러 받은 파일을 사이트에 올려 주세요.</div>')}).observe(document.body,{childList:true,subtree:true});
-if(!onClaude&&location.protocol!=='file:')fetch('game-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;Object.assign(window.BAKED,d.media||{});if(!net.can)Object.assign(net.q,d.q||{});try{if(SEAT.on&&!SEAT.adm){seatMap();seatCam()}refresh();if(S.edit===null)draw()}catch(e){}}).catch(()=>{});
+if(!onClaude&&location.protocol!=='file:')fetch('game-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;Object.assign(window.BAKED,d.media||{});if(!net.can)Object.assign(net.q,d.q||{});try{if(SEAT.on&&!SEAT.adm){seatMap();seatCam()}ovRefresh();refresh();if(S.edit===null)draw()}catch(e){}}).catch(()=>{});
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return ~c>>>0};
 const mkzip=list=>{const enc=new TextEncoder(),parts=[],cen=[];let off=0;for(const f of list){const nm=enc.encode(f.name),d=f.data,c=crc32(d),h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);parts.push(h,nm,d);const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);cen.push(e,nm);off+=30+nm.length+d.length}const cs=cen.reduce((a,x)=>a+x.byteLength,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,list.length,true);end.setUint16(10,list.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);return new Blob([...parts,...cen,end],{type:'application/zip'})};
 const extOf=t=>({'audio/mpeg':'mp3','audio/mp3':'mp3','video/mp4':'mp4','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/wav':'wav','image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp','video/quicktime':'mov','video/webm':'webm'}[t]||(t.split('/')[1]||'bin').replace(/[^a-z0-9]/g,'').slice(0,5)||'bin');
-async function makeShare(btn){btn.disabled=true;const old=btn.textContent;btn.textContent='만드는 중…';try{const q={},media={},list=[];for(const g of G){const t=text(g);if(t!==g.data)q[g.id]=t}if(bgmText())q.bgm=bgmText();if(seatText())q.seat=seatText();
+async function makeShare(btn){btn.disabled=true;const old=btn.textContent;btn.textContent='만드는 중…';try{const q={},media={},list=[];for(const g of G){const t=text(g);if(t!==g.data)q[g.id]=t}if(bgmText())q.bgm=bgmText();if(seatText())q.seat=seatText();if(memoText().trim())q.memo=memoText();if(prizeText())q.prize=prizeText();
  const ids=[...new Set(Object.values(q).join('\n').match(/file:[\w]+/g)||[])].map(x=>x.slice(5));let miss=0;
  for(const id of ids){let b=files.find(f=>f.id===id)?.blob;if(!b)try{b=(await db('readonly',st=>st.get(id)))?.blob}catch{}if(!b&&window.BAKED[id])try{b=await (await fetch(window.BAKED[id])).blob()}catch{}if(!b){miss++;continue}const path='media/'+id+'.'+extOf(b.type||'');media[id]=path;list.push({name:path,data:new Uint8Array(await b.arrayBuffer())})}
  list.unshift({name:'game-data.json',data:new TextEncoder().encode(JSON.stringify({v:1,at:new Date().toISOString(),q,media}))});
@@ -1028,6 +1104,63 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');i
  #mani.phone li{flex-wrap:wrap;white-space:normal;padding:8px 6px;row-gap:2px;font-size:16px;height:auto;min-height:max-content}
  #mani.phone li em{width:auto}
 }
+</style>
+<style>
+.gates button.prizeg b{font-size:clamp(18px,2.15vw,36px);white-space:nowrap}.whl{margin-top:18px}
+.gates button.memog{background:#fff6d8;rotate:2deg}.gates button.prizeg{background:#ff8fa3;rotate:-2deg}
+.gates button{width:clamp(120px,15.5vw,250px)}
+#memo,#prize{position:fixed;inset:0;z-index:30;color:#fff;display:flex;flex-direction:column;font-family:inherit}
+#memo{background:#7a4a2a repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 6px,transparent 6px 14px)}
+#prize{background:radial-gradient(circle at 30% 30%,#a8152d,#4a0612)}
+#memo[hidden],#prize[hidden]{display:none}
+:is(#memo,#prize) .sbar em{font-style:normal;font-size:14px;opacity:.8;margin:0 4px}
+#memofs{width:min(200px,30vw);accent-color:#ffd45c}
+.memob{flex:1;min-height:0;padding:clamp(10px,2vw,28px);display:flex;flex-direction:column}
+#memot{flex:1;width:100%;resize:none;border:0;border-radius:18px;padding:clamp(16px,2.4vw,40px);background:#fffdf3 repeating-linear-gradient(#fffdf3 0 calc(var(--fs,60px)*1.4 - 2px),#f1dfc2 calc(var(--fs,60px)*1.4 - 2px) calc(var(--fs,60px)*1.4));background-attachment:local;color:#2a1a1a;font:var(--fs,60px)/1.4 Jua,"Noto Sans KR",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 10px 0 rgba(0,0,0,.3),inset 0 0 0 8px #ffd45c;outline:none;tab-size:4}
+#memost{text-align:right;font-size:13px;opacity:.75;margin-top:6px;min-height:1.2em}
+.pzb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:clamp(12px,2vw,30px);padding:clamp(10px,2vw,28px);align-items:stretch}
+.pzl{display:flex;flex-direction:column;min-height:0;gap:10px}
+.pzimg{flex:1;min-height:0;position:relative;border-radius:24px;background:#fffaf2;border:8px solid #ffd45c;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;box-shadow:0 12px 0 rgba(0,0,0,.35)}
+.pzimg img{max-width:100%;max-height:100%;object-fit:contain;object-position:left center;display:block;transition:filter 1.1s ease,transform 1.1s ease}
+.pzimg.hide img{filter:blur(34px) brightness(1.05);transform:scale(1.06)}
+.pzimg .qm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:clamp(60px,10vw,160px) Jua,sans-serif;color:#c0283a;text-shadow:0 6px 0 #fff;pointer-events:none;transition:opacity .6s}
+.pzimg:not(.hide) .qm{opacity:0}
+.pzimg .none{color:#7a5a4a;font-size:20px;padding:30px;text-align:center;width:100%}
+.pzimg.pop{animation:pzpop .9s cubic-bezier(.3,1.6,.5,1)}@keyframes pzpop{40%{transform:scale(1.04)}}
+.pznm{font:clamp(26px,3vw,46px) Jua,sans-serif;color:#ffd45c;text-shadow:0 3px 0 #4a0612;min-height:1.3em}
+.pznav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pznav button,.pzr button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:10px 16px;cursor:pointer;background:#fff;color:#2a1a1a}
+.pznav .pzn{font-size:18px}
+.pzr{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0}
+.pzr .bb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pzr .bb button{font:clamp(22px,2.4vw,34px) Jua,sans-serif;padding:14px 26px;border-radius:20px;box-shadow:0 8px 0 #4a0d1a}
+.pzr .bb .open{background:#ffd45c}.pzr .bb .rlb{background:#6ff0dc}.pzr .bb button.on{transform:translateY(6px);box-shadow:0 2px 0 #4a0d1a}
+.rl{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rl[hidden]{display:none}
+.rl .spin{font:clamp(26px,3vw,44px) Jua,sans-serif;background:#c0283a;color:#fff;border:5px solid #ffd45c;border-radius:22px;padding:10px 34px;box-shadow:0 8px 0 #4a0612}
+.rl .spin:disabled{opacity:.6}
+.whl{position:relative;flex:1;min-height:0;aspect-ratio:1;max-width:100%}
+.whl svg{width:100%;height:100%;display:block}
+.whl .ptr{position:absolute;left:50%;top:-6px;translate:-50% 0;width:0;height:0;border:22px solid transparent;border-top:40px solid #ffd45c;filter:drop-shadow(0 3px 0 #4a0612);z-index:2}
+.whl text{font-family:Jua,sans-serif}
+.rlres{font:clamp(34px,4.4vw,70px) Jua,sans-serif;color:#ffd45c;text-shadow:0 4px 0 #4a0612;min-height:1.25em;text-align:center}
+.rlres.go{animation:pzpop .8s cubic-bezier(.3,1.6,.5,1)}
+.rlres small{display:block;font-size:.45em;color:#fff}
+.rld{font-size:14px;opacity:.9;text-align:center;max-width:100%}
+.rld b{display:inline-block;background:rgba(255,255,255,.18);border-radius:8px;padding:1px 7px;margin:2px}
+.rld button{font:inherit;font-size:13px;border:0;border-radius:10px;padding:4px 10px;margin-left:6px;cursor:pointer}
+.pzadm{grid-column:1/-1;overflow:auto;background:#fffaf2;color:#2a1a1a;border-radius:22px;padding:20px}
+.pzadm h3{margin:0 0 6px;font:28px Jua,sans-serif;color:#c0283a}
+.pzadm .pr{display:grid;grid-template-columns:42px 110px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #e2c9b0}
+.pzadm .pr img{width:110px;height:76px;object-fit:contain;background:#eee;border-radius:10px}
+.pzadm .pr .ph{width:110px;height:76px;border-radius:10px;background:#f1e4d4;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8a6a5a}
+.pzadm input[type=text]{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #e2c9b0;width:100%}
+.pzadm .pa{display:flex;gap:6px;flex-wrap:wrap}
+.pzadm button,.pzadm label.up{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;background:#ffd45c;color:#2a1a1a}
+.pzadm label.up input{display:none}
+.pzadm .sv{margin-top:14px;display:flex;gap:10px}
+.pzadm .sv button{font-size:18px;padding:12px 22px}
+@media(max-width:760px){.pzb{grid-template-columns:1fr;grid-template-rows:auto auto;overflow:auto;align-items:start}.pzl{min-height:auto}.pzimg{flex:none;height:44vh}.pzr{min-height:auto}.rl{flex:none}.whl{width:min(88vw,60vh);flex:none}.pzadm .pr{grid-template-columns:30px 80px 1fr}.pzadm .pr .pa{grid-column:1/-1}.pzadm .pr img,.pzadm .pr .ph{width:80px}}
 </style>
 </body>
 </html>
