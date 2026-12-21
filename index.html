@@ -404,7 +404,7 @@ const song=()=>{if(!bgm)return;const[no,m,up]=MIX[mi++%MIX.length],[,b0,s]=SONGS
  for(let k=0;k<2;k++){let u=t;for(const[p,b]of notes){const f=freq(p);tone(f*2,u,Math.max(.4,b*q*1.3),.1,bgm);if(k){tone(f*4,u,.25,.035,bgm);if(b>=1)tone(f*2,u+q/2,.2,.04,bgm)}if(b>=1)tone(f/2,u,.28,.08,bgm);u+=b*q}
   for(let i=0;i<len;i++){const at=t+i*q,pos=((i-up)%m+m)%m;m===4?pos%2?noise(at,.12,.16,1600,'bandpass',bgm):thump(at):pos?noise(at,.09,.1,1600,'bandpass',bgm):thump(at);noise(at,.07,.07,7000,'highpass',bgm);noise(at+q/2,.05,.045,7500,'highpass',bgm)}t+=len*q}
  song.next=t;bt=setTimeout(song,Math.max(0,(t-ac.currentTime-.4)*1000))};
-const NOBGM=['music','memory','line','anime'];
+const NOBGM=['music','line','anime'];
 // 내가 올린 배경음악(mp3): 줄마다 '제목 | 파일'. 있으면 기본 캐럴 대신 차례대로 튼다.
 const bgmText=()=>{const l=load('q.bgm',null),s=net.q.bgm;return (net.can?s??l:l??s)??''};
 const bgmList=()=>{try{return rows(bgmText()).filter(x=>isF(x[1]))}catch{return []}};
