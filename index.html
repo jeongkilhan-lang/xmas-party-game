@@ -404,17 +404,19 @@ const song=()=>{if(!bgm)return;const[no,m,up]=MIX[mi++%MIX.length],[,b0,s]=SONGS
  for(let k=0;k<2;k++){let u=t;for(const[p,b]of notes){const f=freq(p);tone(f*2,u,Math.max(.4,b*q*1.3),.1,bgm);if(k){tone(f*4,u,.25,.035,bgm);if(b>=1)tone(f*2,u+q/2,.2,.04,bgm)}if(b>=1)tone(f/2,u,.28,.08,bgm);u+=b*q}
   for(let i=0;i<len;i++){const at=t+i*q,pos=((i-up)%m+m)%m;m===4?pos%2?noise(at,.12,.16,1600,'bandpass',bgm):thump(at):pos?noise(at,.09,.1,1600,'bandpass',bgm):thump(at);noise(at,.07,.07,7000,'highpass',bgm);noise(at+q/2,.05,.045,7500,'highpass',bgm)}t+=len*q}
  song.next=t;bt=setTimeout(song,Math.max(0,(t-ac.currentTime-.4)*1000))};
-const NOBGM=['music','line','anime'];
+const NOBGM=['music'];
+const songOn=()=>S.view==='anime'&&PL.kind==='f'&&!mp.paused;
+['play','pause','ended'].forEach(k=>mp.addEventListener(k,()=>{if(S.view==='anime')sound()}));
 // 내가 올린 배경음악(mp3): 줄마다 '제목 | 파일'. 있으면 기본 캐럴 대신 차례대로 튼다.
 const bgmText=()=>{const l=load('q.bgm',null),s=net.q.bgm;return (net.can?s??l:l??s)??''};
 const bgmList=()=>{try{return rows(bgmText()).filter(x=>isF(x[1]))}catch{return []}};
-const bga=new Audio();bga.preload='auto';let bgi=0;
+const bga=new Audio();bga.preload='auto';window.__bga=bga;let bgi=0;
 const bgaSet=async play=>{const L=bgmList();if(!L.length)return;bgi%=L.length;const r=L[bgi];bga.dataset.r=r[1];const u=await fsrc(r[1]);if(u){bga.src=u;bga.volume=Math.min(1,level());if(play)bga.play().catch(()=>{})}};
 bga.onended=()=>{bgi++;bgaSet(true)};bga.onerror=()=>{if(bgmList().length>1){bgi++;setTimeout(()=>bgaSet(true),500)}};
 const bgmSave=v=>{if(net.can&&net.db){const was=net.q.bgm;net.q.bgm=v;save('q.bgm',null);net.db.doc('q/bgm').set({text:v}).catch(()=>{net.q.bgm=was;save('q.bgm',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.bgm',v||null);bgmUI();sound()};
 const bgmUI=()=>{const l=$('#bgl');if(!l)return;const L=bgmList();l.innerHTML=L.map((x,i)=>`<li${bga.dataset.r===x[1]&&!bga.paused?' class="on"':''}><span>${esc(x[0]||'노래 '+(i+1))}</span><button type="button" data-bgp="${i}">틀기</button><button type="button" data-bx="${i}">빼기</button></li>`).join('');$('#bgs').textContent=L.length?`${L.length}곡을 차례대로 틀어요.`:'아직 넣은 노래가 없어서 기본 캐럴이 나와요.'};
 const sbtn=()=>{document.querySelectorAll('.snd').forEach(b=>{b.textContent=snd.on?'음악 끄기':'음악 켜기';b.hidden=NOBGM.includes(S.view)});document.querySelectorAll('.nvol').forEach(b=>b.hidden=NOBGM.includes(S.view));$('#vol').value=snd.vol;document.querySelectorAll('.volr').forEach(r=>r.value=snd.vol)};
-const sound=()=>{const want=snd.on&&ready&&!NOBGM.includes(S.view)&&!document.hidden;
+const sound=()=>{const want=snd.on&&ready&&!NOBGM.includes(S.view)&&!songOn()&&!document.hidden;
  const BL=bgmList();if(BL.length){quiet();if(yt.mode==='bgm'){yt.p?.pauseVideo?.();yt.mode=''}bga.volume=Math.min(1,level());
   if(want){if(!BL.some(x=>x[1]===bga.dataset.r)){bgi=0;bgaSet(true)}else if(bga.paused&&bga.src)bga.play().catch(()=>{})}else bga.pause();return sbtn()}
  if(!bga.paused)bga.pause();
