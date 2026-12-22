@@ -605,7 +605,8 @@ const eInit=()=>S.emE??=esets(S.edit).map(l=>l.slice(0,EMAX).map(x=>[x[0]==='�
 const MMK='=== 밈 ===',MCAT=['광고','밈'];
 const msets=t=>{const[a,b='']=String(t||'').split(MMK);return [rows(a),rows(b)].map(l=>l.filter(x=>isF(x[1])))};
 const mjoin=m=>m[0].map(x=>x.join(' | ')).join('\n')+'\n'+MMK+'\n'+m[1].map(x=>x.join(' | ')).join('\n');
-const hyd=st=>st.querySelectorAll('[data-ref]').forEach(async e=>{const s=await fsrc(e.dataset.ref);if(s){e.src=s}else e.outerHTML='<p class="note">이 컴퓨터에 올린 파일이 아니라서 보이지 않아요.</p>'});
+const VB={};const vblob=u=>VB[u]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete VB[u];return u});
+const hyd=st=>st.querySelectorAll('[data-ref]').forEach(async e=>{let s=await fsrc(e.dataset.ref);if(s&&e.tagName==='VIDEO'&&/^\/_blob\//.test(s))s=await vblob(s);if(s){e.src=s}else e.outerHTML='<p class="note">이 컴퓨터에 올린 파일이 아니라서 보이지 않아요.</p>'});
 // 정총무: 한 줄은 '설명 | 가격 | 사진(없어도 됨)'. 예전 '물건 가격 / 물건 가격' 줄은 합계로 읽는다.
 const pval=q=>{const g=goods(q?.[1]);return g.length>1&&g.every(Boolean)?g.reduce((a,x)=>a+x[1],0):+String(q?.[1]||'').replace(/\D/g,'')||0};
 const PRK=r=>`=== ${r+1}라운드 ===`;
