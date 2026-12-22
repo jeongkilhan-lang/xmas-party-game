@@ -300,7 +300,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <section id="seat" hidden>
 <div class="sbar"><button class="arrow" data-sa="home" aria-label="로비로 돌아가기"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M25 15H6M14 6l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>🎄 자리배치</h2>
 <span class="vctl"><button data-sa="rl" title="왼쪽으로 돌리기">⟲ 돌리기</button> <button data-sa="rr" title="오른쪽으로 돌리기">⟳ 돌리기</button> <button data-sa="zo" aria-label="작게">－</button> <button data-sa="zi" aria-label="크게">＋</button> <button data-sa="fit">화면 맞춤</button> <input type="search" id="sq" placeholder="이름으로 자리 찾기"></span>
-<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-sa="smix" id="smix" class="mixb">🎲 자리랜덤바꾸기</button><button data-sa="sreset" class="resb">↩ 원상복귀</button><button data-sa="mani" class="manib">🎁 마니또 Play</button></div>
+<span class="sp"></span><button class="snd">음악 끄기</button><span class="mctl nvol"><button type="button" class="mbtn" aria-expanded="false">음악 조절 ▾</button><span class="mpan" hidden><span class="mrow"><b>볼륨</b><input type="range" class="volr" min="0" max="100" step="5" aria-label="배경음악 크기"></span><span class="mrow"><b>타임라인</b><input type="range" class="bgtl" min="0" max="1000" step="1" value="0" aria-label="배경음악 구간"></span><span class="mrow mi"><i class="bgn"></i><em class="bgt">0:00 / 0:00</em><button type="button" class="bgnx">다음 곡 ▶</button></span></span></span><button data-sa="smix" id="smix" class="mixb">🎲 자리랜덤바꾸기</button><button data-sa="sreset" class="resb">↩ 원상복귀</button><button data-sa="sfix" class="resb">📌 지금 자리로 고정</button><button data-sa="mani" class="manib">🎁 마니또 Play</button></div>
 <div id="sview"><svg id="smap" viewBox="0 0 1600 3000" aria-label="자리 배치도"></svg><p class="shelp">자리를 누르면 이름을 넣을 수 있어요 · 끌어서 움직이기 · 휠이나 두 손가락으로 확대</p><form id="spop" hidden><b id="spt"></b><input id="spi" placeholder="이름" autocomplete="off"><div><button type="submit" class="main">넣기</button><button type="button" data-sa="pclr">비우기</button><button type="button" data-sa="px">닫기</button></div></form></div>
 <div id="sadm" hidden></div><div id="mani" hidden><div class="mbox"><h3>🎁 오늘의 마니또 짝꿍! 🎁</h3><ol id="manil"></ol><div class="mrowb"><button data-sa="mani" class="main">다시 섞기</button><button data-sa="manix">닫기</button></div></div></div>
 </section>
@@ -849,6 +849,7 @@ let SMIX=null;const seatNames=()=>{const m=seatBase();if(!SMIX)return m;const o=
 const seatShuffle=()=>{const m=seatBase(),ks=Object.keys(m).filter(k=>/^\d+$/.test(k)),ns=ks.map(k=>m[k]);if(ns.length<2)return toast('자리에 이름이 두 명 이상 있어야 바꿀 수 있어요.');
  for(let t=0;t<20;t++){for(let i=ns.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ns[i],ns[j]]=[ns[j],ns[i]]}if(ns.some((n,i)=>n!==m[ks[i]]))break}
  SMIX={};ks.forEach((k,i)=>SMIX[k]=ns[i]);$('#spop').hidden=true;seatMap();$('#smix').classList.add('on');fx('party');toast('자리를 랜덤으로 바꿨어요! 🎲')};
+const seatFix=()=>{if(!SMIX)return toast('지금 자리가 이미 원래 자리로 저장돼 있어요. 📌');const m=seatNames(),keys=[...STAFF.map(x=>x[0]),...TBL.flatMap(t=>[...t.top,...t.bot,...(t.ext||[])]).map(String)];SMIX=null;seatSave(keys.filter(x=>m[x]).map(x=>x+' | '+m[x]).join('\n'));$('#smix').classList.remove('on');seatMap();toast('지금 자리를 원래 자리로 저장했어요. 📌')};
 const seatReset=()=>{if(!SMIX)return toast('지금이 원래 자리예요.');SMIX=null;$('#spop').hidden=true;seatMap();$('#smix').classList.remove('on');toast('원래 자리로 돌아왔어요.')};
 // 바닥 좌표(가로 1600 × 세로 3000). 테이블 393×288, 자리 반지름 53. 테이블 사이는 자리 두 개가 나란히 들어갈 만큼.
 const SR=53,SO=60,STF={x:1113,y:300,w:230,h:338};
@@ -895,7 +896,7 @@ const maniPlay=()=>{const N=seatNames(),L=[...STAFF.map(x=>x[0]),...TBL.flatMap(
  const P=[];for(let i=0;i+1<L.length;i+=2)P.push([L[i],L[i+1]]);if(L.length%2)P[P.length-1].push(L[L.length-1]);
  $('#manil').innerHTML=P.map((p,i)=>`<li style="animation-delay:${(i*.12).toFixed(2)}s"><em>${i+1}</em>${p.map(n=>`<span>${esc(n)}</span>`).join('<i>⭐</i>')}</li>`).join('');$('#mani').hidden=false;const ol=$('#manil'),n=P.length,ph=innerWidth<=760,C=ph?2:n<=4?2:n<=12?3:n<=24?4:n<=40?5:6,rows=Math.ceil(n/C),mx=Math.max(...P.map(p=>p.join('').length+p.length*1.6+1.5));ol.style.setProperty('--mc',C);$('#mani').classList.toggle('phone',ph);if(ph){ol.style.removeProperty('--mf')}else requestAnimationFrame(()=>{const h=ol.clientHeight/rows,w=ol.clientWidth/C;let f=Math.max(12,Math.min(h*.6,90));const LI=[...ol.querySelectorAll('li')],P2=LI.filter(li=>li.querySelectorAll('span').length<3),fit=li=>(li.clientWidth-28)/li.scrollWidth;for(let t=0;t<4;t++){ol.style.setProperty('--mf',f+'px');const r=Math.min(1,...P2.map(fit));if(r>.985)break;f=Math.max(12,f*r*.99)}LI.forEach(li=>{let k=fit(li);if(k<1){li.style.fontSize=Math.max(12,f*k*.9)+'px'}})});fx('party')};
 $('#seat').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa;
- if(a==='mani')return maniPlay();if(a==='smix')return seatShuffle();if(a==='sreset')return seatReset();if(a==='manix'){$('#mani').hidden=true;return}
+ if(a==='mani')return maniPlay();if(a==='smix')return seatShuffle();if(a==='sreset')return seatReset();if(a==='sfix')return seatFix();if(a==='manix'){$('#mani').hidden=true;return}
  if(a==='home')return nav('');if(a==='adm')return nav(SEAT.adm?'seat':'seat-admin');if(a==='sback')return nav('seat');
  if(a==='rl'||a==='rr'){SEAT.rot=((SEAT.rot+(a==='rl'?-90:90))%360+360)%360;if(SEAT.rot>180)SEAT.rot-=360;return seatFit()}
  if(a==='zi')return seatZoom(1.25);if(a==='zo')return seatZoom(.8);if(a==='fit')return seatFit();
@@ -928,16 +929,16 @@ const memoShow=()=>{const t=$('#memot');t.value=memoText().replace(/^ $/,'');mem
 $('#memot').addEventListener('input',e=>{$('#memost').textContent='적는 중…';clearTimeout(MEMO.t);const v=e.target.value;MEMO.t=setTimeout(()=>{MEMO.t=0;memoSave(v)},600)});
 $('#memot').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,a=t.selectionStart;t.setRangeText('    ',a,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))}e.stopPropagation()});
 $('#memofs').addEventListener('input',e=>memoFs(+e.target.value));
-// 경품추첨: q/prize에 JSON {v:2,s:[{f,n,d}×8]}. 칸 1~6 '경품', 7~8 '개인전 상품'. 공개 전에는 흐리게, 룰렛은 1~59번.
+// 경품추첨: q/prize에 JSON {v:2,s:[{f,n,d}×8]}. 칸 1~6 '경품', 7~8 '개인전 상품'. 공개 전에는 흐리게, 룰렛은 1~59번 + 한정길·강하정.
 const PZL=[...[1,2,3,4,5,6].map(i=>['경품',i]),...[1,2].map(i=>['개인전 상품',i]),['팀전 상품',1]];
-const PZ={i:0,open:{},adm:false,busy:false,rot:0,N:59,ed:null};
+const PZ={i:0,open:{},adm:false,busy:false,rot:0,N:61,ed:null};
 const prizeText=()=>{const l=load('q.prize',null),s=net.q.prize;return (net.can?s??l:l??s)??''};
 const prizeSlots=t=>{t=(t??prizeText()).trim();let a=[];if(t.startsWith('{')){try{a=JSON.parse(t).s||[]}catch{}}else a=rows(t).filter(r=>r[0]&&/^(asset|file):/.test(r[0])).map(r=>({f:r[0],n:r[1]||'',d:''}));
  return PZL.map((_,i)=>({f:a[i]?.f||'',n:a[i]?.n||'',d:a[i]?.d||''}))};
 const prizeSave=v=>{if(net.can&&net.db){const was=net.q.prize;net.q.prize=v;save('q.prize',null);net.db.doc('q/prize').set({text:v||' '}).catch(()=>{net.q.prize=was;save('q.prize',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.prize',v||null)};
 const drawn=()=>{try{return JSON.parse(load('drawn',null)||'[]')}catch{return []}};
 const setImg=async(el,f)=>{const u=await fsrc(f);if(u)el.src=u};
-const RLN={};const rlab=w=>String(w),rnum=()=>true;
+const RLL=[...Array(59).keys()].map(i=>String(i+1)).concat(['한정길','강하정']);const RLN={};const rlab=w=>RLL[w-1]||String(w),rnum=w=>/^\d+$/.test(rlab(w));
 const wheel=()=>{const n=PZ.N,d=drawn(),r=300,C=['#c0283a','#1f8a4c','#ffd45c','#fffaf2'];let h='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI,x0=300+r*Math.sin(a0),y0=300-r*Math.cos(a0),x1=300+r*Math.sin(a1),y1=300-r*Math.cos(a1),c=C[i%4],used=false,am=(i+.5)/n*360;
  h+=`<path d="M300 300L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${used?'#6b5a5a':c}" stroke="#4a0612" stroke-width="1.5"/><text x="300" y="${300-r+22}" transform="rotate(${am.toFixed(2)} 300 300)" text-anchor="middle" font-size="${rnum(i+1)?17:14}" fill="${used?'#bbb':i%4>1?'#4a0612':'#fff'}">${rnum(i+1)?i+1:[...rlab(i+1)].map((ch,k)=>`<tspan x="300" dy="${k?15:0}">${ch}</tspan>`).join('')}</text>`}
  return `<svg viewBox="-10 -10 620 620"><circle cx="300" cy="300" r="308" fill="#ffd45c" stroke="#4a0612" stroke-width="6"/><g id="wg" style="transform-origin:300px 300px;transform:rotate(${PZ.rot}deg)">${h}</g><circle cx="300" cy="300" r="46" fill="#c0283a" stroke="#ffd45c" stroke-width="8"/><text x="300" y="312" text-anchor="middle" font-size="34" fill="#fff">🎁</text></svg>`};
@@ -975,7 +976,7 @@ const pzSpin=()=>{if(PZ.busy)return;const d=drawn(),pool=[...Array(PZ.N).keys()]
  const w=pool[Math.floor(Math.random()*pool.length)],seg=360/PZ.N,c=(w-.5)*seg+(Math.random()-.5)*seg*.6,from=PZ.rot,to=from+360*(6+Math.floor(Math.random()*3))+(((-c-from)%360)+360)%360,T=5200+Math.random()*1200,t0=performance.now(),g=$('#wg');
  PZ.busy=true;$('#rl .spin').disabled=true;$('#rlres').textContent='두구두구두구…';$('#rlres').classList.remove('go');let last=Math.floor(from/seg),lt=0;
  const step=n=>{const k=Math.min(1,(n-t0)/T),e=1-Math.pow(1-k,4),a=from+(to-from)*e;PZ.rot=a;if(g)g.style.transform=`rotate(${a}deg)`;const cs=Math.floor(a/seg);if(cs!==last&&n-lt>40){last=cs;lt=n;fx('tap')}
-  if(k<1)return requestAnimationFrame(step);PZ.rot=to%360;PZ.busy=false;const dd=drawn();dd.push(w);save('drawn',JSON.stringify(dd));const nm=RLN[w]||seatNames()[String(w)];
+  if(k<1)return requestAnimationFrame(step);PZ.rot=to%360;PZ.busy=false;const dd=drawn();dd.push(w);save('drawn',JSON.stringify(dd));const nm=rnum(w)?seatNames()[String(w)]:'MC';
   rlDraw();const r=$('#rlres');r.innerHTML=`🎉 ${rnum(w)?w+'번':esc(rlab(w))}! 🎉${nm?`<small>${esc(nm)}</small>`:''}`;r.classList.add('go');fx('party');pop(90,50,40)};
  requestAnimationFrame(step)};
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='bms'){S.ms=+t.value;save('bms',t.value);if(BW.go&&S.phase==='flash'){clearTimeout(BW.id);BW.id=setTimeout(BW.go,Math.max(0,S.ms-(performance.now()-BW.st)));timers.push(BW.id)}const o=$('#bmsv');if(o)o.textContent=(S.ms/1000).toFixed(2)+'초'}if(t.id==='bvol'){save('bvol',t.value);bmus.volume=bOn&&!bmus.paused?+t.value:bmus.volume;const o=$('#bvolv');if(o)o.textContent=Math.round(t.value*100)+'%'}});
