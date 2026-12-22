@@ -855,7 +855,7 @@ const SR=53,SO=60,STF={x:1113,y:300,w:230,h:338};
 const TBL=(()=>{const T=[],cx=[40,545],ry=[420,948,1476,2004];let n=1;
  ry.forEach(y=>{cx.forEach(x=>T.push({x,y,w:393,h:288,top:[],bot:[]}));
   const a=T.slice(-2);a.forEach(t=>{t.top=[0,1,2].map(()=>n++)});a.forEach(t=>{t.bot=[0,1,2].map(()=>n++)})});
- [1001,1806].forEach(y=>{const t={x:1072,y,w:393,h:288};t.top=[0,1,2].map(()=>n++);t.bot=[0,1,2].map(()=>n++);T.push(t)});T[6].ext=[61];return T})();
+ [1001,1806].forEach(y=>{const t={x:1072,y,w:393,h:288};t.top=[0,1,2].map(()=>n++);t.bot=[0,1,2].map(()=>n++);T.push(t)});return T})();
 const STAFF=(()=>{const{x,y,w,h}=STF,ys=[.18,.5,.82].map(f=>y+h*f);return [['s1','MC',x-SO,ys[0]],['s2','MC',x-SO,ys[1]],['s3','진행',x-SO,ys[2]],['s4','진행',x+w+SO,ys[0]],['s5','진행',x+w+SO,ys[1]],['s6','진행',x+w+SO,ys[2]]]})();
 const seatPos=()=>{const P=[];TBL.forEach(t=>{const xs=[t.x+t.w*.17,t.x+t.w/2,t.x+t.w*.83];t.top.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y-SO]));t.bot.forEach((n,i)=>P.push([String(n),String(n),xs[i],t.y+t.h+SO]));(t.ext||[]).forEach(n=>P.push([String(n),String(n),t.x+t.w+SR+4,t.y+t.h/2]))});STAFF.forEach(([k,l,x,y])=>P.push([k,l,x,y]));return P};
 const up=(x,y)=>`transform="rotate(${-(SEAT.rot||0)} ${x} ${y})" class="up" data-x="${x}" data-y="${y}"`;
@@ -928,16 +928,16 @@ const memoShow=()=>{const t=$('#memot');t.value=memoText().replace(/^ $/,'');mem
 $('#memot').addEventListener('input',e=>{$('#memost').textContent='적는 중…';clearTimeout(MEMO.t);const v=e.target.value;MEMO.t=setTimeout(()=>{MEMO.t=0;memoSave(v)},600)});
 $('#memot').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,a=t.selectionStart;t.setRangeText('    ',a,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))}e.stopPropagation()});
 $('#memofs').addEventListener('input',e=>memoFs(+e.target.value));
-// 경품추첨: q/prize에 JSON {v:2,s:[{f,n,d}×8]}. 칸 1~6 '경품', 7~8 '개인전 상품'. 공개 전에는 흐리게, 룰렛은 1~63번.
+// 경품추첨: q/prize에 JSON {v:2,s:[{f,n,d}×8]}. 칸 1~6 '경품', 7~8 '개인전 상품'. 공개 전에는 흐리게, 룰렛은 1~59번.
 const PZL=[...[1,2,3,4,5,6].map(i=>['경품',i]),...[1,2].map(i=>['개인전 상품',i]),['팀전 상품',1]];
-const PZ={i:0,open:{},adm:false,busy:false,rot:0,N:63,ed:null};
+const PZ={i:0,open:{},adm:false,busy:false,rot:0,N:59,ed:null};
 const prizeText=()=>{const l=load('q.prize',null),s=net.q.prize;return (net.can?s??l:l??s)??''};
 const prizeSlots=t=>{t=(t??prizeText()).trim();let a=[];if(t.startsWith('{')){try{a=JSON.parse(t).s||[]}catch{}}else a=rows(t).filter(r=>r[0]&&/^(asset|file):/.test(r[0])).map(r=>({f:r[0],n:r[1]||'',d:''}));
  return PZL.map((_,i)=>({f:a[i]?.f||'',n:a[i]?.n||'',d:a[i]?.d||''}))};
 const prizeSave=v=>{if(net.can&&net.db){const was=net.q.prize;net.q.prize=v;save('q.prize',null);net.db.doc('q/prize').set({text:v||' '}).catch(()=>{net.q.prize=was;save('q.prize',v);toast('함께 쓰는 곳에 저장하지 못해서 이 브라우저에만 저장했어요.')})}else save('q.prize',v||null)};
 const drawn=()=>{try{return JSON.parse(load('drawn',null)||'[]')}catch{return []}};
 const setImg=async(el,f)=>{const u=await fsrc(f);if(u)el.src=u};
-const RLN={62:'한정길',63:'강하정'};const rlab=w=>String(w),rnum=()=>true;
+const RLN={};const rlab=w=>String(w),rnum=()=>true;
 const wheel=()=>{const n=PZ.N,d=drawn(),r=300,C=['#c0283a','#1f8a4c','#ffd45c','#fffaf2'];let h='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI,x0=300+r*Math.sin(a0),y0=300-r*Math.cos(a0),x1=300+r*Math.sin(a1),y1=300-r*Math.cos(a1),c=C[i%4],used=false,am=(i+.5)/n*360;
  h+=`<path d="M300 300L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${used?'#6b5a5a':c}" stroke="#4a0612" stroke-width="1.5"/><text x="300" y="${300-r+22}" transform="rotate(${am.toFixed(2)} 300 300)" text-anchor="middle" font-size="${rnum(i+1)?17:14}" fill="${used?'#bbb':i%4>1?'#4a0612':'#fff'}">${rnum(i+1)?i+1:[...rlab(i+1)].map((ch,k)=>`<tspan x="300" dy="${k?15:0}">${ch}</tspan>`).join('')}</text>`}
  return `<svg viewBox="-10 -10 620 620"><circle cx="300" cy="300" r="308" fill="#ffd45c" stroke="#4a0612" stroke-width="6"/><g id="wg" style="transform-origin:300px 300px;transform:rotate(${PZ.rot}deg)">${h}</g><circle cx="300" cy="300" r="46" fill="#c0283a" stroke="#ffd45c" stroke-width="8"/><text x="300" y="312" text-anchor="middle" font-size="34" fill="#fff">🎁</text></svg>`};
