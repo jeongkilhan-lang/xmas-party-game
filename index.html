@@ -596,7 +596,7 @@ let S={view:'',i:0,order:[],phase:'ready',open:[],ok:0,pass:0,sec:60,ms:+load('b
 let endAt=0,player=null;
 const cur=()=>G.find(g=>g.id===S.view);
 const won=n=>n.toLocaleString('ko-KR')+'원';
-const text=g=>{const l=load('q.'+g.id,null),s=net.q[g.id],old=window.BAKED_AT&&s!=null&&+(localStorage.getItem('xmas.t.q.'+g.id)||0)<window.BAKED_AT;return (net.can||old?s??l:l??s)??g.data};
+const text=g=>{const l=load('q.'+g.id,null),s=net.q[g.id],old=window.BAKED_AT&&s!=null;return (net.can||old?s??l:l??s)??g.data};
 const rows=s=>s.split('\n').filter(l=>l.trim()).map(l=>l.split('|').map(x=>x.trim()));
 // 이모지: 시범 문제와 실전 문제를 '=== 실전 ===' 줄로 나눠 한 글에 저장한다.
 const EMK='=== 실전 ===';
