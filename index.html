@@ -17,7 +17,7 @@ button{font-size:18px;min-height:46px;padding:8px 20px;border:0;border-radius:14
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 main{flex:1 0 auto;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.rps{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;min-height:60vh}.rpsh{margin:0;font:clamp(48px,9vw,150px)/1.15 Jua,sans-serif;color:#fff;text-shadow:0 6px 0 var(--c),0 10px 30px rgba(0,0,0,.35);animation:pin .8s ease}.rpse{margin:0;font-size:clamp(60px,10vw,160px);letter-spacing:.2em}</style>
 </head>
 <body>
 <main>
@@ -424,8 +424,8 @@ const G=[
 🍑📦🏠🌧️ | 기생충
 🤠🚀🧸👦 | 토이 스토리
 === 실전 ===`},
-{id:'anime',side:'solo',name:'추억의 애니 음악!',c:'#1f5f8b',wall:'#d4ebf7',inorder:1,data:'',how:'노래를 듣고 어떤 애니인지 맞혀요.',
- icon:'<circle cx="100" cy="120" r="24" fill="#1f5f8b"/><path d="M92 132V108l18-4v22" fill="none" stroke="#ffd45c" stroke-width="5"/><circle cx="88" cy="132" r="6" fill="#ffd45c"/><circle cx="106" cy="127" r="6" fill="#ffd45c"/>'},
+{id:'rps',side:'solo',name:'단체 가위바위보!',c:'#8b2f6b',wall:'#f7dcef',data:'',how:'다 같이 일어나서 정길과 가위바위보! 지면 앉아요.',
+ icon:'<circle cx="100" cy="118" r="26" fill="#8b2f6b"/><text x="100" y="128" font-size="28" text-anchor="middle">✊</text>'},
 {id:'line',side:'solo',name:'캐릭터 따라하기!',c:'#2c6e4f',wall:'#d8f0e2',inorder:1,data:'',how:'밈과 장면을 보고 누구의 대사인지 맞혀요.',
  icon:'<path d="M72 102h56a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H96l-14 10v-10h-10a6 6 0 0 1-6-6v-22a6 6 0 0 1 6-6z" fill="#2c6e4f"/><circle cx="86" cy="119" r="4" fill="#ffd45c"/><circle cx="100" cy="119" r="4" fill="#ffd45c"/><circle cx="114" cy="119" r="4" fill="#ffd45c"/>'}];
 // 같은 틀(영화관 화면)을 쓰는 게임: 분류와 최대 개수
@@ -678,6 +678,7 @@ let fsKeep=0;['fullscreenchange','webkitfullscreenchange'].forEach(k=>document.a
 document.addEventListener('click',e=>{const b=e.target.closest('.pfs');if(b){const mm=b.closest('.mm');if(mm)fsOn(mm);return}if(e.target.closest('.pfx2'))fsOff()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.mm.fsx'))fsOff()});
 const views={
+rps:()=>`<div class="rps"><p class="rpsh">정길과<br>가위바위보 3판!</p><p class="rpse">✊ ✌️ 🖐️</p></div>`,
 blink:q=>{const tg=S.phase==='flash'?'':`<div class="row bsel">${pick('bset',0,'시범문제')}${pick('bset',1,'메인문제')}</div>`;if(!q)return tg+note(`아직 ${S.bset?'메인':'시범'}문제가 없어요. 오른쪽 위 ‘관리자 · 문제 등록’에서 넣어 주세요.`);const w=words(q),many=S.order.length>1;return tg+`<div class="board">${{
  ready:()=>`<p class="head">${esc(q[0])}</p><p class="sub">단어 ${w.length}개가 눈 깜짝할 사이에 지나가요</p><div class="row">${btn('main','시작','main')}</div>${many?`<div class="row small">${btn('prev','이전 문제','off')+btn('skip','다음 문제','off')}</div>`:''}`,
  flash:()=>`<p id="fw" aria-live="off"></p>`,
@@ -715,7 +716,7 @@ const manager=g=>{const a=g.media==='audio',m=mine(g);return `<div id="edit"><p 
 const house=(g,i)=>`<button data-g="${g.id}"><svg viewBox="0 0 200 190" aria-hidden="true"><ellipse cx="100" cy="184" rx="96" ry="9" fill="#e9b8a8"/><path d="M136 22h22v46h-22z" fill="#7d2a2a"/><path d="M132 16h30v12q-4 8-8 0-5 9-10 1-6 7-12-1z" fill="#fff"/><path d="M30 80h140v104H30z" fill="${g.wall}"/><path d="M134 80h36v104h-36z" fill="#3a0a14" opacity=".13"/><path d="M100 14L10 88h180z" fill="${g.c}"/><path d="M100 8L8 84q2 12 12 6 6 10 16 0 8 12 19-1 9 12 20 0 10 10 24-1 10 12 22 0 10 11 22 0 10 12 20 0 10 8 17 1 10 4 12-5z" fill="#fffaf6" transform="translate(0 -4) scale(1 .78)"/><rect x="62" y="84" width="76" height="66" rx="${i%2?38:8}" fill="#fff"/><rect x="67" y="89" width="66" height="56" rx="${i%2?30:5}" fill="#ffd45c"/>${g.icon}<path d="M36 184v-24q10-10 20 0v24zM144 184v-24q10-10 20 0v24z" fill="#17513c"/><path d="M34 162q12-16 24 0zM142 162q12-16 24 0z" fill="#fffaf6"/><path d="M20 186q80-14 160 0z" fill="#fffaf6"/></svg><span>${g.name}</span></button>`;
 
 // 게임 화면 뒷배경: 게임마다 다른 크리스마스 장면 + 어디서나 내리는 눈.
-const SCN={blink:'village',price:'room',music:'santa',poster:'forest',memory:'santa',emoji:'room',anime:'village',line:'forest'};
+const SCN={blink:'village',price:'room',music:'santa',poster:'forest',memory:'santa',emoji:'room',anime:'village',rps:'village',line:'forest'};
 const stars=(n,seed,h=520)=>{let o='',r=seed;const R=()=>(r=(r*9301+49297)%233280)/233280;for(let i=0;i<n;i++){const x=R()*1600,y=R()*h,z=R()*2.2+.8;o+=`<circle class="${i%3?'':'scn-tw'}" style="animation-delay:${(R()*2).toFixed(2)}s" cx="${x|0}" cy="${y|0}" r="${z.toFixed(1)}" fill="#fff" opacity="${(.4+R()*.6).toFixed(2)}"/>`}return o};
 const pine=(x,y,k,c='#164a3a')=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0h12v26h-12z" fill="#4a2a1e"/><path d="M0-150l46 70H22l40 56H-62l40-56H-46z" fill="${c}"/><path d="M0-150l20 30q-10 8-20 0-10 8-20 0zM-24-80q12 10 24 0 12 10 24 0l16 24q-20 10-40 0-20 10-40 0z" fill="#fff" opacity=".9"/></g>`;
 const hut=(x,y,k,w)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-70 0V-80h140V0z" fill="${w}"/><path d="M-90-76L0-150 90-76z" fill="#6b2433"/><path d="M-96-74Q0-170 96-74q-10 12-30 4-20 10-40 0-20 12-52 0-24 12-40 0-20 8-30-4z" fill="#fff"/><rect x="-46" y="-60" width="30" height="30" rx="4" fill="#ffd77a"/><rect x="16" y="-60" width="30" height="30" rx="4" fill="#ffd77a"/><path d="M-14 0v-40h28V0z" fill="#5a2a22"/><path d="M40-130h18v-34h-18z" fill="#7d2a2a"/></g>`;
@@ -740,7 +741,7 @@ const sceneSet=id=>{const k=SCN[id]||'village',el=$('#scene');if(el.dataset.k===
 {let o='',r=42;const R=()=>(r=(r*9301+49297)%233280)/233280;for(let i=0;i<70;i++)o+=`<i style="left:${(R()*100).toFixed(1)}%;--z:${(R()*6+3).toFixed(1)}px;--o:${(R()*.5+.45).toFixed(2)};--d:${(R()*8+7).toFixed(1)}s;--w:-${(R()*14).toFixed(1)}s;--x:${(R()*120-60)|0}px"></i>`;$('#snowf').innerHTML=o}
 const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);if(g?.inorder&&S.edit===null){const n=lines(g).length;if(S.order.length!==n){S.order=[...Array(n).keys()];S.i=Math.min(S.i,Math.max(0,n-1))}}$('#home').hidden=!!g||SEAT.on;$('#play').hidden=!g;$('#score').hidden=!S.view||S.edit!==null||S.view==='solo'||SOLO.has(S.view);
  if(!g){$('#lobby').hidden=!!side;$('#town').hidden=!side;$('#home').classList.toggle('lob',!side);$('#ht').textContent=side?.name||'';$('#hp').textContent=side?'어떤 게임을 할까요?':'';if(!side){$('#back').hidden=true;return}$('#back').hidden=!side;const l=side?G.filter(x=>x.side===side.id):SIDES;$('#town').className=l.length===2?'two':l.length<=3?'one':'';$('#town').innerHTML=l.map(house).join('');return}
- $('#play').className='g-'+g.id+(g.id==='line'?' g-memory':g.id==='anime'?' g-poster':'');$('#play').style.setProperty('--c',g.c);sceneSet(g.id);$('#gname').textContent=g.name;$('#eb').hidden=S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':g.id==='music'?'관리자 · 음악 등록':g.id==='memory'?'관리자 · 추억 등록':g.id==='line'?'관리자 · 대사 등록':g.id==='anime'?'관리자 · 음악 등록':g.id==='price'||g.id==='poster'||g.id==='blink'?'관리자 · 문제 등록':'문제 바꾸기';
+ $('#play').className='g-'+g.id+(g.id==='line'?' g-memory':g.id==='anime'?' g-poster':'');$('#play').style.setProperty('--c',g.c);sceneSet(g.id);$('#gname').textContent=g.name;$('#eb').hidden=g.id==='rps'||S.edit!==null||['run','spin','flash'].includes(S.phase);$('#eb').textContent=g.media?(g.media==='audio'?'음악 넣기':'포스터 넣기'):g.id==='chair'?'결과 바꾸기':g.id==='music'?'관리자 · 음악 등록':g.id==='memory'?'관리자 · 추억 등록':g.id==='line'?'관리자 · 대사 등록':g.id==='anime'?'관리자 · 음악 등록':g.id==='price'||g.id==='poster'||g.id==='blink'?'관리자 · 문제 등록':'문제 바꾸기';
  const a=document.activeElement?.dataset?.a,st=$('#stage');
  if(S.edit!==null){if(g.media){st.innerHTML=manager(g);return}if(g.id==='music'){$('#gname').textContent='관리자 · 음악 등록';st.innerHTML=admin();return}
   if(g.id==='anime'){$('#gname').textContent='관리자 · 애니 음악 등록';const l=arows(S.edit);st.innerHTML=`<div id="edit" class="adm mem ani"><p class="note">다섯 문제마다 노래(mp3·mp4 파일이나 유튜브 주소), 시작 시간, 정답, 정답 그림을 넣어요. 정답 그림은 ‘정답 보기’를 누르면 나와요.</p>
