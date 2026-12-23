@@ -627,8 +627,8 @@ const CART=`<svg viewBox="0 0 640 430" aria-hidden="true"><g class="box"><rect x
 let cartKey='';
 const prows=t=>rows(t||'').map(x=>[x[0]||'',x[1]||'',isF(x[2])?x[2]:'',isF(x[2])&&x[3]==='v'?'v':'',isF(x[4])?x[4]:'',x[5]||'',isF(x[4])&&x[6]==='v'?'v':'',isF(x[7])?x[7]:'']);
 const pjoin=l=>l.map(x=>x.map(y=>String(y).replace(/\|/g,'/')).join(' | ').replace(/ \| $/,'')).join('\n');
-// 씨네필: 5문제. 한 줄은 '정답 | 문제 그림 | 정답 그림'.
-const crows=t=>{const r=rows(t||'').map(x=>[x[0]||'',isF(x[1])?x[1]:'',isF(x[2])?x[2]:'']);while(r.length<5)r.push(['','','']);return r.slice(0,5)};
+// 씨네필: 8문제. 한 줄은 '정답 | 문제 그림 | 정답 그림'.
+const crows=t=>{const r=rows(t||'').map(x=>[x[0]||'',isF(x[1])?x[1]:'',isF(x[2])?x[2]:'']);while(r.length<8)r.push(['','','']);return r.slice(0,8)};
 // 눈 깜짝: '=== 메인 ===' 위는 시범 2문제, 아래는 메인 3문제. 한 줄은 '문제 이름 | 단어, 단어'.
 const BMK='=== 메인 ===',BN=[2,3];
 const bslots=t=>{const[a,b='']=String(t||'').split(BMK);return [a,b].map((x,k)=>{const r=rows(x).map(y=>[y[0]||'',y.slice(1).join(',')||'']);while(r.length<BN[k])r.push(['','']);return r.slice(0,BN[k])})};
@@ -754,7 +754,7 @@ const draw=()=>{sound();const g=cur(),side=SIDES.find(s=>s.id===S.view);if(g?.in
   if(g.id==='blink'){$('#gname').textContent='관리자 · 눈 깜짝할 사이 문제 등록';const B=bslots(S.edit);st.innerHTML=`<div id="edit" class="adm mem"><p class="note">시범문제 2개, 메인문제 3개를 넣어요. 단어는 쉼표(,)나 줄바꿈으로 나눠 적고, 적은 순서대로 지나가요.</p>
    ${B.map((l,k)=>`<section><h3>${k?'메인문제':'시범문제'}</h3>${l.map((x,i)=>`<div class="bslot"><b>${k?'메인':'시범'} ${i+1}</b><input id="bt${k}_${i}" data-bt="${k}_${i}" value="${esc(x[0])}" placeholder="문제 이름 (예: 시범 문제)" aria-label="${k?'메인':'시범'} ${i+1} 이름"><textarea id="bw${k}_${i}" data-bw="${k}_${i}" spellcheck="false" placeholder="스타벅스, 캐롤, 루돌프, ..." aria-label="${k?'메인':'시범'} ${i+1} 단어">${esc(x[1])}</textarea><small>단어 ${words(x).length}개</small></div>`).join('')}</section>`).join('')}
    <p id="msg">${net.can?'저장하면 친구들 화면에도 똑같이 바뀌어요.':(window.shareNote?.()||'바꾼 내용은 지금 쓰는 브라우저에만 저장돼요.')}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장하고 게임하기','main')}</div></div>`;return}
-  if(g.id==='poster'){$('#gname').textContent='관리자 · 씨네필 문제 등록';const l=crows(S.edit);st.innerHTML=`<div id="edit" class="adm mem"><p class="note">다섯 문제 모두 문제 그림, 정답 그림, 정답 글자를 넣어요. 정답 그림은 없어도 돼요.</p>
+  if(g.id==='poster'){$('#gname').textContent='관리자 · 씨네필 문제 등록';const l=crows(S.edit);st.innerHTML=`<div id="edit" class="adm mem"><p class="note">여덟 문제 모두 문제 그림, 정답 그림, 정답 글자를 넣어요. 정답 그림은 없어도 돼요.</p>
    ${l.map((x,i)=>`<section><h3>${i+1}번 문제</h3><div class="crow">${['문제 그림','정답 그림'].map((t,k)=>`<div class="cimg">${x[k+1]?`<img data-ref="${esc(x[k+1])}" alt="">`:`<span class="nop">${t} 없음</span>`}<label class="fb">${t} 올리기<input type="file" id="ci${i}_${k}" accept="image/*"></label>${x[k+1]?`<button data-a="cx${i}_${k}">빼기</button>`:''}</div>`).join('')}<input id="cn${i}" data-cn="${i}" value="${esc(x[0])}" placeholder="정답 (영화 제목)" aria-label="${i+1}번 정답"></div></section>`).join('')}
    <p id="msg">${net.can&&net.assets?'올린 그림과 정답은 친구들 화면에도 보여요.':'올린 그림은 지금 쓰는 브라우저에만 저장돼요. 게임을 틀 컴퓨터에서 올려 주세요.'}</p><div class="row">${btn('reset','처음 내용으로')}${btn('close','취소')}${btn('save','저장하고 게임하기','main')}</div></div>`;hyd(st);return}
   if(g.id==='price'){$('#gname').textContent='관리자 · 정총무 문제 등록';const P=psets(S.edit);st.innerHTML=`<div id="edit" class="adm mem"><p class="note">라운드마다 5문제까지 넣어요. 문제마다 제목, 정답 금액, 첨부 1·2(사진이나 영상), 품목을 적어요. 첨부를 두 개 넣으면 첨부 1이 끝난 뒤(사진은 5초 뒤) 첨부 2로 스르륵 넘어가요. 3라운드의 마지막 문제는 코스트코 카트가 들어오는 장면으로 시작해요.</p>
